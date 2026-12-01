@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://d2p6udvyv7elk"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_5sk2b"]
+[ext_resource type="PackedScene" uid="uid://6aa35bhrg15f" path="res://Balls/Effects/Electrocute/ElectroParticle.tscn" id="2_5sk2b"]
+[ext_resource type="Script" uid="uid://bavgeq5q48sgv" path="res://Balls/Fighters/Jane/sapper_script.gd" id="2_jp2m3"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="2_m3v16"]
+[ext_resource type="Texture2D" uid="uid://b6lnxjr2eq6or" path="res://Balls/Fighters/Jane/SapperWhite.png" id="3_jp2m3"]
+[ext_resource type="Texture2D" uid="uid://ckqoho5sevw2w" path="res://Balls/Fighters/Jane/Sapper.png" id="4_yxe2v"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_gmjvt"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
+friction = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6em01"]
+radius = 37.01351
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
+radius = 51.0392
+
+[node name="Sapper" type="RigidBody2D" unique_id=264007177]
+z_index = -1
+collision_layer = 4
+physics_material_override = SubResource("PhysicsMaterial_d2ti1")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_5sk2b")
+groups = Array[String](["Projectile", "Trap"])
+velocity = 0.0
+bounce_speed_boost = 430.0
+normalizer_speed_down = 15.0
+ball_collide = false
+
+[node name="GPUParticles2D" parent="." unique_id=879643417 instance=ExtResource("2_5sk2b")]
+one_shot = false
+
+[node name="SapperScript" type="Node" parent="." unique_id=48364605]
+script = ExtResource("2_jp2m3")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("2_m3v16")]
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+position = Vector2(0, -29)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_jp2m3")
+ball = NodePath("../..")
+
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+position = Vector2(0, -27.000002)
+scale = Vector2(0.475, 0.475)
+texture = ExtResource("4_yxe2v")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
+visible = false
+
+[node name="Sapbox" parent="." unique_id=1540937296 node_paths=PackedStringArray("ball") instance=ExtResource("5_gmjvt")]
+collision_layer = 0
+collision_mask = 64
+ball = NodePath("..")
+active = false
+tick_wait = 5.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sapbox" unique_id=2119502925]
+shape = SubResource("CircleShape2D_6em01")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=535348625]
+shape = SubResource("CircleShape2D_75wk7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="Sapbox" to="Sapbox" method="_on_area_entered"]
+[connection signal="body_entered" from="Sapbox" to="Sapbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Sapbox" to="Sapbox" method="_on_body_exited"]
+
+[editable path="Visuals"]

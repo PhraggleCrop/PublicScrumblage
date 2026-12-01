@@ -17,7 +17,6 @@ extends BehaviourScript
 
 @onready var warpCheckTimer: Timer = $warpCheckTimer
 @onready var meter_manager: MeterManager = $"../MeterManager"
-@onready var aggro_timer: Timer = $aggroTimer
 @onready var hitbox_damager: HitboxDamager = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/HitboxDamager"
 @onready var weapon_hitbox: Hitbox = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox"
 
@@ -41,6 +40,7 @@ var canWarp = true
 var canSuperWarp = true
 
 signal critController(aggroBool)
+var last_warped:float=0
 
 var aggroMode = false
 var aggroModeController = false:
@@ -55,11 +55,18 @@ var rotOffset = 80.0: # the offset rotation applied to hones' weapon when he war
 	set(value):
 		rotOffset = clamp(value, 0.0, INF);
 
+var skin_sigil_colors : Array = [
+	Color("ffffffff"), # default
+	Color("3d87ff"), # summer
+	Color("ff622e") # halloween
+]
+
+var selected_sigil_color : Color = Color("ffffffff")
+
 func _ready():
 	super()
 	gain_hit.gained.connect(super_check)
 	warpCheckTimer.timeout.connect(warp_check)
-	aggro_timer.timeout.connect(endAggro)
 	critController.connect(aggro_check) # controls hones' critrate depending on if isAggro is true
 	EventManager.status_effected.connect(status_check)
 
@@ -68,11 +75,22 @@ func _ready():
 	sigil_b.modulate = Color(1.0, 1.0, 1.0, 0.0)
 	sigil_b.scale.y = 0.0
 	
-	if ball.skin == "Summer":
-		description.text =  "\"Aren't we here to relax...?!\""
-		$"../Visuals/ShadowAfterImage".texture = preload("uid://bemi784pmetxc")
-		
 	await delay(0.1)
+	if ball.is_in_group("Main"):
+		if ball.skin == "Summer" and description:
+			description.text =  "\"Aren't we here to relax...?!\""
+			$"../Visuals/ShadowAfterImage".texture = preload("uid://bemi784pmetxc")
+			selected_sigil_color = skin_sigil_colors[1]
+		elif ball.skin == "Halloween" && description:
+			description.text = "\"Judgement is upon you. (...rad.)\""
+			$"../Visuals/ShadowAfterImage".texture = preload("uid://b1wf51u0ysm2u")
+			selected_sigil_color = skin_sigil_colors[2]
+		elif ball.skin == "Filler":
+			$"../Visuals/ShadowAfterImage".texture = preload("uid://gl4umo7liy26")
+	
+	if ball.is_in_group("Super"):
+		selected_sigil_color = skin_sigil_colors[0]
+	
 	warpCheckTimer.start()
 
 func status_check(data):
@@ -84,15 +102,29 @@ func hit_process(data:Dictionary):
 	var attacker = data["ATTACKER"]
 	var victim = data["VICTIM"]
 	var type = data["TYPE"]
-	if !attacker == ball or victim.is_in_group("AntiInteract"):
-		return
-	
-	if aggroMode && type == ["WEAPON"]: # if aggromode is on, turn it off after refunding meter
-		meter_manager.gain_meter(20 * victim.get_value_scale())
-		aggroModeController = false
+	if attacker == ball:
+		if victim.is_in_group("AntiInteract"):
+			return
+		if aggroMode && type == ["WEAPON"]: # if aggromode is on, turn it off after refunding meter
+			meter_manager.gain_meter(20 * victim.get_value_scale())
+		if data["ID"] == "Sword" and data["CRIT"]==true:
+			endAggro()
+	elif victim == ball and aggroMode:
+		aggro_time+=data["DAMAGE"]*0.22
 
+
+var clear_when_dragons_exist:bool=true
 func _physics_process(_delta: float) -> void:
-	
+	if spawn_list.size()>0 and clear_when_dragons_exist:
+		meter_manager.clear_meter()
+	if HitstopManager.hitstopped:
+		return
+	if aggroMode:
+		aggro_time+=_delta
+		if aggro_time>aggro_duration:
+			endAggro()
+			
+	last_warped+=_delta
 	var dir = Global.dir_closest_ball(ball)
 	if dir == Vector2.ZERO:
 		dir = Vector2.RIGHT.rotated(rotater.rotation)
@@ -102,8 +134,6 @@ func _physics_process(_delta: float) -> void:
 	if meter_manager.meter >= meter_manager.max_meter && !isCastingSuper:
 		castSuper()
 	
-	if spawn_list.size()>0:
-		meter_manager.clear_meter()
 
 func super_check(meter_value):
 	if meter_value >= 100 && !isCastingSuper && !isWarping:
@@ -123,6 +153,7 @@ func aggro_check(isAggro : bool):
 		$"../Visuals/Default".set_visual("Warp")
 		#hitbox_damager.crit_chance = 1.0
 	elif !isAggro:
+		blade_afterimager.active=false
 		shadow_after_image.emitting = false
 		#sc.set_base_stat("HitboxDamager.crit_multiplier", 2.0)
 		sc.set_base_stat("HitboxDamager.crit_chance", 0.0)
@@ -164,12 +195,18 @@ func beginWarp(): # begins casting the warp, tween and everything
 	warpCheckTimer.start()
 	
 	HitstopManager.set_histop(0.3)
-	
+
+var aggro_time=0.0
+var aggro_duration=1.2
+
 func warp(enemy : BallBodyBase): #the actual teleport
+	if ball.process_mode==PROCESS_MODE_DISABLED:
+		return
+	last_warped=0
 	aggroModeController = true # begin critWindow
 	aggroMode = true
+	aggro_time=0.0
 	blade_afterimager.active=true
-	aggro_timer.start()
 	var minDist = 196
 	if ball == enemy:
 		minDist=0
@@ -230,9 +267,9 @@ func castSuper():
 	var closestBody = Global.closest_ball(ball)
 	var tween = get_tree().create_tween()
 	var target : Vector2
-	tween.tween_property(sigil_a, 'modulate', Color(1.0, 1.0, 1.0, 1.0), 1.0)
+	tween.tween_property(sigil_a, 'modulate', selected_sigil_color, 1.0)
 	tween.parallel().tween_property(sigil_a, 'scale:y', 2.0, 1.0)
-	tween.parallel().tween_property(sigil_b, 'modulate', Color(1.0, 1.0, 1.0, 1.0), 1.0)
+	tween.parallel().tween_property(sigil_b, 'modulate', selected_sigil_color, 1.0)
 	tween.parallel().tween_property(sigil_b, 'scale:y', 3.0, 1.0)
 	await delay(1.0)
 	if fired == false:
@@ -272,6 +309,9 @@ func shoot():
 	newd.global_position = $"../Look/Marker2D".global_position
 
 func dragonHit(amt: float, enemy : BallBodyBase, dragon):
+	if last_warped<0.3:
+		return
+	last_warped=0.0
 	warp(enemy)
-	if dragon.team == ball.team:
-		meter_manager.gain_meter(amt)
+	#if dragon.team == ball.team:
+		#meter_manager.gain_meter(amt)

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bd3xwpn1t7hb4"]
 
 [ext_resource type="Texture2D" uid="uid://djcchhnryx5d3" path="res://Assets/WinnerAssets/W.png" id="1_8p8v0"]
+[ext_resource type="Script" uid="uid://dlatxq0c3dpvl" path="res://UI/winner.gd" id="1_bbay6"]
 [ext_resource type="Texture2D" uid="uid://gvj34p20l4xi" path="res://Assets/WinnerAssets/W-B.png" id="2_0d2tl"]
 [ext_resource type="Texture2D" uid="uid://63ss2qy72c7p" path="res://Assets/WinnerAssets/I.png" id="3_woym7"]
 [ext_resource type="Texture2D" uid="uid://dglae6vhv7xuf" path="res://Assets/WinnerAssets/I-B.png" id="4_y3iti"]
@@ -696,16 +697,23 @@ _data = {
 &"Slide": SubResource("Animation_o487v")
 }
 
-[node name="Winner" type="ColorRect" unique_id=219818636]
+[node name="WinnerDisplay" type="CanvasLayer" unique_id=1180528477]
+script = ExtResource("1_bbay6")
+
+[node name="Winner" type="ColorRect" parent="." unique_id=219818636]
+unique_name_in_owner = true
 light_mask = 32768
 z_index = 10
-offset_left = -110.5
-offset_top = 684.0
-offset_right = 1410.5
-offset_bottom = 838.0
+offset_left = -206.0
+offset_top = 646.0
+offset_right = 1494.0
+offset_bottom = 800.0
+scale = Vector2(0.8, 0.8)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 color = Color(0, 0, 0, 0.5019608)
 
-[node name="Label" type="Label" parent="." unique_id=964600105]
+[node name="Label" type="Label" parent="Winner" unique_id=964600105]
+visible = false
 light_mask = 32768
 layout_mode = 0
 offset_left = 213.0
@@ -716,10 +724,10 @@ text = "WINNER"
 label_settings = SubResource("LabelSettings_2cqfq")
 horizontal_alignment = 1
 
-[node name="WinnerImages" type="Node2D" parent="." unique_id=1131056247]
-position = Vector2(-61, 0)
+[node name="WinnerImages" type="Node2D" parent="Winner" unique_id=1131056247]
+position = Vector2(41.25, 0)
 
-[node name="W" type="TextureRect" parent="WinnerImages" unique_id=2044934413]
+[node name="W" type="TextureRect" parent="Winner/WinnerImages" unique_id=2044934413]
 modulate = Color(1, 1, 1, 0)
 offset_left = 489.0
 offset_right = 653.0
@@ -727,7 +735,7 @@ offset_bottom = 155.0003
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("1_8p8v0")
 
-[node name="Back" type="TextureRect" parent="WinnerImages/W" unique_id=262501953]
+[node name="Back" type="TextureRect" parent="Winner/WinnerImages/W" unique_id=262501953]
 z_index = -1
 layout_mode = 1
 anchors_preset = -1
@@ -739,20 +747,19 @@ offset_left = -97.508
 offset_top = -84.50003
 offset_right = 97.492
 offset_bottom = 93.49997
-scale = Vector2(1.05, 1.05)
 pivot_offset = Vector2(104, 88)
 texture = ExtResource("2_0d2tl")
 
-[node name="I" type="TextureRect" parent="WinnerImages" unique_id=1260811148]
+[node name="I" type="TextureRect" parent="Winner/WinnerImages" unique_id=1260811148]
 modulate = Color(1, 1, 1, 0)
 offset_left = 649.0
 offset_top = 6.0
 offset_right = 696.0
-offset_bottom = 148.00009
+offset_bottom = 148.00006
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("3_woym7")
 
-[node name="Back" type="TextureRect" parent="WinnerImages/I" unique_id=1471545719]
+[node name="Back" type="TextureRect" parent="Winner/WinnerImages/I" unique_id=1471545719]
 z_index = -1
 layout_mode = 0
 offset_left = -11.0
@@ -763,16 +770,16 @@ scale = Vector2(1.05, 1.05)
 pivot_offset = Vector2(36, 78)
 texture = ExtResource("4_y3iti")
 
-[node name="N" type="TextureRect" parent="WinnerImages" unique_id=1935718327]
+[node name="N" type="TextureRect" parent="Winner/WinnerImages" unique_id=1935718327]
 modulate = Color(1, 1, 1, 0)
 offset_left = 700.0
 offset_top = 9.0
 offset_right = 798.0
-offset_bottom = 153.0
+offset_bottom = 153.00003
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("5_k8ii0")
 
-[node name="Back" type="TextureRect" parent="WinnerImages/N" unique_id=1730841050]
+[node name="Back" type="TextureRect" parent="Winner/WinnerImages/N" unique_id=1730841050]
 z_index = -1
 layout_mode = 0
 offset_left = -8.0
@@ -783,16 +790,16 @@ scale = Vector2(1.05, 1.05)
 pivot_offset = Vector2(58, 78)
 texture = ExtResource("6_av6tx")
 
-[node name="N2" type="TextureRect" parent="WinnerImages" unique_id=1207477685]
+[node name="N2" type="TextureRect" parent="Winner/WinnerImages" unique_id=1207477685]
 modulate = Color(1, 1, 1, 0)
 offset_left = 806.0
 offset_top = 7.0
 offset_right = 912.0
-offset_bottom = 154.00003
+offset_bottom = 154.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("7_mf7rt")
 
-[node name="Back" type="TextureRect" parent="WinnerImages/N2" unique_id=431721774]
+[node name="Back" type="TextureRect" parent="Winner/WinnerImages/N2" unique_id=431721774]
 z_index = -1
 layout_mode = 0
 offset_left = -13.0
@@ -803,7 +810,7 @@ scale = Vector2(1.05, 1.05)
 pivot_offset = Vector2(64, 77)
 texture = ExtResource("8_bbay6")
 
-[node name="E" type="TextureRect" parent="WinnerImages" unique_id=520055464]
+[node name="E" type="TextureRect" parent="Winner/WinnerImages" unique_id=520055464]
 modulate = Color(1, 1, 1, 0)
 offset_left = 920.0
 offset_top = 6.0
@@ -812,7 +819,7 @@ offset_bottom = 157.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("9_xh3qh")
 
-[node name="Back" type="TextureRect" parent="WinnerImages/E" unique_id=1627429808]
+[node name="Back" type="TextureRect" parent="Winner/WinnerImages/E" unique_id=1627429808]
 z_index = -1
 layout_mode = 0
 offset_left = -16.0
@@ -823,16 +830,16 @@ scale = Vector2(1.05, 1.05)
 pivot_offset = Vector2(64, 86)
 texture = ExtResource("10_87fsg")
 
-[node name="R" type="TextureRect" parent="WinnerImages" unique_id=1953090956]
+[node name="R" type="TextureRect" parent="Winner/WinnerImages" unique_id=1953090956]
 modulate = Color(1, 1, 1, 0)
 offset_left = 1027.0
 offset_top = 6.0
 offset_right = 1148.0
-offset_bottom = 154.0
+offset_bottom = 154.00003
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("11_ib8vf")
 
-[node name="Back" type="TextureRect" parent="WinnerImages/R" unique_id=1884161147]
+[node name="Back" type="TextureRect" parent="Winner/WinnerImages/R" unique_id=1884161147]
 z_index = -1
 layout_mode = 0
 offset_left = -17.0
@@ -843,14 +850,14 @@ scale = Vector2(1.05, 1.05)
 pivot_offset = Vector2(65, 82)
 texture = ExtResource("12_iro3t")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="WinnerImages" unique_id=622437981]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Winner/WinnerImages" unique_id=622437981]
 libraries/ = SubResource("AnimationLibrary_woym7")
 speed_scale = 0.9
 
-[node name="TieImages" type="Node2D" parent="." unique_id=2030524610]
-position = Vector2(-61, 0)
+[node name="TieImages" type="Node2D" parent="Winner" unique_id=2030524610]
+position = Vector2(36.249992, 0)
 
-[node name="T" type="TextureRect" parent="TieImages" unique_id=1826021213]
+[node name="T" type="TextureRect" parent="Winner/TieImages" unique_id=1826021213]
 modulate = Color(1, 1, 1, 0)
 offset_left = 682.5
 offset_right = 813.5
@@ -858,7 +865,7 @@ offset_bottom = 148.00006
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("13_mf7rt")
 
-[node name="Back" type="TextureRect" parent="TieImages/T" unique_id=234084258]
+[node name="Back" type="TextureRect" parent="Winner/TieImages/T" unique_id=234084258]
 z_index = -1
 layout_mode = 1
 anchors_preset = 8
@@ -875,7 +882,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("14_bbay6")
 
-[node name="I" type="TextureRect" parent="TieImages" unique_id=79710092]
+[node name="I" type="TextureRect" parent="Winner/TieImages" unique_id=79710092]
 modulate = Color(1, 1, 1, 0)
 offset_left = 807.0
 offset_right = 858.0
@@ -883,7 +890,7 @@ offset_bottom = 142.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("15_xh3qh")
 
-[node name="Back" type="TextureRect" parent="TieImages/I" unique_id=1333922479]
+[node name="Back" type="TextureRect" parent="Winner/TieImages/I" unique_id=1333922479]
 z_index = -1
 layout_mode = 1
 anchors_preset = 8
@@ -900,7 +907,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("16_87fsg")
 
-[node name="E" type="TextureRect" parent="TieImages" unique_id=479164551]
+[node name="E" type="TextureRect" parent="Winner/TieImages" unique_id=479164551]
 modulate = Color(1, 1, 1, 0)
 offset_left = 857.0
 offset_right = 956.0
@@ -908,7 +915,7 @@ offset_bottom = 143.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("17_ib8vf")
 
-[node name="Back" type="TextureRect" parent="TieImages/E" unique_id=772744740]
+[node name="Back" type="TextureRect" parent="Winner/TieImages/E" unique_id=772744740]
 z_index = -1
 layout_mode = 1
 anchors_preset = 8
@@ -925,6 +932,6 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("18_iro3t")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="TieImages" unique_id=895382668]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Winner/TieImages" unique_id=895382668]
 libraries/ = SubResource("AnimationLibrary_tc8h6")
 speed_scale = 0.9

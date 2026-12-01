@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dqx5xubp8f30o"
+path="res://.godot/imported/HOW DARE YOU.ogg-0d5c2c4ff9fbcb28edd99474b51c0420.oggvorbisstr"
+
+[deps]
+
+source_file="res://Balls/Bosses/Catchan/catchanSFX/voice/HOW DARE YOU.ogg"
+dest_files=["res://.godot/imported/HOW DARE YOU.ogg-0d5c2c4ff9fbcb28edd99474b51c0420.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,270 @@
+[gd_scene format=3 uid="uid://i0to7yxiffxk"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_i1eww"]
+[ext_resource type="Script" uid="uid://p3kr0s347qtj" path="res://Balls/Fighters/Annie/LEVI/LeviScript.gd" id="2_r0qeh"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_rbhg8"]
+[ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="5_31atc"]
+[ext_resource type="Texture2D" uid="uid://dob32gykgmdhw" path="res://Balls/Fighters/Annie/LEVI/Fade.png" id="5_qd528"]
+[ext_resource type="Texture2D" uid="uid://btvypd420rpjr" path="res://Balls/Fighters/Annie/LEVI/arrowEnd.png" id="6_vefkj"]
+[ext_resource type="Texture2D" uid="uid://t4rmcuxdqxy5" path="res://Balls/Fighters/Annie/CHRISTMAS/levactual_christmas.png" id="7_l8jtv"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="8_08lhw"]
+[ext_resource type="Texture2D" uid="uid://br42o2tdsfex5" path="res://Balls/Fighters/Annie/LEVI/levactual.png" id="8_vefkj"]
+[ext_resource type="Texture2D" uid="uid://d2uvyt0x1qij2" path="res://Balls/Fighters/Annie/HALLOWEEN/levactual_halloween.png" id="9_cn85a"]
+[ext_resource type="Texture2D" uid="uid://cpsrifrq7gwcp" path="res://Balls/Fighters/Annie/FILLER/levactual_Filler.png" id="10_l8jtv"]
+[ext_resource type="AudioStream" uid="uid://dyko63dpi2acu" path="res://Sounds/fast-woosh.wav" id="10_pamjf"]
+[ext_resource type="Texture2D" uid="uid://be5q7mkvwa65c" path="res://Balls/Fighters/Annie/SUMMER/levactualSummer.png" id="11_l8jtv"]
+[ext_resource type="Texture2D" uid="uid://nfsqugajo84a" path="res://Balls/Moods/Cautious.png" id="11_pamjf"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_u4bvd"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_ypm3c"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="16_dlihx"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="Animation" id="Animation_31atc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LeviHitbox:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -2819)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -2819.0002)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AudioStreamPlayer:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -9.536743e-07)]
+}
+
+[sub_resource type="Animation" id="Animation_r0qeh"]
+resource_name = "attack"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LeviHitbox:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.56666666, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -2819), Vector2(0, 4000)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5666667, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -2819.0002), Vector2(0, 4000)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.53333336),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D2:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.03333333, 0.6, 0.81000006),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(6.9081635, 6.9081635, 6.9081635, 0.4509804), Color(6.9081635, 6.9081635, 6.9081635, 0.4509804), Color(6.908, 6.908, 6.908, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.53333336),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -3800), Vector2(0, 500)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qd528"]
+_data = {
+&"RESET": SubResource("Animation_31atc"),
+&"attack": SubResource("Animation_r0qeh")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o8m8r"]
+size = Vector2(6, 120)
+
+[node name="LeviBall" type="RigidBody2D" unique_id=1629520744]
+z_index = 5
+collision_layer = 0
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_i1eww")
+freeze_physics = true
+groups = Array[String](["Leviathan"])
+velocity = 0.0
+bounce_speed_boost = 0.0
+normalizer_speed_up = 0.0
+normalizer_speed_down = 0.0
+ball_collide = false
+wall_collide = false
+
+[node name="LeviScript" type="Node" parent="." unique_id=802057626]
+script = ExtResource("2_r0qeh")
+
+[node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
+script = ExtResource("4_rbhg8")
+ball = NodePath("..")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("16_dlihx")
+hitprocessor = NodePath("../HitProcessor")
+max_health = 1000.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1116325159]
+libraries/ = SubResource("AnimationLibrary_qd528")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=491769076]
+modulate = Color(1, 1, 1, 0)
+z_index = -2
+position = Vector2(0, -9.536743e-07)
+scale = Vector2(0.28209937, 5.575)
+texture = ExtResource("5_qd528")
+
+[node name="ArrowEnd" type="Sprite2D" parent="Sprite2D2" unique_id=865132694]
+position = Vector2(0.149, 379.18665)
+scale = Vector2(0.910704, 0.0660913)
+texture = ExtResource("6_vefkj")
+
+[node name="LeviHitbox" type="Area2D" parent="." unique_id=1497701227 node_paths=PackedStringArray("ball")]
+position = Vector2(0, -2819)
+collision_layer = 64
+collision_mask = 64
+monitorable = false
+script = ExtResource("5_31atc")
+ball = NodePath("..")
+metadata/_custom_type_script = "uid://d3q1owtaibrfl"
+
+[node name="Sprite2D" type="Sprite2D" parent="LeviHitbox" unique_id=851755012 node_paths=PackedStringArray("ball")]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("8_vefkj")
+script = ExtResource("8_08lhw")
+ball = NodePath("../..")
+dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("7_l8jtv"),
+"Filler": ExtResource("10_l8jtv"),
+"Halloween": ExtResource("9_cn85a"),
+"Summer": ExtResource("11_l8jtv")
+})
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeviHitbox" unique_id=320938512]
+position = Vector2(0, 78)
+scale = Vector2(50.159996, 13.736943)
+shape = SubResource("RectangleShape2D_o8m8r")
+debug_color = Color(0.8424808, 0.3248281, 0.5242121, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="LeviHitbox" unique_id=1870837486 node_paths=PackedStringArray("ball")]
+script = ExtResource("13_u4bvd")
+ball = NodePath("../..")
+projectile_deflecter = true
+stat_name = "ClashBouncerLevi"
+
+[node name="Hitbox" type="Node" parent="LeviHitbox" unique_id=1689564252 node_paths=PackedStringArray("ball")]
+script = ExtResource("14_ypm3c")
+ball = NodePath("../..")
+id = "Leviathan"
+damage = 10.0
+knockback = 1000.0
+self_knockback = 0.0
+crit_chance = 1.0
+crit_multiplier = 1.0
+hitstop_scale = 0.0
+stat_name = "HitboxDamagerLevi"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
+position = Vector2(0, -2819.0002)
+scale = Vector2(50.159996, 13.736943)
+shape = SubResource("RectangleShape2D_o8m8r")
+disabled = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1111802049]
+stream = ExtResource("10_pamjf")
+volume_db = 1.5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1527065908]
+visible = false
+scale = Vector2(0.234375, 0.234375)
+texture = ExtResource("11_pamjf")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

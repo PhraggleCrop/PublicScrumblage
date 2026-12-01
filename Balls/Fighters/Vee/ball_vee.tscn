@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_n7cwa"]
 [ext_resource type="Texture2D" uid="uid://d2r0gvwwlbrq3" path="res://Balls/Fighters/Vee/veescrumble2.png" id="7_x2qs7"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_tf6wp"]
+[ext_resource type="Texture2D" uid="uid://b83a7wfev6ype" path="res://Balls/Fighters/Vee/Halloween/marinacounter.png" id="10_5iuia"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="10_j7bam"]
 [ext_resource type="Texture2D" uid="uid://dygca2w026eek" path="res://Balls/Fighters/Vee/glasses.png" id="11_c8kan"]
 [ext_resource type="Texture2D" uid="uid://djg3clqrnxixo" path="res://Balls/Fighters/Vee/scrumveecounter.png" id="11_idre6"]
@@ -19,17 +20,25 @@
 [ext_resource type="Texture2D" uid="uid://dilapj1benihd" path="res://Balls/Fighters/Vee/grabhand.png" id="12_8e4o0"]
 [ext_resource type="Texture2D" uid="uid://cvk6vak5ksqj7" path="res://Balls/Fighters/Vee/veegrapple.png" id="12_480dr"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="12_idre6"]
+[ext_resource type="Texture2D" uid="uid://4fvyy8hy5fe4" path="res://Balls/Fighters/Vee/Halloween/veemarinaunderlay.png" id="12_jyy4u"]
 [ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="12_uu42g"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="13_2vimc"]
+[ext_resource type="Texture2D" uid="uid://b2np8afyyelma" path="res://Balls/Fighters/Vee/Halloween/veemarinaballIdle.png" id="13_kfnld"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="14_wy84q"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_y3p7l"]
 [ext_resource type="Texture2D" uid="uid://bo3tqo45c3bym" path="res://Balls/Fighters/Vee/summerveeGrappleCharge.png" id="16_uu42g"]
+[ext_resource type="Texture2D" uid="uid://dbebushr83fi2" path="res://Balls/Fighters/Vee/Halloween/veemarinaballGrapple.png" id="17_l6l8g"]
 [ext_resource type="Texture2D" uid="uid://cnwmwgc8ne3hd" path="res://Balls/Fighters/Vee/summerveeHurt.png" id="18_5iuia"]
+[ext_resource type="Texture2D" uid="uid://ci57tfmwb3uc7" path="res://Balls/Fighters/Vee/Halloween/veemarinaballCounter.png" id="20_bhkx2"]
 [ext_resource type="AudioStream" uid="uid://c8b1tma3aljyl" path="res://Balls/Fighters/Vee/name_vee.wav" id="20_n7cwa"]
 [ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="20_y3p7l"]
 [ext_resource type="Texture2D" uid="uid://cpxtc0a23uilq" path="res://Balls/Fighters/Vee/VSVee.png" id="21_idre6"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="23_480dr"]
+[ext_resource type="Texture2D" uid="uid://cxk04b728tl7m" path="res://Balls/Fighters/Vee/Halloween/veemarinaballHurt.png" id="23_jyy4u"]
 [ext_resource type="Texture2D" uid="uid://c6vx3clha7yqj" path="res://Balls/Fighters/Vee/summerveeVs.png" id="24_0qm6e"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="26_bhkx2"]
+[ext_resource type="Texture2D" uid="uid://b2f4u463vt2c6" path="res://Balls/Fighters/Vee/Halloween/marinahand.png" id="27_jyy4u"]
+[ext_resource type="Texture2D" uid="uid://rnhb8ofwivb5" path="res://Balls/Fighters/Vee/Halloween/veemarinavs.png" id="29_777re"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -156,24 +165,42 @@ self_knockback = 25.0
 script = ExtResource("4_y1l3w")
 ball = NodePath("..")
 
-[node name="CounterArms" type="Sprite2D" parent="." unique_id=1761056221]
+[node name="DottedLines" type="Sprite2D" parent="." unique_id=2003829155]
+unique_name_in_owner = true
+self_modulate = Color(0.9479297, 0, 0.20847374, 0.36078432)
+position = Vector2(-7.6293945e-06, -5.722046e-06)
+scale = Vector2(0.598, 0.598)
+texture = ExtResource("3_y1l3w")
+
+[node name="CounterArm" type="Sprite2D" parent="DottedLines" unique_id=2103641240 node_paths=PackedStringArray("ball")]
 unique_name_in_owner = true
 z_index = 1
-position = Vector2(-50, 34)
-scale = Vector2(0.52, 0.52)
+position = Vector2(-75.25082, 58.52844)
+scale = Vector2(0.8695652, 0.8695652)
 texture = ExtResource("5_j7bam")
+script = ExtResource("12_uu42g")
+skin_name = "Default"
+ball = NodePath("../..")
 
-[node name="DottedLines" type="Sprite2D" parent="CounterArms" unique_id=248526365]
-modulate = Color(0.9479297, 0, 0.20847374, 0.36078432)
-position = Vector2(96.15385, -63.46154)
-scale = Vector2(1.15, 1.15)
-texture = ExtResource("3_y1l3w")
+[node name="HalloweenArm" type="Sprite2D" parent="DottedLines" unique_id=1712413307 node_paths=PackedStringArray("ball")]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+position = Vector2(58.52845, 21.73914)
+scale = Vector2(0.8695652, 0.8695652)
+texture = ExtResource("10_5iuia")
+script = ExtResource("12_uu42g")
+skin_name = "Halloween"
+ball = NodePath("../..")
 
 [node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_n7cwa")]
 ball = NodePath("..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_uvjfo")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("13_kfnld")
+})
 
 [node name="SummerGlasses" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=1965473565 node_paths=PackedStringArray("ball")]
 visible = false
@@ -189,6 +216,9 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("12_480dr")
 script = ExtResource("14_wy84q")
 locked_visual = true
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("17_l6l8g")
+})
 
 [node name="SummerGlasses" type="Sprite2D" parent="Visuals/Default/Grapple" unique_id=500717762 node_paths=PackedStringArray("ball")]
 position = Vector2(0, -80)
@@ -204,17 +234,27 @@ texture = ExtResource("11_idre6")
 script = ExtResource("14_wy84q")
 locked_visual = true
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("20_bhkx2"),
 "Summer": ExtResource("16_uu42g")
 })
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_x2qs7")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("23_jyy4u"),
 "Summer": ExtResource("18_5iuia")
 })
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
+
+[node name="Backing" type="Sprite2D" parent="Visuals" unique_id=1307081132 node_paths=PackedStringArray("ball")]
+z_index = -1
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("12_jyy4u")
+script = ExtResource("12_uu42g")
+skin_name = "Halloween"
+ball = NodePath("../..")
 
 [node name="Rotater" type="Node2D" parent="." unique_id=1654624486 node_paths=PackedStringArray("ball")]
 script = ExtResource("9_tf6wp")
@@ -228,13 +268,18 @@ position = Vector2(135, 0)
 update_rotation = false
 update_scale = false
 
-[node name="GrabHand" type="Sprite2D" parent="Rotater/GrappleTransform" unique_id=2106439782]
+[node name="GrabHand" type="Sprite2D" parent="Rotater/GrappleTransform" unique_id=2106439782 node_paths=PackedStringArray("ball")]
 visible = false
 z_index = 1
 position = Vector2(5, 5)
 rotation = 1.5707964
 scale = Vector2(-0.5, 0.5)
 texture = ExtResource("12_8e4o0")
+script = ExtResource("26_bhkx2")
+ball = NodePath("../../..")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("27_jyy4u")
+})
 
 [node name="WeaponHitbox" parent="Rotater" unique_id=304081411 node_paths=PackedStringArray("ball") instance=ExtResource("13_2vimc")]
 position = Vector2(135, 0)
@@ -257,6 +302,7 @@ crit_chance = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=225421673]
 shape = SubResource("CircleShape2D_0xm2m")
+metadata/_edit_lock_ = true
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=991021552 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("10_j7bam")
@@ -280,9 +326,18 @@ Taking damage makes her next grapple stronger."
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "Ari"
 
-[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1728433949]
+[node name="Backing" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="3" unique_id=1603643975 node_paths=PackedStringArray("ball")]
+position = Vector2(41, 50)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_jyy4u")
+script = ExtResource("12_uu42g")
+skin_name = "Halloween"
+ball = NodePath("../../../../..")
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(2045748137, 846234039) index="4" unique_id=1728433949]
 texture = ExtResource("6_uvjfo")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("13_kfnld"),
 "Summer": ExtResource("16_uu42g")
 })
 
@@ -291,6 +346,7 @@ name_sound = ExtResource("20_n7cwa")
 name_text = "Vee"
 splasharts = {
 "Default": NodePath("TextureRect"),
+"Halloween": NodePath("Halloween"),
 "Summer": NodePath("SummerRect")
 }
 
@@ -301,7 +357,18 @@ offset_right = 562.0
 offset_bottom = 917.0
 texture = ExtResource("21_idre6")
 
-[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=2134587115]
+[node name="Halloween" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=416667079]
+light_mask = 33792
+layout_mode = 0
+offset_left = -395.0
+offset_top = -301.0
+offset_right = 591.0
+offset_bottom = 917.0
+texture = ExtResource("29_777re")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=2134587115]
 visible = false
 light_mask = 1024
 layout_mode = 0
@@ -326,7 +393,7 @@ grid_value = Vector2(0.3448276, 0.3586207)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.67238164, 0.40557417, 0.6060395, 1)
-text = "\"Ughh... I need a drink.\""
+text = "\"Shake shake!\""
 
 [node name="Aggressive" type="Node2D" parent="." unique_id=288242969 node_paths=PackedStringArray("ball")]
 script = ExtResource("23_480dr")

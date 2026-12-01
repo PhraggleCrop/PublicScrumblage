@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://epgylhj4jv1p"
+path="res://.godot/imported/kill la kill sparkle.ogg-2217516030c4904760728f7112ef40e6.oggvorbisstr"
+
+[deps]
+
+source_file="res://Balls/Fighters/Hong/Halloween/kill la kill sparkle.ogg"
+dest_files=["res://.godot/imported/kill la kill sparkle.ogg-2217516030c4904760728f7112ef40e6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

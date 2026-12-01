@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://ckavuqyopw0tv"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_d1giu"]
+[ext_resource type="PackedScene" uid="uid://6aa35bhrg15f" path="res://Balls/Effects/Electrocute/ElectroParticle.tscn" id="2_1sn5x"]
+[ext_resource type="Script" uid="uid://0o7yeu2fdfig" path="res://Balls/Fighters/Thong/Super/t_cloud.gd" id="2_h873q"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_p2pky"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_ao58q"]
+[ext_resource type="Texture2D" uid="uid://ouorhmqv5eo1" path="res://Balls/Fighters/Thong/Super/tempcloud.png" id="8_1sn5x"]
+[ext_resource type="Texture2D" uid="uid://7bs7cv6kp362" path="res://Balls/Fighters/Thong/Super/tempcloud2.png" id="8_17en1"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="8_qhbxl"]
+[ext_resource type="Texture2D" uid="uid://lva5qer3rily" path="res://Balls/Fighters/Katie/whitebullet.png" id="9_7o07t"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
+friction = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
+radius = 32.01562
+
+[sub_resource type="Gradient" id="Gradient_m3v16"]
+offsets = PackedFloat32Array(0, 0.09631147, 0.2930328, 0.5553279, 0.7192623)
+colors = PackedColorArray(0.91378766, 0.89236116, 0.3147998, 1, 0.16047499, 0.13807896, 0.024240535, 1, 0.9603857, 0.8703657, 0.20410493, 1, 0.71704036, 0.98523086, 0.78217804, 1, 0.43, 1, 0.6200001, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xftvi"]
+gradient = SubResource("Gradient_m3v16")
+
+[sub_resource type="Curve" id="Curve_jp2m3"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_axulh"]
+curve = SubResource("Curve_jp2m3")
+
+[sub_resource type="Curve" id="Curve_yxe2v"]
+_data = [Vector2(0, 0.48412699), 0.0, 1.153386, 0, 0, Vector2(0.19855598, 1), 0.13842548, 0.13842548, 0, 0, Vector2(0.31944442, 0.9026548), -0.9980098, -0.9980098, 0, 0, Vector2(0.5, 0.3451327), 0.0, 0.0, 0, 0, Vector2(0.6875, 0), -0.3140621, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_nhl54"]
+curve = SubResource("Curve_yxe2v")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1sn5x"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 36.7
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 500.0
+initial_velocity_max = 600.0
+angular_velocity_min = -10.000016
+angular_velocity_max = 9.999984
+gravity = Vector3(0, 98, 0)
+linear_accel_min = -500.0
+linear_accel_max = -2.2351742e-06
+linear_accel_curve = SubResource("CurveTexture_axulh")
+scale_min = 0.099999994
+scale_max = 0.29999998
+scale_curve = SubResource("CurveTexture_nhl54")
+color_ramp = SubResource("GradientTexture1D_xftvi")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d0mkl"]
+radius = 31.06445
+
+[node name="TCloud" type="RigidBody2D" unique_id=1936899489]
+z_index = -1
+collision_layer = 2
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_d2ti1")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_d1giu")
+ball_scale = 1.2
+groups = Array[String](["AntiDeflect"])
+velocity = 40.0
+bounce_speed_boost = 0.0
+ball_collide = false
+wall_collide = false
+
+[node name="TCloud" type="Node" parent="." unique_id=12117130]
+script = ExtResource("2_h873q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968843281]
+shape = SubResource("CircleShape2D_75wk7")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("8_qhbxl")]
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+visible = false
+rotation = 1.5707964
+scale = Vector2(1.18, 1.1)
+texture = ExtResource("9_7o07t")
+ball = NodePath("../..")
+
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+position = Vector2(0, -6)
+texture = ExtResource("8_17en1")
+
+[node name="Overlay" type="Sprite2D" parent="Visuals/Default/Default" index="0" unique_id=253410152]
+unique_name_in_owner = true
+texture = ExtResource("8_1sn5x")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
+visible = false
+disable = true
+
+[node name="GPUParticles2D" parent="Visuals" unique_id=879643417 instance=ExtResource("2_1sn5x")]
+emitting = true
+amount = 1
+lifetime = 0.25
+one_shot = false
+process_material = SubResource("ParticleProcessMaterial_1sn5x")
+
+[node name="BulletHitbox" parent="Visuals" unique_id=2019990350 node_paths=PackedStringArray("ball") instance=ExtResource("5_p2pky")]
+collision_layer = 2
+collision_mask = 64
+ball = NodePath("../..")
+type = ["Projectile"]
+
+[node name="HitboxDamager" type="Node" parent="Visuals/BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_ao58q")
+ball = NodePath("../../..")
+id = "Cloud"
+damage = 0.0
+knockback = 15.0
+directional_strength = 0.126
+self_knockback = 0.0
+crit_chance = 0.0
+hitstop_scale = 0.108
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visuals/BulletHitbox" unique_id=806267003]
+shape = SubResource("CircleShape2D_d0mkl")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="Visuals/BulletHitbox" to="Visuals/BulletHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="Visuals/BulletHitbox" to="Visuals/BulletHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Visuals/BulletHitbox" to="Visuals/BulletHitbox" method="_on_body_exited"]
+
+[editable path="Visuals"]

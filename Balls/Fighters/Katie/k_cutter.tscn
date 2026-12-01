@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_pt76i"]
 [ext_resource type="Texture2D" uid="uid://buevq0ewsnaep" path="res://Balls/Fighters/Katie/OCBL_katiebeach_turretorange.png" id="6_20xh2"]
 [ext_resource type="Texture2D" uid="uid://brllmuit7k8qc" path="res://Balls/Fighters/Katie/turret1.png" id="6_p1pah"]
+[ext_resource type="Texture2D" uid="uid://bq0xd34gi6f3y" path="res://Balls/Fighters/Katie/Halloween/halloweenkatie_turretORANGE.png" id="7_bo0qj"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="7_boejm"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="8_t6tig"]
 [ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Components/health_drainer.gd" id="9_2hun6"]
@@ -16,6 +17,7 @@
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="13_boejm"]
 [ext_resource type="Texture2D" uid="uid://bripe4hu0q6ps" path="res://Balls/Fighters/Katie/turretweapon1.png" id="13_vv4oh"]
 [ext_resource type="Texture2D" uid="uid://q343yhbo3ccj" path="res://Balls/Fighters/Katie/OCBL_katiebeach_turretorange_poolnoodle_1.png" id="14_2hun6"]
+[ext_resource type="Texture2D" uid="uid://dm3pxtdws3auc" path="res://Balls/Fighters/Katie/Halloween/halloweenkatie_weaponORANGE.png" id="17_t6tig"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j2hm2"]
 friction = 0.0
@@ -59,7 +61,9 @@ ball = NodePath("../..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_p1pah")
+locked_visual = true
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("7_bo0qj"),
 "Summer": ExtResource("6_20xh2")
 })
 
@@ -121,6 +125,7 @@ texture = ExtResource("13_vv4oh")
 script = ExtResource("13_boejm")
 ball = NodePath("../../../../..")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("17_t6tig"),
 "Summer": ExtResource("14_2hun6")
 })
 

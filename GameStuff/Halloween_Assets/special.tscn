@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://be65muxp33jf7"]
+
+[ext_resource type="Script" uid="uid://c1hgmt0ixqb35" path="res://GameStuff/Halloween_Assets/special.gd" id="1_03yty"]
+[ext_resource type="Texture2D" uid="uid://bdvptk7kwo68b" path="res://GameStuff/Halloween_Assets/BatSprites.png" id="1_6mncd"]
+[ext_resource type="Texture2D" uid="uid://c6ehxdbpbb76i" path="res://GameStuff/Halloween_Assets/vig.png" id="2_03yty"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_y42sx"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="Gradient" id="Gradient_uhj3k"]
+colors = PackedColorArray(0, 0, 0, 1, 0.1733459, 0.22578216, 0.21089032, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_om7lw"]
+gradient = SubResource("Gradient_uhj3k")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vnn0b"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 700.0
+angle_min = -14.9999895
+angle_max = 15.0000105
+spread = 180.0
+initial_velocity_max = 400.0
+angular_velocity_min = -5.000016
+angular_velocity_max = 4.999984
+gravity = Vector3(-800, -300, 0)
+scale_max = 3.0
+color_initial_ramp = SubResource("GradientTexture1D_om7lw")
+anim_speed_min = 10.0
+anim_speed_max = 10.0
+
+[sub_resource type="Animation" id="Animation_uhj3k"]
+resource_name = "IntroSpooky"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Thunder:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, 0.7, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.26666668, 1)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%SpookyParticles:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.76666665),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_0akiv"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Thunder:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%SpookyParticles:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_71ae0"]
+_data = {
+&"IntroSpooky": SubResource("Animation_uhj3k"),
+&"RESET": SubResource("Animation_0akiv")
+}
+
+[node name="Special" type="CanvasLayer" unique_id=1280914568]
+layer = 9
+visible = false
+script = ExtResource("1_03yty")
+
+[node name="SpookyParticles" type="GPUParticles2D" parent="." unique_id=1255719621]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_y42sx")
+position = Vector2(2145, 1294)
+emitting = false
+amount = 50
+texture = ExtResource("1_6mncd")
+lifetime = 3.0
+one_shot = true
+preprocess = 0.56
+explosiveness = 0.67
+use_fixed_seed = true
+seed = 2110411760
+visibility_rect = Rect2(-2000, -1000, 500, 200)
+process_material = SubResource("ParticleProcessMaterial_vnn0b")
+
+[node name="Thunder" type="ColorRect" parent="." unique_id=1357477886]
+modulate = Color(1, 1, 1, 0)
+offset_left = -658.0
+offset_top = -591.0
+offset_right = 2175.0
+offset_bottom = 2004.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=962830075]
+libraries/ = SubResource("AnimationLibrary_71ae0")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=347215163]
+modulate = Color(1, 1, 1, 0.3019608)
+offset_left = -83.0
+offset_top = -68.0
+offset_right = 1419.0
+offset_bottom = 1385.0
+texture = ExtResource("2_03yty")

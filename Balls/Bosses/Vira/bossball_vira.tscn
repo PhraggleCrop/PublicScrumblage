@@ -1,0 +1,2090 @@
+[gd_scene format=3 uid="uid://8kj8m45juyov"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_s60x3"]
+[ext_resource type="Texture2D" uid="uid://q4la3578y5w2" path="res://Balls/Bosses/Vira/viraIMG/VIRA_SLASH.png" id="2_jpp60"]
+[ext_resource type="Script" uid="uid://chfxqewb4d42r" path="res://Balls/Bosses/Vira/vira_script.gd" id="2_oaiha"]
+[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="3_j8lit"]
+[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="4_84cue"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_l1f8w"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_jvb0r"]
+[ext_resource type="Texture2D" uid="uid://btl4gaubfv4gi" path="res://Balls/Bosses/Vira/viraIMG/VIRABALL_1.png" id="7_chlxp"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="8_bb1f6"]
+[ext_resource type="Texture2D" uid="uid://bi6gxkbey37df" path="res://Balls/Bosses/Vira/viraIMG/VIRA_POSSESSEYES.png" id="8_gskrr"]
+[ext_resource type="Texture2D" uid="uid://qkp75rbhv1wp" path="res://Balls/Bosses/Vira/viraIMG/VIRA_POSSESSOVERLAY.png" id="8_vx8a7"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="9_3fm54"]
+[ext_resource type="Texture2D" uid="uid://dfp3vrd3xd05r" path="res://Balls/Bosses/Vira/viraIMG/VIRABALL_PHASE2_IDLE.png" id="9_bbfhf"]
+[ext_resource type="Script" uid="uid://b1hld52wb2cij" path="res://GameStuff/animated_skin_swapper.gd" id="9_hv5mg"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="9_xhh05"]
+[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="10_nq5nn"]
+[ext_resource type="Texture2D" uid="uid://3mn0d014nsu0" path="res://Balls/Bosses/Vira/viraIMG/VIRABALL_4.png" id="10_vx8a7"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="11_56mu7"]
+[ext_resource type="Texture2D" uid="uid://q3jbb74lx0ln" path="res://Balls/Bosses/Vira/viraIMG/VIRABALL_5.png" id="11_gskrr"]
+[ext_resource type="Texture2D" uid="uid://cesy8shqvwutg" path="res://Balls/Bosses/Vira/viraIMG/VIRABALL_3.png" id="12_oqiga"]
+[ext_resource type="Texture2D" uid="uid://brahem3grytmx" path="res://Balls/Bosses/Vira/viraIMG/VIRABALL_2.png" id="13_f6d1t"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_m4p07"]
+[ext_resource type="Texture2D" uid="uid://b6a1yludn2pcg" path="res://Balls/Bosses/Vira/viraIMG/VIRABALL_6.png" id="13_mtan6"]
+[ext_resource type="Texture2D" uid="uid://ck7s5kst1n76e" path="res://Balls/Bosses/Vira/viraIMG/VIRA_EARS1.png" id="14_gskrr"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_yhyge"]
+[ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="15_bw44e"]
+[ext_resource type="Texture2D" uid="uid://ruh8cwmqxfdj" path="res://Balls/Bosses/Vira/viraIMG/VIRA_EARS2.png" id="15_k38l3"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="16_yv23t"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_3srcg"]
+[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="18_3wv0d"]
+[ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="19_r21n7"]
+[ext_resource type="PackedScene" uid="uid://7meckvgvv1kl" path="res://GameStuff/BossStuff/boss_stat_display.tscn" id="20_u43lw"]
+[ext_resource type="Texture2D" uid="uid://b2wa4h8opp6g8" path="res://Balls/Bosses/Vira/viraIMG/VIRA_SCYTHE1.png" id="21_gskrr"]
+[ext_resource type="Texture2D" uid="uid://cqqgriwqfqeli" path="res://Assets/ArtShowcase.png" id="23_avghe"]
+[ext_resource type="Texture2D" uid="uid://p3rea1bxtknn" path="res://Balls/Bosses/Vira/viraIMG/VIRA_SCYTHE2.png" id="23_wb7up"]
+[ext_resource type="Texture2D" uid="uid://d1vfamm5o2tlq" path="res://Balls/Bosses/Vira/viraIMG/VIRA_SCYTHESPIN.png" id="30_4knpj"]
+[ext_resource type="Script" uid="uid://cuh8katug6n1n" path="res://Balls/Bosses/Vira/vira_custom_death.gd" id="32_w8oxe"]
+[ext_resource type="Texture2D" uid="uid://qwuo2tb8jg1s" path="res://Balls/Bosses/Vira/viraIMG/VIRA_VSART.png" id="32_wb7up"]
+[ext_resource type="Texture2D" uid="uid://cvgdaul2nj5lp" path="res://Balls/Bosses/Vira/progressKirkle.png" id="34_3fm54"]
+[ext_resource type="AudioStream" uid="uid://k2hy65j46dfv" path="res://Balls/Bosses/Vira/viraSFX/VS VIRA (IN-GAME VER).mp3" id="35_3jjjp"]
+[ext_resource type="Texture2D" uid="uid://cf1b185u7mei8" path="res://Balls/Bosses/Vira/viraINTROBANNER/eyes1.png" id="35_wb7up"]
+[ext_resource type="Texture2D" uid="uid://bqvl4nb6pkw7q" path="res://Balls/Bosses/Vira/viraINTROBANNER/mouth1.png" id="36_4knpj"]
+[ext_resource type="Texture2D" uid="uid://biwh54cygg1xt" path="res://Balls/Bosses/Vira/viraINTROBANNER/face.png" id="37_mtan6"]
+[ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="38_3jjjp"]
+[ext_resource type="AudioStream" uid="uid://b2l0ls8rbkxjh" path="res://Balls/Bosses/Vira/viraSFX/VIRA_POSSESSACTIVE.mp3" id="38_chlxp"]
+[ext_resource type="AudioStream" uid="uid://k2mulne88vbn" path="res://Balls/Bosses/Vira/viraSFX/VIRA_LAUGH2.wav" id="39_wb7up"]
+[ext_resource type="AudioStream" uid="uid://bnafabom21x0n" path="res://Balls/Bosses/Vira/viraSFX/VIRA_CHUCKLE.wav" id="40_mtan6"]
+[ext_resource type="AudioStream" uid="uid://cw4xboh1g1gfy" path="res://Balls/Bosses/Vira/viraSFX/VIRA_INTRONOISE.mp3" id="41_4knpj"]
+[ext_resource type="AudioStream" uid="uid://b4ep38silikrf" path="res://Balls/Bosses/Vira/viraSFX/VIRA_BULLETSTATE.wav" id="42_wb7up"]
+[ext_resource type="Texture2D" uid="uid://btrduyrpn1ckh" path="res://Balls/Bosses/Vira/eyeshine.png" id="44_wb7up"]
+[ext_resource type="AudioStream" uid="uid://b4tl424h50pjw" path="res://Balls/Bosses/Vira/viraSFX/VIRA_WOKE.wav" id="45_3jjjp"]
+[ext_resource type="Texture2D" uid="uid://du7tlpyeww5pu" path="res://Balls/Bosses/Vira/softlight.png" id="46_5sn8n"]
+[ext_resource type="AudioStream" uid="uid://bv4qo4hntukqu" path="res://Balls/Bosses/Vira/viraSFX/VIRA_DYINGRUMBLE.wav" id="47_rmbvr"]
+[ext_resource type="AudioStream" uid="uid://dnm8w2dct61xp" path="res://Balls/Bosses/Vira/viraSFX/tv_off.wav" id="50_fqx3w"]
+[ext_resource type="Material" uid="uid://dhwet7cl6lvrn" path="res://Balls/Bosses/Vira/glitch_arena_res.tres" id="56_26lp4"]
+[ext_resource type="Script" uid="uid://4qa3iw11ufv0" path="res://Balls/Bosses/Vira/glitch_center_hint.gd" id="57_si1bm"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="Gradient" id="Gradient_w8oxe"]
+offsets = PackedFloat32Array(0, 0.4591346, 1)
+colors = PackedColorArray(0.9618805, 0.2518661, 0.8102347, 1, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_om7lw"]
+gradient = SubResource("Gradient_w8oxe")
+
+[sub_resource type="Curve" id="Curve_hv5mg"]
+_data = [Vector2(0, 0), 0.0, 10.94396, 0, 0, Vector2(0.2572614, 1), 0.0, 0.0, 0, 0, Vector2(0.61825716, 0.173913), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.049309514, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_vnn0b"]
+curve = SubResource("Curve_hv5mg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yeiif"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 100.0
+angle_min = -89.99999
+angle_max = 90.000015
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_curve = SubResource("CurveTexture_vnn0b")
+color_ramp = SubResource("GradientTexture1D_om7lw")
+
+[sub_resource type="SystemFont" id="SystemFont_vnn0b"]
+font_names = PackedStringArray("Century Gothic")
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_yeiif"]
+font = SubResource("SystemFont_vnn0b")
+font_size = 88
+stacked_outline_count = 2
+stacked_outline_0/size = 6
+stacked_outline_0/color = Color(0.9843137, 0.9529412, 0.96862745, 1)
+stacked_outline_1/size = 22
+stacked_outline_1/color = Color(0.85882354, 0.015686275, 0.8392157, 1)
+
+[sub_resource type="Curve" id="Curve_4knpj"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.033707857), 0.0, 2.6274853, 0, 0, Vector2(0.50625, 0.96629226), 1.0272871, 1.0272871, 0, 0, Vector2(0.99999, 1.8202248), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_mtan6"]
+curve = SubResource("Curve_4knpj")
+
+[sub_resource type="Curve" id="Curve_3jjjp"]
+_limits = [0.0, 1.3, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 4.314607, 0, 0, Vector2(0.6375, 1.3), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_hvy85"]
+curve = SubResource("Curve_3jjjp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m04eg"]
+particle_flag_disable_z = true
+angle_min = 90.000015
+angle_max = 90.000015
+angle_curve = SubResource("CurveTexture_mtan6")
+gravity = Vector3(0, 0, 0)
+scale_min = 0.19999999
+scale_max = 0.19999999
+scale_curve = SubResource("CurveTexture_hvy85")
+color = Color(1, 0, 0, 1)
+
+[sub_resource type="Curve" id="Curve_3fm54"]
+_data = [Vector2(0.5125, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.6493201, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vjl2s"]
+curve = SubResource("Curve_3fm54")
+
+[sub_resource type="Gradient" id="Gradient_px1fc"]
+offsets = PackedFloat32Array(0.7910448, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_facvp"]
+gradient = SubResource("Gradient_px1fc")
+
+[sub_resource type="Curve" id="Curve_chlxp"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 2.463587, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vx8a7"]
+curve = SubResource("Curve_chlxp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gskrr"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 0.79999995
+scale_max = 0.79999995
+scale_curve = SubResource("CurveTexture_vx8a7")
+color = Color(0.82500017, 0, 0.99, 1)
+color_ramp = SubResource("GradientTexture1D_facvp")
+alpha_curve = SubResource("CurveTexture_vjl2s")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 70.0
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_k38l3"]
+points = PackedVector2Array(-87.57434, -36.42309, -17.448486, -56.67936, -19.603607, -77.66401, -37.05577, -98.65024, -2.3442993, -88.252495, 25.303268, -41.770126, 25.884995, 22.35991, -1.7730865, 77.85792, -35.31163, 103.937904, -9.026169, 46.67471, 2.1598358, -24.906525, -6.075424, -40.596664, -86.88454, -20.981623, -192.21002, -8.316713, -191.97906, -13.15653)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3qypw"]
+size = Vector2(28.20816, 124.6823)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3fm54"]
+radius = 229.00873
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jpp60"]
+radius = 159.16028
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oyfwn"]
+radius = 229.00873
+
+[sub_resource type="Curve" id="Curve_vjl2s"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.56626505, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -4.5816846, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_px1fc"]
+curve = SubResource("Curve_vjl2s")
+
+[sub_resource type="Curve" id="Curve_facvp"]
+_limits = [-2.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, -4.4788303, 0, 0, Vector2(1, -1.3626277), -0.31675485, -1.6878552, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_chlxp"]
+curve = SubResource("Curve_facvp")
+
+[sub_resource type="Curve" id="Curve_vx8a7"]
+_limits = [0.0, 1.0, 0.0, 49.38]
+_data = [Vector2(1e-05, 1), 0.0, 0.0, 0, 0, Vector2(20.822891, 0), -0.060086574, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_gskrr"]
+curve = SubResource("Curve_vx8a7")
+
+[sub_resource type="Curve" id="Curve_oqiga"]
+_data = [Vector2(0, 0.68941975), 0.0, 0.74100965, 0, 0, Vector2(1, 1), 0.22095597, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_f6d1t"]
+curve = SubResource("Curve_oqiga")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_k38l3"]
+particle_flag_disable_z = true
+angle_min = 180.00002
+angle_max = 180.00002
+angle_curve = SubResource("CurveTexture_chlxp")
+angular_velocity_curve = SubResource("CurveTexture_gskrr")
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 0.7
+scale_curve = SubResource("CurveTexture_f6d1t")
+alpha_curve = SubResource("CurveTexture_px1fc")
+
+[sub_resource type="SystemFont" id="SystemFont_4knpj"]
+font_names = PackedStringArray("Serif")
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_mtan6"]
+line_spacing = -3.0
+font = SubResource("SystemFont_4knpj")
+font_size = 36
+outline_size = 2
+
+[sub_resource type="Animation" id="Animation_3hhxl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_dyjvi"]
+resource_name = "spawn_animation"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_parsy"]
+_data = {
+&"RESET": SubResource("Animation_3hhxl"),
+&"spawn_animation": SubResource("Animation_dyjvi")
+}
+
+[sub_resource type="FontVariation" id="FontVariation_iwxgo"]
+spacing_glyph = 25
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_33msg"]
+
+[sub_resource type="Animation" id="Animation_dtg4n"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Boss/BossBanner:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1e-05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("alert:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Eyes:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1e-05)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Mouf:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Eyes:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Mouf:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("FaceNode/Face:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("FaceNode/Face:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("FaceNode/Face:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Laugh:playing")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Laugh2:playing")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("IntroLoop:playing")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("IntroLoop:volume_db")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-50.0]
+}
+
+[sub_resource type="Animation" id="Animation_vmp87"]
+resource_name = "banner_anim"
+length = 6.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Boss/BossBanner:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(3.3000002, 3.7000003, 4.1000004, 4.366667, 6.066666, 6.5),
+"transitions": PackedFloat32Array(1, 1, 0.125, 2, 2, 1),
+"update": 0,
+"values": [Vector2(1, 1e-05), Vector2(1, 0.091744624), Vector2(1, 0.091744624), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1e-05)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath("../ViraScript")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2, 0.90000004, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [5.0],
+"method": &"camera_shake"
+}, {
+"args": [10.0],
+"method": &"camera_shake"
+}, {
+"args": [10.0],
+"method": &"camera_shake"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("alert:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.53333336, 6.0333333, 6.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Eyes:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.6, 1.066667),
+"transitions": PackedFloat32Array(0.5, 0),
+"update": 0,
+"values": [Vector2(1, 1e-05), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Mouf:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.0333335, 1.5),
+"transitions": PackedFloat32Array(0.5, 0),
+"update": 0,
+"values": [Vector2(1, 1e-05), Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Eyes:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.8666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Mouf:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.0333333, 1.8666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("FaceNode/Face:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.8666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("FaceNode/Face:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(1.8666667, 2.0333333, 2.0666668, 2.2333336, 2.266667, 2.4333334, 2.4666667, 2.6333332, 2.666667, 2.8333335, 2.8666668, 3.0333333),
+"transitions": PackedFloat32Array(0.5, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0.5, 0),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.85, 1.15), Vector2(1, 1), Vector2(0.85, 1.15), Vector2(1, 1), Vector2(0.85, 1.15), Vector2(1, 1), Vector2(0.85, 1.15), Vector2(1, 1), Vector2(0.85, 1.15), Vector2(1, 1), Vector2(0.85, 1.15)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("FaceNode/Face:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(1.8667, 3.0333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Laugh:playing")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(1.8666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = false
+tracks/11/path = NodePath("Laugh2:playing")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(4.233333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("IntroLoop:playing")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.16666669, 5.1666665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("IntroLoop:volume_db")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(5.9604645e-08, 0.8, 3.8666666, 5.233333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-30.0, 0.0, 0.0, -50.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3hhxl"]
+_data = {
+&"RESET": SubResource("Animation_dtg4n"),
+&"banner_anim": SubResource("Animation_vmp87")
+}
+
+[sub_resource type="Animation" id="Animation_hvy85"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Visuals:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WhiteFade:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WhiteFade2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Visuals:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WhiteFade:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("WhiteFade2:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.5, 1.5)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Softlight:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../tv off:playing")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(-0.03333334),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_3jjjp"]
+resource_name = "death"
+length = 6.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Visuals:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WhiteFade:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Visuals")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.20000002, 0.40000004, 0.6, 0.8000001, 1.0000001, 1.2, 1.4000001, 1.6000001, 1.8000001, 2.0000002, 2.2, 2.4, 2.6000001, 2.8000002, 3.0000002, 3.2000003, 3.4000003, 3.6000004, 3.8000002, 4.0000005, 4.2000003, 4.4000006, 4.6000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [1.0],
+"method": &"add_quake"
+}, {
+"args": [2.0],
+"method": &"add_quake"
+}, {
+"args": [2.0],
+"method": &"add_quake"
+}, {
+"args": [2.0],
+"method": &"add_quake"
+}, {
+"args": [2.0],
+"method": &"add_quake"
+}, {
+"args": [3.0],
+"method": &"add_quake"
+}, {
+"args": [3.0],
+"method": &"add_quake"
+}, {
+"args": [3.0],
+"method": &"add_quake"
+}, {
+"args": [3.0],
+"method": &"add_quake"
+}, {
+"args": [3.0],
+"method": &"add_quake"
+}, {
+"args": [4.0],
+"method": &"add_quake"
+}, {
+"args": [4.0],
+"method": &"add_quake"
+}, {
+"args": [4.0],
+"method": &"add_quake"
+}, {
+"args": [4.0],
+"method": &"add_quake"
+}, {
+"args": [4.0],
+"method": &"add_quake"
+}, {
+"args": [5.0],
+"method": &"add_quake"
+}, {
+"args": [5.0],
+"method": &"add_quake"
+}, {
+"args": [5.0],
+"method": &"add_quake"
+}, {
+"args": [5.0],
+"method": &"add_quake"
+}, {
+"args": [5.0],
+"method": &"add_quake"
+}, {
+"args": [5.0],
+"method": &"add_quake"
+}, {
+"args": [5.0],
+"method": &"add_quake"
+}, {
+"args": [5.0],
+"method": &"add_quake"
+}, {
+"args": [5.0],
+"method": &"add_quake"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WhiteFade2:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(4.2, 4.6, 5.3, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("WhiteFade2:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 4.633333, 4.9, 5.0666666, 5.3333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(1.5, 1.5), Vector2(1.5, 0.01), Vector2(1.5, 0.00999999), Vector2(0.01, 0.01)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../Visuals:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(4.6),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("WhiteFade:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 4.633333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Softlight:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(5.0666666, 5.233333, 5.4666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../tv off:playing")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(4.8333335),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hvy85"]
+_data = {
+&"RESET": SubResource("Animation_hvy85"),
+&"death": SubResource("Animation_3jjjp")
+}
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5sn8n"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="Animation_lmly3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rotater:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Silouhette:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -1743)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VIRASpawnAnim/ColorRect:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Silouhette:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("BANNER/Laugh:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Silouhette:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("VIRASpawnAnim/SpawnSound:playing")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("VIRASpawnAnim/SpawnLaugh:playing")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Eyeshine1:emitting")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Eyeshine2:emitting")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_jboke"]
+resource_name = "spawn_animation"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rotater:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.0666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3.0666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Silouhette:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.8),
+"transitions": PackedFloat32Array(0.2, 2),
+"update": 0,
+"values": [Vector2(0, -1743), Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VIRASpawnAnim/ColorRect:modulate")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(-0.1333332, -0.033333335, 0.43333334, 3.0333333, 3.2, 3.833333),
+"transitions": PackedFloat32Array(0.5, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.5647059), Color(0.71, 0.71, 0.71, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Silouhette:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3.0666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = false
+tracks/6/path = NodePath("ViraScript")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(1.3, 2.4666667, 3.0666666, 3.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [5.0],
+"method": &"camera_shake"
+}, {
+"args": [5.0],
+"method": &"camera_shake"
+}, {
+"args": [1.0],
+"method": &"camera_shake"
+}, {
+"args": [10.0],
+"method": &"camera_shake"
+}]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = false
+tracks/7/path = NodePath("BANNER/Laugh:playing")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Silouhette:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.8666668, 1.4666667, 3.0333333, 3.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("VIRASpawnAnim/SpawnSound:playing")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(1.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("VIRASpawnAnim/SpawnLaugh:playing")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(3.2333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Eyeshine1:emitting")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(1.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Eyeshine2:emitting")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(1.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7x6vj"]
+_data = {
+&"RESET": SubResource("Animation_lmly3"),
+&"spawn_animation": SubResource("Animation_jboke")
+}
+
+[node name="Vira" type="RigidBody2D" unique_id=1629520744]
+visible = false
+collision_layer = 112
+collision_mask = 17
+mass = 1.5
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_s60x3")
+ball_scale = 1.2
+velocity = 750.0
+bounce_speed_boost = 320.0
+
+[node name="SelfSlash" type="GPUParticles2D" parent="." unique_id=796799036]
+unique_name_in_owner = true
+z_index = 2
+emitting = false
+amount = 3
+texture = ExtResource("2_jpp60")
+lifetime = 0.3
+process_material = SubResource("ParticleProcessMaterial_yeiif")
+
+[node name="ViraScript" type="Node" parent="." unique_id=802057626]
+script = ExtResource("2_oaiha")
+
+[node name="GainHit" type="Node" parent="ViraScript" unique_id=473181438 node_paths=PackedStringArray("meter_manager")]
+unique_name_in_owner = true
+script = ExtResource("3_j8lit")
+id = "Sword"
+multiplier = 7.5
+meter_manager = NodePath("../../MeterManager")
+
+[node name="ChargeLooper" type="Node" parent="ViraScript" unique_id=1405622311]
+script = ExtResource("4_84cue")
+delay_time = 4.0
+
+[node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
+script = ExtResource("4_l1f8w")
+ball = NodePath("..")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_jvb0r")]
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+z_index = -1
+ball = NodePath("../..")
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+texture = ExtResource("7_chlxp")
+
+[node name="P2Default" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=2051108772 node_paths=PackedStringArray("ball")]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("9_bbfhf")
+hframes = 4
+vframes = 6
+script = ExtResource("9_hv5mg")
+ball = NodePath("../../..")
+animate_on = 1
+
+[node name="Virus" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=1617969025]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8_gskrr")
+script = ExtResource("9_3fm54")
+
+[node name="ColorRect" type="ColorRect" parent="Visuals/Default/Virus" unique_id=1861218811]
+z_index = 5
+offset_left = -60.000008
+offset_top = 121.81816
+offset_right = 59.999992
+offset_bottom = 181.81816
+pivot_offset_ratio = Vector2(0.5, 0.5)
+color = Color(0, 0, 0, 0.7529412)
+
+[node name="ShatterBuildup" type="Label" parent="Visuals/Default/Virus" unique_id=390488319]
+unique_name_in_owner = true
+z_index = 6
+offset_left = -36.363644
+offset_top = 94.545456
+offset_right = 35.636356
+offset_bottom = 203.54546
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "0"
+label_settings = SubResource("LabelSettings_yeiif")
+horizontal_alignment = 1
+
+[node name="Spinning" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="3" unique_id=1873645871]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("10_vx8a7")
+script = ExtResource("9_3fm54")
+
+[node name="Shooting" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="4" unique_id=627007029]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("11_gskrr")
+script = ExtResource("9_3fm54")
+
+[node name="Charging" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="5" unique_id=161941377]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("12_oqiga")
+script = ExtResource("9_3fm54")
+
+[node name="Phase2" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="6" unique_id=1864315270]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("13_mtan6")
+script = ExtResource("9_3fm54")
+
+[node name="Death" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="7" unique_id=804715196]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("13_f6d1t")
+script = ExtResource("9_3fm54")
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("13_f6d1t")
+
+[node name="Virus" type="Sprite2D" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="1" unique_id=163781734]
+visible = false
+position = Vector2(0.21546958, -1.1920929e-07)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8_gskrr")
+script = ExtResource("9_3fm54")
+
+[node name="Spinning" type="Sprite2D" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="2" unique_id=1456017603]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("10_vx8a7")
+script = ExtResource("9_3fm54")
+
+[node name="Shooting" type="Sprite2D" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="3" unique_id=1905928670]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("11_gskrr")
+script = ExtResource("9_3fm54")
+
+[node name="Phase2" type="Sprite2D" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="4" unique_id=1243790307]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("13_mtan6")
+script = ExtResource("9_3fm54")
+
+[node name="P2Default" type="Sprite2D" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="5" unique_id=171985913 node_paths=PackedStringArray("ball")]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("9_bbfhf")
+hframes = 4
+vframes = 6
+script = ExtResource("9_hv5mg")
+ball = NodePath("../../..")
+animate_on = 1
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+modulate = Color(1, 1, 1, 0)
+health_component = NodePath("../../HealthManager")
+
+[node name="BunnyEars" type="Node2D" parent="Visuals" unique_id=1762996595]
+
+[node name="ViraEars" type="Sprite2D" parent="Visuals/BunnyEars" unique_id=1376976956]
+position = Vector2(0, -86)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("14_gskrr")
+
+[node name="PossessionEars" type="Sprite2D" parent="Visuals/BunnyEars" unique_id=729968652]
+visible = false
+position = Vector2(0, -86)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("15_k38l3")
+
+[node name="RadialProgress" type="Node2D" parent="Visuals" unique_id=90927656]
+position = Vector2(-22.999998, -22.999998)
+scale = Vector2(0.55, 0.55)
+
+[node name="TakeoverProgress" type="TextureProgressBar" parent="Visuals/RadialProgress" unique_id=671491949]
+visible = false
+offset_left = -86.0
+offset_top = -84.999985
+offset_right = 169.0
+offset_bottom = 170.00002
+max_value = 600.0
+value = 600.0
+fill_mode = 5
+texture_progress = ExtResource("8_vx8a7")
+tint_progress = Color(1, 1, 1, 0.83137256)
+
+[node name="P2eyes" type="Node2D" parent="Visuals" unique_id=1537588066]
+
+[node name="Phase2Eye1" type="GPUParticles2D" parent="Visuals/P2eyes" unique_id=1492694911]
+unique_name_in_owner = true
+z_index = 15
+position = Vector2(33, 16)
+emitting = false
+amount = 1
+texture = ExtResource("44_wb7up")
+lifetime = 2.0
+one_shot = true
+speed_scale = 5.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_m04eg")
+
+[node name="Phase2Eye2" type="GPUParticles2D" parent="Visuals/P2eyes" unique_id=1391528939]
+unique_name_in_owner = true
+z_index = 15
+position = Vector2(-33, 16)
+emitting = false
+amount = 1
+texture = ExtResource("44_wb7up")
+lifetime = 2.0
+one_shot = true
+speed_scale = 5.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_m04eg")
+
+[node name="ProjectilePoints" type="Node2D" parent="." unique_id=42692196]
+
+[node name="Point1" type="Marker2D" parent="ProjectilePoints" unique_id=2082430474]
+position = Vector2(150, 0)
+
+[node name="Point2" type="Marker2D" parent="ProjectilePoints" unique_id=1956703412]
+position = Vector2(-150, 0)
+
+[node name="Point3" type="Marker2D" parent="ProjectilePoints" unique_id=2084340609]
+position = Vector2(0, 150)
+
+[node name="Point4" type="Marker2D" parent="ProjectilePoints" unique_id=1569666660]
+position = Vector2(0, -150)
+
+[node name="Portals" type="Node2D" parent="." unique_id=2138211977]
+
+[node name="Portal1" type="GPUParticles2D" parent="Portals" unique_id=165562797]
+position = Vector2(150, 0)
+emitting = false
+texture = ExtResource("34_3fm54")
+speed_scale = 2.0
+process_material = SubResource("ParticleProcessMaterial_gskrr")
+
+[node name="Portal2" type="GPUParticles2D" parent="Portals" unique_id=1482480668]
+position = Vector2(-150, 0)
+emitting = false
+texture = ExtResource("34_3fm54")
+speed_scale = 2.0
+process_material = SubResource("ParticleProcessMaterial_gskrr")
+
+[node name="Portal3" type="GPUParticles2D" parent="Portals" unique_id=625268689]
+position = Vector2(0, 150)
+emitting = false
+texture = ExtResource("34_3fm54")
+speed_scale = 2.0
+process_material = SubResource("ParticleProcessMaterial_gskrr")
+
+[node name="Portal4" type="GPUParticles2D" parent="Portals" unique_id=1518674000]
+position = Vector2(0, -150)
+emitting = false
+texture = ExtResource("34_3fm54")
+speed_scale = 2.0
+process_material = SubResource("ParticleProcessMaterial_gskrr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
+script = ExtResource("8_bb1f6")
+ball = NodePath("..")
+bounce_spin_boost = 5.0
+cleave_boost = 5.0
+cleave_cap = 16.0
+
+[node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
+position = Vector2(76, 0)
+script = ExtResource("9_xhh05")
+ball = NodePath("../..")
+
+[node name="WeaponFlipper" type="Node2D" parent="Rotater/WeaponHolder" unique_id=811104591 node_paths=PackedStringArray("rotater")]
+script = ExtResource("10_nq5nn")
+rotater = NodePath("../..")
+
+[node name="WeaponHitbox" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=729923460 node_paths=PackedStringArray("ball") instance=ExtResource("11_56mu7")]
+position = Vector2(51.04, 0)
+collision_mask = 32
+ball = NodePath("../../../..")
+
+[node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=823705917]
+position = Vector2(20.96, 44)
+scale = Vector2(0.8509448, 0.8509448)
+
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494]
+position = Vector2(7.9999695, 0)
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("21_gskrr")
+
+[node name="WeaponVisual2" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=717556149]
+visible = false
+position = Vector2(20.96, 44)
+scale = Vector2(0.8509448, 0.8509448)
+
+[node name="Weapon2" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual2" unique_id=80390571]
+position = Vector2(7.9999695, 0)
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("23_wb7up")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
+visible = false
+position = Vector2(105.95999, 49)
+rotation = 0.19729236
+scale = Vector2(0.8509448, 0.8509448)
+shape = SubResource("ConvexPolygonShape2D_k38l3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1301062805]
+position = Vector2(108.96, 49.999996)
+rotation = 0.19729236
+scale = Vector2(0.8509448, 0.8509448)
+shape = SubResource("RectangleShape2D_3qypw")
+
+[node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
+script = ExtResource("13_m4p07")
+ball = NodePath("../../../../..")
+cleave = true
+ignorable = true
+
+[node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
+script = ExtResource("14_yhyge")
+ball = NodePath("../../../../..")
+id = "Sword"
+damage = 3.0
+self_knockback = 0.0
+crit_chance = 0.0
+crit_multiplier = 0.0
+
+[node name="Aggressive" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball") instance=ExtResource("15_bw44e")]
+ball = NodePath("..")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("16_yv23t")
+hitprocessor = NodePath("../HitProcessor")
+max_health = 350.0
+
+[node name="CustomDeath" type="Node" parent="HealthManager" unique_id=1929736585]
+script = ExtResource("32_w8oxe")
+
+[node name="MeterManager" type="Node" parent="." unique_id=315959434]
+script = ExtResource("17_3srcg")
+
+[node name="SpinHitbox" type="Area2D" parent="." unique_id=700844924 node_paths=PackedStringArray("ball")]
+position = Vector2(0, 1)
+scale = Vector2(0.598, 0.598)
+collision_layer = 0
+collision_mask = 96
+script = ExtResource("19_r21n7")
+ball = NodePath("..")
+active = false
+stat_name = "CounterSlash"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpinHitbox" unique_id=2090662889]
+scale = Vector2(2.0724742, 2.0724742)
+shape = SubResource("CircleShape2D_3fm54")
+debug_color = Color(0.77, 0.385, 0.5775, 0.039215688)
+
+[node name="HitboxDamager" type="Node" parent="SpinHitbox" unique_id=1280616825 node_paths=PackedStringArray("ball")]
+script = ExtResource("14_yhyge")
+ball = NodePath("../..")
+id = "SpinSlash"
+damage = 5.0
+knockback = 350.0
+self_knockback = 0.0
+crit_chance = 100.0
+crit_multiplier = 1.0
+stat_name = "SpinSlash"
+
+[node name="SelfDamage" type="Area2D" parent="." unique_id=682752603 node_paths=PackedStringArray("ball")]
+unique_name_in_owner = true
+position = Vector2(0, 1)
+scale = Vector2(0.598, 0.598)
+collision_layer = 0
+collision_mask = 96
+script = ExtResource("19_r21n7")
+ball = NodePath("..")
+active = false
+tick_wait = 0.1
+stat_name = "SelfDamageHitbox"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SelfDamage" unique_id=633093444]
+scale = Vector2(2.0724742, 2.0724742)
+shape = SubResource("CircleShape2D_jpp60")
+debug_color = Color(0.72013783, 0.47201294, 0.16964552, 0.039215688)
+
+[node name="HitboxDamager" type="Node" parent="SelfDamage" unique_id=1800904875 node_paths=PackedStringArray("ball")]
+script = ExtResource("14_yhyge")
+ball = NodePath("../..")
+id = "SpinSlash"
+damage = 1.0
+knockback = 0.0
+directional_strength = 0.0
+self_knockback = 0.0
+crit_chance = 0.0
+crit_multiplier = 1.0
+hitstop_scale = 0.1
+hurt_sfx = "res://Balls/Bosses/Vira/viraSFX/VIRA_SLASH.wav"
+stat_name = "SelfDamageHitboxDamager"
+
+[node name="TakeoverHitbox" type="Area2D" parent="." unique_id=1302159885 node_paths=PackedStringArray("ball")]
+position = Vector2(0, 1)
+scale = Vector2(0.598, 0.598)
+collision_layer = 0
+collision_mask = 96
+script = ExtResource("19_r21n7")
+ball = NodePath("..")
+active = false
+stat_name = "TakeoverDash"
+
+[node name="HitboxDamager" type="Node" parent="TakeoverHitbox" unique_id=867438927 node_paths=PackedStringArray("ball")]
+script = ExtResource("14_yhyge")
+ball = NodePath("../..")
+id = "Takeover"
+damage = 0.0
+knockback = 0.0
+directional_strength = 0.0
+self_knockback = 0.0
+crit_chance = 0.0
+hitstop_scale = 0.1
+mute_numbers = true
+stat_name = "Takeover"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TakeoverHitbox" unique_id=1392576839]
+scale = Vector2(0.5340083, 0.5340083)
+shape = SubResource("CircleShape2D_oyfwn")
+debug_color = Color(0.77, 0.385, 0.5775, 0.039215688)
+
+[node name="SlashParticle" type="GPUParticles2D" parent="." unique_id=1914992657]
+process_mode = 3
+emitting = false
+amount = 1
+texture = ExtResource("30_4knpj")
+one_shot = true
+speed_scale = 2.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_k38l3")
+
+[node name="SlashParticle2" type="GPUParticles2D" parent="." unique_id=1366373958]
+process_mode = 3
+emitting = false
+amount = 1
+texture = ExtResource("30_4knpj")
+one_shot = true
+speed_scale = 2.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_k38l3")
+
+[node name="StatsUI" type="Node" parent="." unique_id=137483384]
+
+[node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 instance=ExtResource("18_3wv0d")]
+offset_left = 44.0
+offset_top = 143.0
+offset_right = 84.0
+offset_bottom = 183.0
+
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
+text = "VIRA"
+
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
+text = "How does this even work in 1v1s lol?"
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("7_chlxp")
+
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
+name_text = "VIRA"
+splasharts = {
+"Default": NodePath("TextureRect")
+}
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_left = -547.0
+offset_right = 453.0
+texture = ExtResource("32_wb7up")
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.06251755, 0.49231514, 0.7922764, 1)
+grid_value = Vector2(-0.99310344, 0.9724138)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
+offset_left = -144.0
+offset_top = 141.0
+offset_right = -104.0
+offset_bottom = 181.0
+grid_value = Vector2(-0.99310344, 0.9724138)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
+modulate = Color(0.65016663, 0, 0.83, 1)
+text = "\"HAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHA #PACKWATCH\""
+label_settings = SubResource("LabelSettings_mtan6")
+
+[node name="BossDisplay" parent="StatsUI" unique_id=1893175426 instance=ExtResource("20_u43lw")]
+z_index = -1
+offset_left = 164.0
+offset_top = -548.0
+offset_right = 204.0
+offset_bottom = -508.0
+custom_music_override = ExtResource("35_3jjjp")
+custom_music_override_ender = "res://Balls/Bosses/Vira/viraSFX/VS VIRA ENDING STING.wav"
+
+[node name="Description" parent="StatsUI/BossDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1893175426, 624450934) index="1" unique_id=1737318353]
+offset_top = 13.0
+offset_bottom = 453.0
+text = "[b]//:ATK.BAT[/b]
+She performs a spin attack, launches projectiles, then charges.
+[b]//:SYSTEM_OVERRIDE[/b]
+Charges into a fighter, [color=dc10d9]hacking and taking control of them.[/color]
+[b]//:EMERGENCY_CONFIG[/b]
+Under half health, her attacks become stronger, and she charges twice as often."
+
+[node name="Name" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="3" unique_id=1322474825]
+text = "VIRA"
+
+[node name="Icon" parent="StatsUI/BossDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1893175426, 846234039) index="4" unique_id=735791092]
+texture = ExtResource("10_vx8a7")
+
+[node name="SpawnAnimation" type="AnimationPlayer" parent="." unique_id=1252425506]
+libraries/ = SubResource("AnimationLibrary_parsy")
+
+[node name="BANNER" type="CanvasLayer" parent="." unique_id=1092594249]
+layer = 2
+
+[node name="Boss" type="Node2D" parent="BANNER" unique_id=1896926140]
+light_mask = 0
+z_index = 12
+position = Vector2(630, 498)
+scale = Vector2(1.5, 1.5)
+
+[node name="BossBanner" type="ColorRect" parent="BANNER/Boss" unique_id=819729864]
+light_mask = 0
+z_index = 501
+custom_minimum_size = Vector2(1500, 0)
+clip_contents = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -750.0
+offset_top = -160.0
+offset_right = 750.0
+offset_bottom = 318.3333
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 1e-05)
+pivot_offset = Vector2(0, 225)
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="BANNER/Boss/BossBanner" unique_id=662125550]
+z_index = 4
+custom_minimum_size = Vector2(1500, 50)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="BANNER/Boss/BossBanner" unique_id=1097314161]
+z_index = 4
+custom_minimum_size = Vector2(1500, 50)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -49.666656
+offset_right = 1500.0
+offset_bottom = 0.3333435
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+
+[node name="SplashART" type="TextureRect" parent="BANNER/Boss/BossBanner" unique_id=397692493]
+light_mask = 1024
+layout_mode = 0
+offset_left = 252.33333
+offset_top = -396.6667
+offset_right = 1252.3334
+offset_bottom = 1003.3333
+texture = ExtResource("32_wb7up")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="bossName" type="Label" parent="BANNER/Boss/BossBanner" unique_id=476567602]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -655.0
+offset_top = 96.16669
+offset_right = 655.0
+offset_bottom = 997.1666
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_iwxgo")
+text = "VIRA"
+horizontal_alignment = 1
+autowrap_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="BANNER/Boss/BossBanner" unique_id=1745436202]
+z_index = -1
+material = SubResource("ShaderMaterial_33msg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("23_avghe")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="BannerAnimation" type="AnimationPlayer" parent="BANNER" unique_id=927870808]
+libraries/ = SubResource("AnimationLibrary_3hhxl")
+
+[node name="Eyes" type="TextureRect" parent="BANNER" unique_id=2044087091]
+light_mask = 1024
+z_index = 600
+offset_left = 179.0
+offset_top = 66.0
+offset_right = 1179.0
+offset_bottom = 1466.0
+scale = Vector2(1, 1e-05)
+pivot_offset = Vector2(0, 300)
+texture = ExtResource("35_wb7up")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Mouf" type="TextureRect" parent="BANNER" unique_id=1073562763]
+light_mask = 1024
+z_index = 600
+offset_left = 179.0
+offset_top = 66.0
+offset_right = 1179.0
+offset_bottom = 1466.0
+scale = Vector2(1, 1e-05)
+pivot_offset = Vector2(0, 700)
+texture = ExtResource("36_4knpj")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="FaceNode" type="Node2D" parent="BANNER" unique_id=303149706]
+
+[node name="Face" type="TextureRect" parent="BANNER/FaceNode" unique_id=496262598]
+visible = false
+light_mask = 1024
+z_index = 600
+offset_left = 179.0
+offset_top = 66.0
+offset_right = 1179.0
+offset_bottom = 1466.0
+pivot_offset = Vector2(500, 500)
+texture = ExtResource("37_mtan6")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="alert" type="ColorRect" parent="BANNER" unique_id=388675670]
+modulate = Color(1, 1, 1, 0)
+z_index = 500
+custom_minimum_size = Vector2(1210, 1350)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -625.0
+offset_top = -675.0
+offset_right = 585.0
+offset_bottom = 675.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="MapCenter" type="Marker2D" parent="BANNER" unique_id=524289111]
+position = Vector2(668, 536.92365)
+script = ExtResource("38_3jjjp")
+
+[node name="Laugh" type="AudioStreamPlayer" parent="BANNER" unique_id=1417488189]
+stream = ExtResource("39_wb7up")
+bus = &"SoundEffect"
+
+[node name="Laugh2" type="AudioStreamPlayer" parent="BANNER" unique_id=1758351064]
+stream = ExtResource("40_mtan6")
+bus = &"SoundEffect"
+
+[node name="IntroLoop" type="AudioStreamPlayer" parent="BANNER" unique_id=330443348]
+stream = ExtResource("41_4knpj")
+volume_db = -50.0
+bus = &"SoundEffect"
+parameters/looping = true
+
+[node name="DeathAnim" type="Node" parent="." unique_id=554825703]
+
+[node name="DeathAnim" type="AnimationPlayer" parent="DeathAnim" unique_id=2145136954]
+libraries/ = SubResource("AnimationLibrary_hvy85")
+
+[node name="WhiteFade" type="ColorRect" parent="DeathAnim" unique_id=1417114039]
+modulate = Color(1, 1, 1, 0)
+light_mask = 0
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -408.0
+offset_top = -464.0
+offset_right = -208.0
+offset_bottom = -264.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+metadata/_edit_lock_ = true
+
+[node name="WhiteFade2" type="ColorRect" parent="DeathAnim" unique_id=1448635741]
+modulate = Color(1, 1, 1, 0)
+light_mask = 0
+z_index = 30
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -83.0
+offset_top = -213.0
+offset_right = 117.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+metadata/_edit_lock_ = true
+
+[node name="Softlight" type="Sprite2D" parent="DeathAnim" unique_id=2109810174]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_5sn8n")
+position = Vector2(668, 537)
+scale = Vector2(8.720001, 4.6)
+texture = ExtResource("46_5sn8n")
+
+[node name="VIRASpawnAnim" type="Node" parent="." unique_id=887690350]
+
+[node name="VIRASpawnAnim" type="AnimationPlayer" parent="VIRASpawnAnim" unique_id=1195556400]
+reset_on_save = false
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_7x6vj")
+
+[node name="ColorRect" type="ColorRect" parent="VIRASpawnAnim" unique_id=1223272776]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -408.0
+offset_top = -464.0
+offset_right = -208.0
+offset_bottom = -264.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+metadata/_edit_lock_ = true
+
+[node name="SpawnSound" type="AudioStreamPlayer" parent="VIRASpawnAnim" unique_id=1686917118]
+stream = ExtResource("45_3jjjp")
+bus = &"SoundEffect"
+
+[node name="SpawnLaugh" type="AudioStreamPlayer" parent="VIRASpawnAnim" unique_id=374871052]
+stream = ExtResource("42_wb7up")
+bus = &"SoundEffect"
+
+[node name="Silouhette" type="Sprite2D" parent="." unique_id=1229387197]
+z_index = 10
+position = Vector2(0, -1743)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8_vx8a7")
+
+[node name="DyingRumble" type="AudioStreamPlayer" parent="." unique_id=998331238]
+stream = ExtResource("47_rmbvr")
+volume_db = 0.7
+bus = &"SoundEffect"
+
+[node name="tv off" type="AudioStreamPlayer" parent="." unique_id=1651234104]
+stream = ExtResource("50_fqx3w")
+volume_db = 0.7
+bus = &"SoundEffect"
+
+[node name="PossessionAudio" type="AudioStreamPlayer" parent="." unique_id=1611753561]
+stream = ExtResource("38_chlxp")
+volume_db = 0.7
+bus = &"SoundEffect"
+parameters/looping = true
+
+[node name="Eyeshine1" type="GPUParticles2D" parent="." unique_id=37367213]
+z_index = 15
+position = Vector2(35, -2)
+emitting = false
+amount = 1
+texture = ExtResource("44_wb7up")
+lifetime = 2.0
+one_shot = true
+speed_scale = 5.0
+process_material = SubResource("ParticleProcessMaterial_m04eg")
+
+[node name="Eyeshine2" type="GPUParticles2D" parent="." unique_id=488843464]
+z_index = 15
+position = Vector2(-36, -2)
+emitting = false
+amount = 1
+texture = ExtResource("44_wb7up")
+lifetime = 2.0
+one_shot = true
+speed_scale = 5.0
+process_material = SubResource("ParticleProcessMaterial_m04eg")
+
+[node name="GlitchEffect" type="TextureRect" parent="." unique_id=468100567 node_paths=PackedStringArray("ball")]
+unique_name_in_owner = true
+light_mask = 32
+material = ExtResource("56_26lp4")
+offset_left = -425.0
+offset_top = -461.0
+offset_right = 427.0
+offset_bottom = 435.0
+script = ExtResource("57_si1bm")
+ball = NodePath("..")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]
+[connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
+[connection signal="custom_death" from="HealthManager" to="HealthManager/CustomDeath" method="_on_death"]
+
+[editable path="Visuals"]
+[editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]
+[editable path="StatsUI/BossDisplay"]

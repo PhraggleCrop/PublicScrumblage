@@ -1,10 +1,14 @@
 extends CanvasLayer
-
+@onready var art = $Control/CommunityArt
 @export var active:bool=true
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	visible=true
 	$Control.modulate.a =0.0
+	Global.art_showcase.connect(art_showcase)
+	
+func art_showcase():
+	display()
 	
 func display():
 	if !active:

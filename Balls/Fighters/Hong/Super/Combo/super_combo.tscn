@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://bw6u4c62870n5"]
+
+[ext_resource type="Script" uid="uid://cb4cgxryt54kf" path="res://Balls/Fighters/Hong/Super/Combo/status_super_combo.gd" id="1_v8uyj"]
+[ext_resource type="Texture2D" uid="uid://cp8rx5ljnjfpy" path="res://Balls/Fighters/Hong/Super/Combo/HONG_SUPER_SPIRALING_STAR.png" id="2_tj43b"]
+[ext_resource type="Texture2D" uid="uid://6so5e72i2xnv" path="res://Balls/Fighters/Hong/Super/Combo/HONG_SUPER_SINFULLY_STYLISH.png" id="3_i4f2d"]
+[ext_resource type="Texture2D" uid="uid://bjbnrekmulxk2" path="res://Balls/Fighters/Hong/Super/Combo/grey_gogeta_meter_1_1.png" id="4_bbxbt"]
+[ext_resource type="Texture2D" uid="uid://c2dafb72fqpr4" path="res://Balls/Fighters/Hong/Super/Combo/gogeta_meter_1_1.png" id="5_7woby"]
+[ext_resource type="Texture2D" uid="uid://b6oa36di15f75" path="res://Balls/Fighters/Hong/Super/Combo/grey_gogeta_meter_1_2.png" id="6_svyol"]
+[ext_resource type="Texture2D" uid="uid://dcmnchgik0qyh" path="res://Balls/Fighters/Hong/Super/Combo/gogeta_meter_1_2.png" id="7_g43ht"]
+[ext_resource type="Texture2D" uid="uid://768abxhjs6jj" path="res://Balls/Fighters/Hong/Super/Combo/grey_gogeta_meter_1_3.png" id="8_fb3f3"]
+[ext_resource type="Texture2D" uid="uid://bwnl7wo1tqv52" path="res://Balls/Fighters/Hong/Super/Combo/gogeta_meter_1_3.png" id="9_lxj8d"]
+[ext_resource type="Texture2D" uid="uid://dxaynlcfbflyj" path="res://Balls/Fighters/Hong/Super/Combo/grey_gogeta_meter_1_4.png" id="10_fr6cu"]
+[ext_resource type="Texture2D" uid="uid://vcktfgmapegj" path="res://Balls/Fighters/Hong/Super/Combo/gogeta_meter_1_4.png" id="11_v0sj8"]
+[ext_resource type="Texture2D" uid="uid://cwbj3m6vv4ad5" path="res://Balls/Fighters/Hong/Super/Combo/grey_gogeta_meter_1_5.png" id="12_cxssr"]
+[ext_resource type="Texture2D" uid="uid://cnid261mp2jo" path="res://Balls/Fighters/Hong/Super/Combo/gogeta_meter_1_5.png" id="13_kaw5o"]
+
+[node name="Combo" type="Node" unique_id=71723277 node_paths=PackedStringArray("rank_root")]
+script = ExtResource("1_v8uyj")
+rank_root = NodePath("RankRoot")
+
+[node name="RankRoot" type="Node2D" parent="." unique_id=1844726549]
+
+[node name="Holder" type="Node2D" parent="RankRoot" unique_id=26666080]
+z_index = 5
+position = Vector2(-76, -78)
+
+[node name="RankSSS" type="TextureProgressBar" parent="RankRoot/Holder" unique_id=598568440]
+visible = false
+offset_left = -46.0
+offset_top = -42.0
+offset_right = 1154.0
+offset_bottom = 1158.0
+scale = Vector2(0.09, 0.09)
+fill_mode = 3
+texture_under = ExtResource("2_tj43b")
+
+[node name="RankSS" type="TextureProgressBar" parent="RankRoot/Holder" unique_id=1241221303]
+visible = false
+offset_left = -46.0
+offset_top = -42.0
+offset_right = 1154.0
+offset_bottom = 1158.0
+scale = Vector2(0.09, 0.09)
+fill_mode = 3
+texture_under = ExtResource("3_i4f2d")
+
+[node name="RankS" type="TextureProgressBar" parent="RankRoot/Holder" unique_id=1079028166]
+visible = false
+offset_left = -46.0
+offset_top = -42.0
+offset_right = 1154.0
+offset_bottom = 1158.0
+scale = Vector2(0.09, 0.09)
+fill_mode = 3
+texture_under = ExtResource("4_bbxbt")
+texture_progress = ExtResource("5_7woby")
+
+[node name="RankA" type="TextureProgressBar" parent="RankRoot/Holder" unique_id=1652099373]
+visible = false
+offset_left = -46.0
+offset_top = -42.0
+offset_right = 1154.0
+offset_bottom = 1158.0
+scale = Vector2(0.09, 0.09)
+fill_mode = 3
+texture_under = ExtResource("6_svyol")
+texture_progress = ExtResource("7_g43ht")
+
+[node name="RankB" type="TextureProgressBar" parent="RankRoot/Holder" unique_id=230946655]
+visible = false
+offset_left = -46.0
+offset_top = -42.0
+offset_right = 1154.0
+offset_bottom = 1158.0
+scale = Vector2(0.09, 0.09)
+fill_mode = 3
+texture_under = ExtResource("8_fb3f3")
+texture_progress = ExtResource("9_lxj8d")
+
+[node name="RankC" type="TextureProgressBar" parent="RankRoot/Holder" unique_id=1870008966]
+visible = false
+offset_left = -46.0
+offset_top = -42.0
+offset_right = 1154.0
+offset_bottom = 1158.0
+scale = Vector2(0.09, 0.09)
+fill_mode = 3
+texture_under = ExtResource("10_fr6cu")
+texture_progress = ExtResource("11_v0sj8")
+
+[node name="RankD" type="TextureProgressBar" parent="RankRoot/Holder" unique_id=1486524216]
+visible = false
+offset_left = -46.0
+offset_top = -42.0
+offset_right = 1154.0
+offset_bottom = 1158.0
+scale = Vector2(0.09, 0.09)
+fill_mode = 3
+texture_under = ExtResource("12_cxssr")
+texture_progress = ExtResource("13_kaw5o")

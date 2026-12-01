@@ -4,3 +4,6 @@ extends AnimationPlayer
 
 func _ready() -> void:
 	play("SuperIntro")
+
+func play_sound():
+	SoundQueue.play("res://Sounds/Transforms.wav")

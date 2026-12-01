@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://bl1piq8nmnyif"]
+
+[ext_resource type="Script" uid="uid://d3iu3bhlkx5eo" path="res://GameStuff/vs_solo.gd" id="1_8e0q8"]
+[ext_resource type="Texture2D" uid="uid://ctv1h2ph2jvwf" path="res://Assets/VS.png" id="2_x5p8y"]
+[ext_resource type="Texture2D" uid="uid://k334v1qbwp1e" path="res://Assets/flame_loop.png" id="3_qm6c1"]
+[ext_resource type="Script" uid="uid://1a6x7ykem1by" path="res://GameStuff/flame_vs_looper.gd" id="4_4p2h4"]
+[ext_resource type="Script" uid="uid://h60xb3efa2v5" path="res://GameStuff/noiselight.gd" id="5_ji4ku"]
+[ext_resource type="LabelSettings" uid="uid://lbv7hjxy3002" path="res://VSName.tres" id="6_te1f2"]
+[ext_resource type="Texture2D" uid="uid://cgqsgpq3kqmkm" path="res://GameStuff/8v8/TEST.png" id="6_xj4cu"]
+[ext_resource type="Texture2D" uid="uid://ppe2ljws0l8n" path="res://Assets/VS_2.png" id="7_fmaba"]
+[ext_resource type="PackedScene" uid="uid://ytksf4py1d38" path="res://GameStuff/credit_scroller.tscn" id="8_6elon"]
+[ext_resource type="PackedScene" uid="uid://df152gwirwy4o" path="res://GameStuff/community_art_showcase.tscn" id="9_o81pb"]
+[ext_resource type="PackedScene" uid="uid://bd3xwpn1t7hb4" path="res://UI/winner.tscn" id="10_og1dm"]
+
+[sub_resource type="Gradient" id="Gradient_vivmo"]
+colors = PackedColorArray(0.5322423, 0.5322424, 0.5322422, 1, 0.7919991, 0.79199916, 0.7919991, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2cqfq"]
+frequency = 0.007
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2cqfq"]
+noise = SubResource("FastNoiseLite_2cqfq")
+color_ramp = SubResource("Gradient_vivmo")
+
+[sub_resource type="Gradient" id="Gradient_2cqfq"]
+offsets = PackedFloat32Array(0, 0.5164609, 0.8168724, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.20048258, 0.20048258, 0.20048258, 1, 0.54115224, 0.54115224, 0.54115224, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yaehf"]
+gradient = SubResource("Gradient_2cqfq")
+fill_from = Vector2(0.45982906, 0)
+fill_to = Vector2(0.47350428, 1)
+
+[node name="VS" type="CanvasLayer" unique_id=1405382374]
+script = ExtResource("1_8e0q8")
+
+[node name="VsSpawn1a" type="Marker2D" parent="." unique_id=299036839]
+position = Vector2(-386, -586)
+
+[node name="VsSpawn1b" type="Marker2D" parent="." unique_id=1782638872]
+position = Vector2(-122, -437)
+
+[node name="VsSpawn1c" type="Marker2D" parent="." unique_id=162428349]
+position = Vector2(-437, -304)
+
+[node name="VsSpawn1d" type="Marker2D" parent="." unique_id=578433531]
+position = Vector2(-173, -157)
+
+[node name="VsSpawn1e" type="Marker2D" parent="." unique_id=1580750206]
+position = Vector2(-484, -24)
+
+[node name="VsSpawn1f" type="Marker2D" parent="." unique_id=1640108041]
+position = Vector2(-208, 110)
+
+[node name="VsSpawn1g" type="Marker2D" parent="." unique_id=980498376]
+position = Vector2(-535, 233)
+
+[node name="VsSpawn1h" type="Marker2D" parent="." unique_id=309557290]
+position = Vector2(-278, 383)
+
+[node name="VsSpawn2a" type="Marker2D" parent="." unique_id=514230207]
+position = Vector2(289, -586)
+
+[node name="VsSpawn2b" type="Marker2D" parent="." unique_id=335515705]
+position = Vector2(553, -437)
+
+[node name="VsSpawn2c" type="Marker2D" parent="." unique_id=904164896]
+position = Vector2(238, -304)
+
+[node name="VsSpawn2d" type="Marker2D" parent="." unique_id=670607419]
+position = Vector2(502, -157)
+
+[node name="VsSpawn2e" type="Marker2D" parent="." unique_id=531687656]
+position = Vector2(191, -24)
+
+[node name="VsSpawn2f" type="Marker2D" parent="." unique_id=1447501235]
+position = Vector2(467, 110)
+
+[node name="VsSpawn2g" type="Marker2D" parent="." unique_id=1396783447]
+position = Vector2(140, 233)
+
+[node name="VsSpawn2h" type="Marker2D" parent="." unique_id=1465139577]
+position = Vector2(397, 383)
+
+[node name="Left" type="Node2D" parent="." unique_id=227121065]
+position = Vector2(-650, -456)
+
+[node name="FlameLeft" type="ColorRect" parent="Left" unique_id=591862726]
+clip_children = 1
+offset_left = -239.0
+offset_top = -543.0
+offset_right = 840.0
+offset_bottom = 1281.0
+rotation = 0.18041053
+metadata/_edit_use_anchors_ = true
+
+[node name="VS" type="Sprite2D" parent="Left/FlameLeft" unique_id=1757802442]
+z_index = 2
+position = Vector2(1029.4236, 851.1004)
+rotation = -0.18041053
+texture = ExtResource("2_x5p8y")
+
+[node name="Flame" type="Sprite2D" parent="Left/FlameLeft" unique_id=47786297]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(1073.1218, 826.74713)
+rotation = -0.18041053
+scale = Vector2(3, 3.6810813)
+texture = ExtResource("3_qm6c1")
+hframes = 4
+vframes = 5
+script = ExtResource("4_4p2h4")
+
+[node name="NoiseLight" type="PointLight2D" parent="Left/FlameLeft" unique_id=766082859]
+light_mask = 1024
+position = Vector2(627.2278, 864.5926)
+scale = Vector2(1.7599533, 3.2155328)
+color = Color(0.85, 0.663, 0.70351666, 1)
+energy = 2.0
+blend_mode = 2
+range_layer_max = 1
+range_item_cull_mask = 1024
+texture = SubResource("NoiseTexture2D_2cqfq")
+script = ExtResource("5_ji4ku")
+
+[node name="PointLight2D" type="PointLight2D" parent="Left/FlameLeft" unique_id=598758812]
+position = Vector2(631.8462, 1036.3718)
+scale = Vector2(13.9654875, 27.533302)
+color = Color(0.9999997, 0.16648796, 0.23776194, 1)
+range_layer_max = 1
+range_item_cull_mask = 1024
+texture = SubResource("GradientTexture2D_yaehf")
+
+[node name="TextureRect" type="TextureRect" parent="Left/FlameLeft" unique_id=657867273]
+modulate = Color(0.43519253, 0.4351922, 0.43519226, 0.9529412)
+light_mask = 33792
+layout_mode = 0
+offset_left = 130.93484
+offset_top = 143.84045
+offset_right = 930.9348
+offset_bottom = 1143.8405
+rotation = -0.17976892
+scale = Vector2(2, 2)
+texture = ExtResource("6_xj4cu")
+
+[node name="SplashName" type="Label" parent="Left" unique_id=135383489]
+offset_left = 26.0
+offset_top = -191.0
+offset_right = 77.0
+offset_bottom = 710.0
+text = "TEAMNAME"
+label_settings = ExtResource("6_te1f2")
+horizontal_alignment = 1
+autowrap_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ACMarker" type="Marker2D" parent="Left" unique_id=1124610943]
+z_index = 1
+position = Vector2(218.00008, 894)
+
+[node name="Right" type="Node2D" parent="." unique_id=57685616]
+position = Vector2(-650, -456)
+
+[node name="FlameRight" type="ColorRect" parent="Right" unique_id=740978873]
+clip_children = 1
+offset_left = 856.99994
+offset_top = -542.99994
+offset_right = 1936.0
+offset_bottom = 1281.0
+rotation = 0.18041053
+metadata/_edit_use_anchors_ = true
+
+[node name="VS" type="Sprite2D" parent="Right/FlameRight" unique_id=425987823]
+z_index = 2
+position = Vector2(40.734314, 1031.4312)
+rotation = -0.18041053
+texture = ExtResource("7_fmaba")
+
+[node name="Flame" type="Sprite2D" parent="Right/FlameRight" unique_id=157989126]
+modulate = Color(0, 0.5666666, 1, 1)
+position = Vector2(-5.0904236, 1023.4062)
+rotation = -0.18041053
+scale = Vector2(3, 3.6810818)
+texture = ExtResource("3_qm6c1")
+hframes = 4
+vframes = 5
+script = ExtResource("4_4p2h4")
+
+[node name="NoiseLight" type="PointLight2D" parent="Right/FlameRight" unique_id=1674338427]
+light_mask = 1024
+position = Vector2(450.78113, 911.0063)
+scale = Vector2(1.7599533, 3.215533)
+color = Color(0.74, 0.805, 1, 1)
+energy = 2.0
+blend_mode = 2
+range_layer_max = 1
+range_item_cull_mask = 1024
+texture = SubResource("NoiseTexture2D_2cqfq")
+script = ExtResource("5_ji4ku")
+
+[node name="PointLight2D" type="PointLight2D" parent="Right/FlameRight" unique_id=410315119]
+light_mask = 1024
+position = Vector2(446.54553, 1083.6045)
+scale = Vector2(13.965487, 27.533304)
+color = Color(0.004681678, 0.50590795, 0.7754403, 1)
+range_layer_max = 1
+range_item_cull_mask = 1024
+texture = SubResource("GradientTexture2D_yaehf")
+
+[node name="TextureRect2" type="TextureRect" parent="Right/FlameRight" unique_id=2144028248]
+modulate = Color(0.43519253, 0.4351922, 0.43519226, 0.9529412)
+light_mask = 33792
+layout_mode = 0
+offset_left = -947.2772
+offset_top = 340.49945
+offset_right = -147.27722
+offset_bottom = 1340.4995
+rotation = -0.17976892
+scale = Vector2(2, 2)
+texture = ExtResource("6_xj4cu")
+
+[node name="ACMarker" type="Marker2D" parent="Right" unique_id=1960637875]
+z_index = 1
+position = Vector2(1081.0001, 894)
+
+[node name="SplashName" type="Label" parent="Right" unique_id=1993259528]
+offset_left = 1231.0
+offset_top = -190.0
+offset_right = 1271.0
+offset_bottom = 711.0
+text = "TEAMNAME"
+label_settings = ExtResource("6_te1f2")
+horizontal_alignment = 1
+autowrap_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1908030039]
+volume_db = 5.0
+
+[node name="CreditScroller" parent="." unique_id=894832924 instance=ExtResource("8_6elon")]
+offset_left = -802.909
+offset_top = -515.4545
+offset_right = 647.091
+offset_bottom = -402.45453
+scale = Vector2(1.1, 1.1)
+
+[node name="CommunityArt" parent="." unique_id=1879221597 instance=ExtResource("9_o81pb")]
+visible = false
+
+[node name="Winner" parent="." unique_id=219818636 instance=ExtResource("10_og1dm")]
+offset_left = -791.00006
+offset_top = -55.000008
+offset_right = 729.99994
+offset_bottom = 98.99999
+scale = Vector2(1.05, 1.05)

@@ -169,7 +169,7 @@ func winner_display():
 
 	var delay = 0.85
 
-	vs.winner_display(winner)
+	Global.winner_bar.emit(winner)
 	if winner == null:
 		audio_stream_player.stream = TIE
 		audio_stream_player.play()

@@ -10,18 +10,22 @@
 [ext_resource type="Texture2D" uid="uid://bcrpkb5reda0i" path="res://Balls/Fighters/Katie/OCBL_katiebeach_hurt.png" id="8_p2u0b"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_scuxh"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="10_7eidy"]
+[ext_resource type="Texture2D" uid="uid://crh7y634hvfh" path="res://Balls/Fighters/Katie/Halloween/halloweenkatie_hurt.png" id="10_eb645"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="10_qaflo"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="11_d2pf8"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="12_7e6m6"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_uq4i4"]
 [ext_resource type="Texture2D" uid="uid://bc0ibwh6wmfjq" path="res://Balls/Fighters/Katie/katieweapon.png" id="14_t0m3m"]
 [ext_resource type="AudioStream" uid="uid://dxshh4ljluyk8" path="res://Balls/Fighters/Katie/name_katie.wav" id="17_qaflo"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="17_qr3lq"]
 [ext_resource type="Texture2D" uid="uid://dvac5qtrxbcor" path="res://Balls/Fighters/Katie/katieVs.png" id="17_t0m3m"]
+[ext_resource type="Texture2D" uid="uid://bfhx0wj6xxkkr" path="res://Balls/Fighters/Katie/Halloween/halloweenkatie_weaponWRENCH.png" id="18_eb645"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_fksql"]
+[ext_resource type="Texture2D" uid="uid://ch335672y3w3v" path="res://Balls/Fighters/Katie/Halloween/halloweenkatie_default.png" id="19_3osyu"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_74kkg"]
 [ext_resource type="Texture2D" uid="uid://0eh15dcrtube" path="res://Balls/Fighters/Katie/Beach_Katie_OBCL_2.1_like_for_real.png" id="19_w80qw"]
-[ext_resource type="Script" uid="uid://dlc2u42j6uahv" path="res://GameStuff/splashart_skin_hider.gd" id="20_v8gir"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_vndsj"]
+[ext_resource type="Texture2D" uid="uid://csb1p7t3c7gvc" path="res://Balls/Fighters/Katie/Halloween/halloweenkatie_splashart.png" id="21_p2u0b"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="23_ynggr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
@@ -63,12 +67,14 @@ ball = NodePath("..")
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_qaflo")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("19_3osyu"),
 "Summer": ExtResource("6_ynggr")
 })
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("6_f665h")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("10_eb645"),
 "Summer": ExtResource("8_p2u0b")
 })
 
@@ -84,7 +90,7 @@ ball = NodePath("..")
 rotation_rate = 6.5
 normalizer_rate = 10.0
 bounce_spin_boost = 4.5
-flipper_min = 6.0
+flipper_min = 4.0
 
 [node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1578197751 node_paths=PackedStringArray("ball")]
 position = Vector2(86, 0)
@@ -117,10 +123,15 @@ self_knockback = 164.0
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1582419570]
 position = Vector2(-1, 0)
 
-[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=387217753]
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=387217753 node_paths=PackedStringArray("ball")]
 position = Vector2(-20.00003, -5)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("14_t0m3m")
+script = ExtResource("17_qr3lq")
+ball = NodePath("../../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("18_eb645")
+})
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=932616732 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_fksql")
@@ -152,6 +163,7 @@ text = "Katieverse"
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(250334219, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_qaflo")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("19_3osyu"),
 "Summer": ExtResource("6_ynggr")
 })
 
@@ -160,6 +172,7 @@ name_sound = ExtResource("17_qaflo")
 name_text = "Katie"
 splasharts = {
 "Default": NodePath("TextureRect"),
+"Halloween": NodePath("Halloween"),
 "Summer": NodePath("SummerRect")
 }
 
@@ -171,7 +184,19 @@ offset_bottom = 1039.0
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("17_t0m3m")
 
-[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1628809918 node_paths=PackedStringArray("ball_stat_display")]
+[node name="Halloween" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1897200960]
+light_mask = 33792
+layout_mode = 0
+offset_left = -593.0
+offset_top = -667.80005
+offset_right = 534.2727
+offset_bottom = 910.3817
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("21_p2u0b")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=1628809918]
 visible = false
 light_mask = 1024
 layout_mode = 0
@@ -183,8 +208,6 @@ scale = Vector2(1.1, 1.1)
 texture = ExtResource("19_w80qw")
 expand_mode = 4
 stretch_mode = 4
-script = ExtResource("20_v8gir")
-ball_stat_display = NodePath("../../..")
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(250334219, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.55140865, 0.80886877, 0.31624147, 1)

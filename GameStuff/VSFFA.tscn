@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://1a6x7ykem1by" path="res://GameStuff/flame_vs_looper.gd" id="4_brcn3"]
 [ext_resource type="Script" uid="uid://h60xb3efa2v5" path="res://GameStuff/noiselight.gd" id="5_s5sym"]
 [ext_resource type="Texture2D" uid="uid://ppe2ljws0l8n" path="res://Assets/VS_2.png" id="6_j804y"]
-[ext_resource type="PackedScene" uid="uid://ytksf4py1d38" path="res://GameStuff/credit_scroller.tscn" id="7_2441o"]
 [ext_resource type="PackedScene" uid="uid://df152gwirwy4o" path="res://GameStuff/community_art_showcase.tscn" id="9_rxnok"]
 [ext_resource type="PackedScene" uid="uid://bd3xwpn1t7hb4" path="res://UI/winner.tscn" id="10_ah6jx"]
 
@@ -222,13 +221,6 @@ texture = SubResource("GradientTexture2D_yaehf")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=769109821]
 volume_db = 12.0
-
-[node name="CreditScroller" parent="." unique_id=894832924 instance=ExtResource("7_2441o")]
-offset_left = -805.5
-offset_top = -572.424
-offset_right = 644.5
-offset_bottom = -459.424
-scale = Vector2(1.1, 1.1)
 
 [node name="CommunityArt" parent="." unique_id=562241288 instance=ExtResource("9_rxnok")]
 

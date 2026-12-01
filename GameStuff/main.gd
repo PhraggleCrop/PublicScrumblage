@@ -3,8 +3,15 @@ extends Node2D
 ## IF TRUE, PAUSES GAME FROM RUNNING AUTOMATICALLY
 ## TOOL TO HELP WITH RECORDING STUFF
 @export var space_to_play:bool=false
+
+## BEST OF 2s OR 4s ROUND UP TO THEIR HIGHER EQUIVALENT (Bo3 | Bo5)
+## ANY NUMBER ABOVE 9 WILL DEFAULT BACK TO BEST OF 9
+@export var best_of : int = 1
+
 @export var ball1_res: Resource
+@export var skin_name: String = ""
 @export var ball2_res: Resource
+@export var skin_name_2: String = ""
 
 @onready var spawnpos_1 = $Spawnpos1
 @onready var spawnpos_2 = $Spawnpos2
@@ -31,7 +38,8 @@ var p1: Dictionary = {}
 var p2: Dictionary = {}
 
 func loop_pause():
-	if space_to_play:
+	var round = find_child("BestOfTracker").round
+	if space_to_play and round == 1:
 		var loop = true
 		while loop:
 			await get_tree().create_timer(0.1).timeout
@@ -43,20 +51,27 @@ func _ready():
 	Global.game_mode=Global.GAME_MODES.ONEVONE
 	$VS.visible = true
 	$Winner.visible = false
-
+	
 	EventManager.won.connect(winner_display)
-
+	
 	setup_players()
 	setup_stats()
-	
+	await get_tree().process_frame
 	var arts = get_tree().get_nodes_in_group("SplashArt")
 	setup_splash_arts(arts)
 	setup_names(arts)
 	setup_quotes()
-	
-
-	await intro_sequence()
-
+	if RoundSystem.best_of>1 and RoundSystem.team_1_score>0 or RoundSystem.team_2_score>0:
+		$VS/Left.global_position  += Vector2(-offsetter, 0)
+		$VS/Right.global_position += Vector2(offsetter,  0)
+		
+		EventManager.start_music()
+		MusicManager.play_all_layers(1.5)
+		
+		await get_tree().create_timer(1.6).timeout
+	else:
+		await intro_sequence()
+		%AnimationPlayer.play("move")
 	EventManager.start_round()
 	
 
@@ -66,6 +81,7 @@ func setup_players():
 	if ball1_res:
 		var b1 = ball1_res.instantiate()
 		b1.global_position = spawnpos_1.global_position
+		b1.skin=skin_name if skin_name!="" else Global.skin_mode
 		add_child(b1)
 		b1.set_team(1)
 		p1["BALL"] = b1
@@ -73,6 +89,8 @@ func setup_players():
 	if ball2_res:
 		var b2 = ball2_res.instantiate()
 		b2.global_position = spawnpos_2.global_position
+		
+		b2.skin=skin_name_2 if skin_name_2!="" else Global.skin_mode
 		add_child(b2)
 		b2.set_team(2)
 		p2["BALL"] = b2
@@ -113,6 +131,9 @@ func setup_names(arts):
 
 	$VS/Left/SplashName.text = arts[0].name_text.to_upper()
 	$VS/Right/SplashName.text = arts[1].name_text.to_upper()
+	
+	p1["SFX_NAME"] = arts[0].name_sound
+	p2["SFX_NAME"] = arts[1].name_sound
 
 
 func setup_quotes():
@@ -127,12 +148,16 @@ func setup_quotes():
 
 
 func intro_sequence():
-	await get_tree().create_timer(0.2).timeout
+	await get_tree().create_timer(0.1).timeout
 	Global.quake_trigger.emit(1.8)
-	SoundQueue.play("res://Sounds/SSBINTRO.mp3", 0.76, 0.6)
+	if Global.skin_mode=="Halloween":
+		SoundQueue.play("res://Sounds/spook_into.wav")
+		$Special/AnimationPlayer.play("IntroSpooky")
+	else:
+		SoundQueue.play("res://Sounds/SSBINTRO.mp3", 0.76, 0.6)
 
-	await get_tree().create_timer(1.16).timeout
-
+	await get_tree().create_timer(0.6).timeout
+	
 
 	var arts = get_tree().get_nodes_in_group("SplashArt")
 	
@@ -142,8 +167,6 @@ func intro_sequence():
 		arts[1].alignment_chart.visual_effect()
 		
 	if arts.size() >= 2:
-		p1["SFX_NAME"] = arts[0].name_sound
-		p2["SFX_NAME"] = arts[1].name_sound
 		await sound_names()
 
 
@@ -165,6 +188,7 @@ func intro_sequence():
 
 func winner_display():
 	
+	
 	var arts = get_tree().get_nodes_in_group("SplashArt")
 	if arts[0].alignment_chart:
 		arts[0].alignment_chart.visible=false
@@ -179,19 +203,23 @@ func winner_display():
 	
 	await get_tree().create_timer(0.8).timeout
 	EventManager.win_stinger()
+	
+	
 	await get_tree().create_timer(2.65).timeout
 	var nodes = get_tree().get_nodes_in_group("Main")
 	var winner = get_winner(nodes)
 
 	var delay = 0.85
 
-	vs.winner_display(winner)
+	Global.winner_bar.emit(winner)
 	
 	
 	
 	if winner == null:
+		await get_tree().create_timer(1).timeout
 		audio_stream_player.stream = TIE
 		audio_stream_player.play()
+		await get_tree().create_timer(1).timeout
 
 	elif is_p1_winner(winner):
 		$VS/Left.visible = true
@@ -240,7 +268,8 @@ func is_p2_winner(winner):
 
 
 func winner_audio(p):
-	
+	if !RoundSystem.win_con_met():
+		return
 	audio_stream_player.stream = p["SFX_NAME"]
 	audio_stream_player.play()
 
@@ -254,17 +283,17 @@ func sound_names():
 	audio_stream_player.stream = p1["SFX_NAME"]
 	audio_stream_player.play()
 
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.8).timeout
 
 	audio_stream_player.stream = VERSUS
 	audio_stream_player.play()
 
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.8).timeout
 
 	audio_stream_player.stream = p2["SFX_NAME"]
 	audio_stream_player.play()
 	
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.8).timeout
 
 
 func _process(delta):
@@ -282,3 +311,4 @@ func slide_out_and_back(node, target: Vector2):
 	tween.set_trans(Tween.TRANS_EXPO)
 	tween.tween_property(node, "global_position", target, 0.65)
 	tween.tween_callback(func(): node.visible = false)
+	

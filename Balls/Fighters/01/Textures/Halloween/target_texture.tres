@@ -1,0 +1,11 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://b0350rgpdctcf"]
+
+[ext_resource type="Texture2D" uid="uid://6p1qusqy3c11" path="res://Balls/Fighters/01/Textures/Halloween/01_HWtarget.png" id="1_35ytw"]
+[ext_resource type="Texture2D" uid="uid://c27yiv4detqp1" path="res://Balls/Fighters/01/Textures/Halloween/01_HWtarget2.png" id="2_qm7db"]
+
+[resource]
+frames = 2
+frame_0/texture = ExtResource("1_35ytw")
+frame_0/duration = 0.15
+frame_1/texture = ExtResource("2_qm7db")
+frame_1/duration = 0.15

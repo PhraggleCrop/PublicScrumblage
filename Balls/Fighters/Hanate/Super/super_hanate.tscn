@@ -1,0 +1,1297 @@
+[gd_scene format=3 uid="uid://b5v5kr1ai0cy"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_tlwq3"]
+[ext_resource type="Script" uid="uid://c5wcbf8wx66or" path="res://Balls/Fighters/Hanate/Super/SUPERhanate_script.gd" id="2_878xu"]
+[ext_resource type="Texture2D" uid="uid://dt7dcf505ao5r" path="res://Balls/Fighters/Hanate/Super/UpgradeArrow.png" id="2_pjs70"]
+[ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="3_y88ym"]
+[ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="4_afos1"]
+[ext_resource type="PackedScene" uid="uid://csci2dfu7cv2n" path="res://Balls/Components/after_imager_sb.tscn" id="5_l063o"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="5_xiei4"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_7yjam"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="7_esh7s"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="8_453c3"]
+[ext_resource type="Texture2D" uid="uid://bc2sc2ev4xoo3" path="res://Balls/Fighters/Hanate/Textures/HanateStar.png" id="8_sa0he"]
+[ext_resource type="Texture2D" uid="uid://bph6uniud76h2" path="res://Balls/Fighters/Hanate/Textures/Default/HanateMain_Super.png" id="9_h4u4m"]
+[ext_resource type="Texture2D" uid="uid://sjaicrtdnwlj" path="res://Balls/Fighters/Hanate/Textures/HanateFlash.png" id="9_hnm8m"]
+[ext_resource type="Texture2D" uid="uid://8d8k2v8pqnou" path="res://Balls/Fighters/Hanate/Textures/OutlinedCircle.png" id="10_a5l4y"]
+[ext_resource type="Texture2D" uid="uid://4176prg8gvjb" path="res://Balls/Fighters/Hanate/Textures/Default/HanateCast_Super.png" id="11_87kt3"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="12_mev7i"]
+[ext_resource type="Texture2D" uid="uid://c8cms8uigb443" path="res://Assets/Circular_Outline.png" id="12_q6wj0"]
+[ext_resource type="Texture2D" uid="uid://hnf6tb86dgb2" path="res://Balls/Fighters/Hanate/Super/Cutter.png" id="13_d5u6u"]
+[ext_resource type="Texture2D" uid="uid://bax5gw1d5nxxj" path="res://Balls/Fighters/Hanate/Textures/Default/HanateHurt_Super.png" id="14_50aj3"]
+[ext_resource type="Texture2D" uid="uid://cg8tw202uibxc" path="res://Balls/Fighters/Hanate/Super/Upgrade1.png" id="14_nvvae"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="16_5wcs0"]
+[ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="17_1muk7"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="18_w75gs"]
+[ext_resource type="Texture2D" uid="uid://dgnwgsu5l5gft" path="res://Assets/square.png" id="19_6cviq"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="20_6tp0w"]
+[ext_resource type="Texture2D" uid="uid://dv25m4jiefjmu" path="res://Balls/Fighters/Hanate/Textures/Default/HanateCrystalFill.png" id="21_cfkcd"]
+[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="21_cquny"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="22_xjrk8"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="23_2eo47"]
+[ext_resource type="Texture2D" uid="uid://cddqqxb2g86wl" path="res://Balls/Fighters/Hanate/Textures/Default/HanateCrystal.png" id="24_0lj74"]
+[ext_resource type="Texture2D" uid="uid://k7jnmdjibmwk" path="res://Balls/Fighters/Hanate/Textures/HanateEnergyGather.png" id="24_hnm8m"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="25_qc7g0"]
+[ext_resource type="Texture2D" uid="uid://cn20c5kkq8hkn" path="res://Balls/Fighters/Hanate/Textures/ThinLine.png" id="28_a5l4y"]
+[ext_resource type="Texture2D" uid="uid://cn5svai1offj2" path="res://Balls/Fighters/Hanate/Textures/BeamShockwave.png" id="29_24424"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="29_qbt7r"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="30_nvuci"]
+[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="31_umta5"]
+[ext_resource type="AudioStream" uid="uid://iohfs51qtlkl" path="res://Balls/Fighters/Hanate/Sounds/hanate_beam_fire.wav" id="33_d7abn"]
+[ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="34_o8y5i"]
+[ext_resource type="AudioStream" uid="uid://dh4kp6ah4dcmj" path="res://Balls/Fighters/Hanate/Sounds/hanate_beam_loop.wav" id="34_wlq3w"]
+[ext_resource type="Texture2D" uid="uid://bpfeab1t7wvaj" path="res://Balls/Fighters/Hanate/Textures/Default/galaxy.png" id="36_16jx6"]
+[ext_resource type="FontFile" uid="uid://bohcobx0sujyh" path="res://Balls/Fighters/Hanate/Super/Super_Title.TTF" id="36_gajus"]
+[ext_resource type="AudioStream" uid="uid://dk6srl0dminnl" path="res://Balls/Fighters/Hanate/Sounds/name_hanate.wav" id="36_mp6jf"]
+[ext_resource type="PackedScene" uid="uid://dabjbvbhds20a" path="res://Balls/Components/super_form_vs_art_anim.tscn" id="36_xnnf1"]
+[ext_resource type="Texture2D" uid="uid://hsschdbhhwwn" path="res://Balls/Fighters/Hanate/Textures/Default/HanateVS_Super.png" id="37_5tenb"]
+[ext_resource type="Script" uid="uid://db6o5mlii3s5b" path="res://GameStuff/icon_skin_swapper.gd" id="37_hc08d"]
+[ext_resource type="FontFile" uid="uid://d1k8kwk1udj3y" path="res://Balls/Fighters/Hanate/Super/Super_Description.ttf" id="38_fjbcs"]
+[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="38_fkkr6"]
+[ext_resource type="Texture2D" uid="uid://dbfnb3fxko5g2" path="res://Balls/Fighters/Hanate/Textures/Default/HanateVS.png" id="38_gqmgg"]
+[ext_resource type="Texture2D" uid="uid://d3cj3d352jkph" path="res://Balls/Fighters/Hanate/Super/Upgrade2.png" id="38_kwlal"]
+[ext_resource type="Texture2D" uid="uid://ffrb2wtimqt6" path="res://Balls/Fighters/Hanate/Super/Upgrade3.png" id="39_d5u6u"]
+[ext_resource type="Texture2D" uid="uid://b3pqejcdi6fre" path="res://Balls/Fighters/Hanate/Super/Upgrade4.png" id="40_gajus"]
+[ext_resource type="Texture2D" uid="uid://cl8j2x2ygvhqg" path="res://Assets/boom.png" id="40_vfp45"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eqj4r"]
+radius = 272.0
+
+[sub_resource type="Curve" id="Curve_wflbm"]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 0.5263158), 0.0, 13.605262, 0, 0, Vector2(0.21276598, 1.5), 0.0, 0.0, 0, 0, Vector2(0.87234044, 0), -4.397661, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_33ot0"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_eqj4r"]
+_limits = [0.0, 5.0, 0.0, 1.0]
+_data = [Vector2(0, 2.4199743), 0.0, 0.0, 0, 0, Vector2(0.12420382, 3.7099872), 0.0, 0.0, 0, 0, Vector2(0.74840766, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_kwlal"]
+colors = PackedColorArray(1, 1, 1, 1, 0.56078434, 1, 1, 0.34117648)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_eqj4r"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_o2hqj"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.58553654), 0.0, 2.9259095, 0, 0, Vector2(0.15605097, 1.8002563), 1.1715353, 1.1715353, 0, 0, Vector2(0.99626863, 0.019440055), -0.08739246, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_d5u6u"]
+offsets = PackedFloat32Array(0, 0.37944663, 1)
+colors = PackedColorArray(0.9824665, 0.99326414, 1, 1, 0.3254902, 1, 0.99607843, 0.972549, 0.6541325, 0.51102203, 1, 0)
+
+[sub_resource type="Curve" id="Curve_c2qxf"]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 0.235955), 0.0, 0.44799668, 0, 0, Vector2(0.27070063, 1.1966293), -1.1697412e-06, -1.1697412e-06, 0, 0, Vector2(0.65286624, 0), 0.17709213, -1.6333227, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_mcqm2"]
+offsets = PackedFloat32Array(0.017361112, 0.15972222, 0.46875, 0.8819444)
+colors = PackedColorArray(0.9, 0.9716667, 1, 0, 0.3254902, 1, 0.99607843, 0.43529412, 1, 1, 1, 0.78431374, 0.35000002, 0.81583333, 1, 0.34509805)
+
+[sub_resource type="Gradient" id="Gradient_c2qxf"]
+offsets = PackedFloat32Array(0, 0.46875, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.3254902, 1, 0.99607843, 0.43529412, 0.1754844, 0.58634114, 0.58011603, 0)
+
+[sub_resource type="Curve" id="Curve_y5akx"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1.6837391), 0.0, 0.0, 0, 0, Vector2(0.1401274, 2), 1.3066599, 1.3066599, 0, 0, Vector2(1, 2), -0.90898234, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_mbnqn"]
+offsets = PackedFloat32Array(0, 0.125, 0.6736111)
+colors = PackedColorArray(0.8764274, 0.94573575, 1, 0, 1, 1, 1, 1, 0.3254902, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_16jx6"]
+_data = [Vector2(0, 0.23387092), 0.0, 0.0, 0, 0, Vector2(0.4440994, 1), 4.0806446, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_rl3br"]
+offsets = PackedFloat32Array(0, 0.48986486)
+colors = PackedColorArray(1, 1, 1, 0.49411765, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_hjhv8"]
+offsets = PackedFloat32Array(0, 0.71875)
+colors = PackedColorArray(1, 1, 1, 0.7294118, 0.7884625, 0.85160697, 0.9999978, 0)
+
+[sub_resource type="Curve" id="Curve_b7r6n"]
+_limits = [-1.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.56378603), 0.0, 1.3408014, 0, 0, Vector2(1, 2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_yu6du"]
+_limits = [0.0, 15.0, 0.0, 1.0]
+_data = [Vector2(0, 12.5032015), 0.0, 0.0, 0, 0, Vector2(0.73566884, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_mqf0c"]
+_data = [Vector2(0, 0.5146198), 0.0, 3.463159, 0, 0, Vector2(0.31205672, 0.877193), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.555921, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_yp8eq"]
+offsets = PackedFloat32Array(0, 0.12846348, 0.37531486, 0.64483625, 0.7657431)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0.3254902, 1, 1, 1, 0.3254902, 1, 1, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 70.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mqf0c"]
+radius = 108.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1ox0"]
+size = Vector2(1906, 80.08414)
+
+[sub_resource type="Curve" id="Curve_1ptb1"]
+_data = [Vector2(0, 1), 0.0, -2.1033998, 0, 0, Vector2(1, 0), -0.24123016, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_y5akx"]
+offsets = PackedFloat32Array(0, 0.2638889, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.85882354, 1, 1, 1, 0.5385003, 0.4115712, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_gajus"]
+offsets = PackedFloat32Array(0, 0.37944663, 1)
+colors = PackedColorArray(0.9824665, 0.99326414, 1, 1, 0.3254902, 1, 1, 0.972549, 0.6541325, 0.51102203, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_yi14w"]
+colors = PackedColorArray(1, 1, 1, 1, 0.3254902, 1, 1, 0.34117648)
+
+[sub_resource type="Gradient" id="Gradient_lfecx"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.17254902)
+
+[sub_resource type="Curve" id="Curve_33ot0"]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5487013, 1.1294234), 0.0, 0.0, 0, 0, Vector2(1, 0.8466579), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_flx30"]
+offsets = PackedFloat32Array(0, 0.37944663, 1)
+colors = PackedColorArray(0.9824665, 0.99326414, 1, 1, 0.3254902, 1, 1, 0.972549, 0.6541325, 0.51102203, 1, 0)
+
+[sub_resource type="Curve" id="Curve_mcqm2"]
+_data = [Vector2(0, 0.50064033), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_1ptb1"]
+offsets = PackedFloat32Array(0, 0.47916666, 1)
+colors = PackedColorArray(1, 1, 1, 0.34509805, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_flx30"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.6682868), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_mbnqn"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.26114652, 1.5172858), 3.4174116, 3.4174116, 0, 0, Vector2(1, 2), -2.7875497, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_j8xia"]
+offsets = PackedFloat32Array(0, 0.7743056)
+colors = PackedColorArray(1, 1, 1, 0.68235296, 1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_airei"]
+font = ExtResource("36_gajus")
+font_size = 24
+font_color = Color(0.90588236, 0.9529412, 0.9529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_u56u5"]
+line_spacing = -3.0
+font = ExtResource("38_fjbcs")
+font_size = 38
+font_color = Color(0.90639853, 0.9514076, 0.9512939, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4t1g5"]
+line_spacing = -3.0
+font = ExtResource("38_fjbcs")
+font_size = 26
+font_color = Color(0.9025, 0.95, 0.95, 0.6901961)
+
+[sub_resource type="Curve" id="Curve_ptfh0"]
+_data = [Vector2(0, 1), 0.0, -0.7444674, 0, 0, Vector2(0.36553526, 0), -5.6209526, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_yp8eq"]
+curve = SubResource("Curve_ptfh0")
+
+[sub_resource type="Gradient" id="Gradient_nvvae"]
+offsets = PackedFloat32Array(0.072829135, 0.19327731, 0.28011206)
+colors = PackedColorArray(0.3254902, 1, 0.99607843, 1, 1, 1, 1, 1, 0.3254902, 1, 0.99607843, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nvvae"]
+gradient = SubResource("Gradient_nvvae")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mqf0c"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 200.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.39999998
+scale_max = 0.39999998
+color_ramp = SubResource("GradientTexture1D_nvvae")
+alpha_curve = SubResource("CurveTexture_yp8eq")
+
+[sub_resource type="Curve" id="Curve_ggx2m"]
+_data = [Vector2(0.07832898, 0.013157964), 0.0, 0.0, 0, 0, Vector2(0.26370758, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.4951189, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_y7jf3"]
+curve = SubResource("Curve_ggx2m")
+
+[sub_resource type="Curve" id="Curve_nvvae"]
+_data = [Vector2(0.07832898, 0), 0.0, 0.0, 0, 0, Vector2(0.23498696, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -4.012914, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_eysc3"]
+curve = SubResource("Curve_nvvae")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ptfh0"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(50, 3, 1)
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 30.0
+gravity = Vector3(0, -100, 0)
+linear_accel_min = 1.9999977
+linear_accel_max = 1.9999977
+scale_min = 0.03
+scale_max = 0.03
+scale_curve = SubResource("CurveTexture_eysc3")
+alpha_curve = SubResource("CurveTexture_y7jf3")
+
+[sub_resource type="Curve" id="Curve_hc08d"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8668407, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_fkkr6"]
+curve = SubResource("Curve_hc08d")
+
+[sub_resource type="Curve" id="Curve_ws33f"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.046997387, 1), 0.5814774, 0.5814774, 0, 0, Vector2(0.09660575, 1), -2.834704, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ptfh0"]
+curve = SubResource("Curve_ws33f")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yp8eq"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 0.7
+scale_curve = SubResource("CurveTexture_ptfh0")
+alpha_curve = SubResource("CurveTexture_fkkr6")
+
+[sub_resource type="Animation" id="Animation_j7bam"]
+resource_name = "Boom"
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-5.9604645e-08, 0.041666627, 0.08333328, 0.12499994, 0.16666663, 0.20833331, 0.24999994, 0.29166663, 0.3333333, 0.375, 0.41666663, 0.4583333, 0.5, 0.5416667, 0.5833333, 0.625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11, 12, 13, 14, 15, 16, 0, 1, 2, 3, 4, 5, 6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_n7cwa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_flx30"]
+_data = {
+&"Boom": SubResource("Animation_j7bam"),
+&"RESET": SubResource("Animation_n7cwa")
+}
+
+[node name="SuperHanateBall" type="RigidBody2D" unique_id=1588355393 groups=["Super"]]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_tlwq3")
+velocity = 700.0
+bounce_speed_boost = 470.0
+
+[node name="SuperHanateScript" type="Node" parent="." unique_id=454580055]
+script = ExtResource("2_878xu")
+charge_base_damage = 14
+lazer_duration = 1.8
+base_width = 1.5
+star_count = 6
+shoot_delay = 0.2
+
+[node name="Autogain" type="Node" parent="SuperHanateScript" unique_id=433179568 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("3_y88ym")
+meter_manager = NodePath("../../MeterManager")
+gain_rate = 22.0
+
+[node name="Afterimager" type="Node" parent="SuperHanateScript" unique_id=102310283 node_paths=PackedStringArray("ball", "visual")]
+script = ExtResource("4_afos1")
+active = false
+ball = NodePath("../..")
+visual = NodePath("../../Visuals")
+delay = 0.04
+starting_a = 0.8
+
+[node name="Superball Afterimager" parent="SuperHanateScript" unique_id=1340659784 node_paths=PackedStringArray("ball", "visual") instance=ExtResource("5_l063o")]
+ball = NodePath("../..")
+visual = NodePath("../../Visuals")
+
+[node name="ContactDamager" type="Node" parent="." unique_id=365402452 node_paths=PackedStringArray("ball")]
+script = ExtResource("5_xiei4")
+enabled = false
+ball = NodePath("..")
+tick_wait = 0.5
+knockback = 35.0
+self_knockback = 25.0
+crit_chance = 1.0
+crit_multiplier = 1.0
+
+[node name="HitProcessor" type="Node" parent="." unique_id=1702066021 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_7yjam")
+ball = NodePath("..")
+
+[node name="ExplosionRadius" type="Area2D" parent="." unique_id=128109047]
+collision_layer = 0
+collision_mask = 96
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionRadius" unique_id=1122784847]
+shape = SubResource("CircleShape2D_eqj4r")
+debug_color = Color(0.285, 0.5066667, 0.95, 0.09019608)
+
+[node name="SuperAuraBall" type="CPUParticles2D" parent="." unique_id=1743272367]
+position = Vector2(-1.9073486e-06, -2.1769644e-10)
+rotation = 0.00022639148
+amount = 20
+texture = ExtResource("7_esh7s")
+lifetime = 0.24
+preprocess = 0.3
+emission_shape = 1
+emission_sphere_radius = 60.0
+direction = Vector2(0, -1)
+spread = 0.0
+gravity = Vector2(0, -1000)
+initial_velocity_min = 300.0
+initial_velocity_max = 600.0
+scale_amount_min = 0.2
+scale_amount_max = 0.3
+scale_amount_curve = SubResource("Curve_wflbm")
+color = Color(0.3254902, 1, 0.99607843, 1)
+color_ramp = SubResource("Gradient_33ot0")
+
+[node name="StarParticles" type="CPUParticles2D" parent="." unique_id=1973115631]
+unique_name_in_owner = true
+z_index = 1
+position = Vector2(-1.9073486e-06, -2.1769644e-10)
+rotation = 0.00022639148
+emitting = false
+amount = 12
+texture = ExtResource("8_sa0he")
+lifetime = 0.23
+one_shot = true
+speed_scale = 0.6
+explosiveness = 1.0
+randomness = 0.5
+lifetime_randomness = 0.1
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 1000.0
+initial_velocity_max = 1000.0
+linear_accel_min = 500.0
+linear_accel_max = 500.0
+angle_min = -70.2
+angle_max = 122.9
+scale_amount_min = 0.15
+scale_amount_max = 0.25
+scale_amount_curve = SubResource("Curve_eqj4r")
+color_ramp = SubResource("Gradient_kwlal")
+
+[node name="HanateShine" type="CPUParticles2D" parent="." unique_id=796350347]
+unique_name_in_owner = true
+z_index = 5
+material = SubResource("CanvasItemMaterial_eqj4r")
+emitting = false
+amount = 1
+texture = ExtResource("9_hnm8m")
+one_shot = true
+speed_scale = 5.0
+explosiveness = 0.8
+local_coords = true
+spread = 0.0
+gravity = Vector2(0, 0)
+scale_amount_min = 0.3
+scale_amount_max = 0.3
+scale_amount_curve = SubResource("Curve_o2hqj")
+color_ramp = SubResource("Gradient_d5u6u")
+
+[node name="FireGather" type="CPUParticles2D" parent="." unique_id=2145577022]
+unique_name_in_owner = true
+emitting = false
+amount = 24
+texture = ExtResource("7_esh7s")
+lifetime = 1.5
+speed_scale = 6.0
+local_coords = true
+emission_shape = 6
+emission_ring_inner_radius = 100.0
+emission_ring_radius = 150.0
+spread = 35.37
+gravity = Vector2(0, 0)
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.2
+radial_accel_min = -224.8
+radial_accel_max = -224.8
+scale_amount_min = 0.2
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("Curve_c2qxf")
+color_ramp = SubResource("Gradient_mcqm2")
+
+[node name="FirePath" type="CPUParticles2D" parent="." unique_id=664037455]
+unique_name_in_owner = true
+emitting = false
+texture = ExtResource("7_esh7s")
+lifetime = 1.5
+speed_scale = 4.0
+spread = 35.37
+gravity = Vector2(0, 0)
+radial_accel_min = -224.8
+radial_accel_max = -224.8
+scale_amount_min = 0.7
+scale_amount_max = 0.7
+scale_amount_curve = SubResource("Curve_c2qxf")
+color_ramp = SubResource("Gradient_c2qxf")
+
+[node name="DashBurst" type="CPUParticles2D" parent="." unique_id=1237027943]
+unique_name_in_owner = true
+light_mask = 0
+emitting = false
+amount = 1
+texture = ExtResource("10_a5l4y")
+one_shot = true
+speed_scale = 1.5
+direction = Vector2(0, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+scale_amount_min = 1.25
+scale_amount_max = 1.25
+scale_amount_curve = SubResource("Curve_y5akx")
+color_ramp = SubResource("Gradient_mbnqn")
+
+[node name="DashAftershock" type="CPUParticles2D" parent="." unique_id=833365845]
+unique_name_in_owner = true
+emitting = false
+amount = 1
+texture = ExtResource("12_q6wj0")
+lifetime = 0.45
+one_shot = true
+gravity = Vector2(0, 0)
+scale_amount_min = 4.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_16jx6")
+color_ramp = SubResource("Gradient_rl3br")
+
+[node name="DashEndParticles" type="CPUParticles2D" parent="." unique_id=1868218125]
+unique_name_in_owner = true
+z_index = 1
+position = Vector2(0, 2.4796484e-10)
+rotation = 0.00022639148
+emitting = false
+amount = 40
+texture = ExtResource("8_sa0he")
+lifetime = 1.17
+one_shot = true
+speed_scale = 1.2
+explosiveness = 1.0
+randomness = 1.0
+use_fixed_seed = true
+seed = 144835054
+lifetime_randomness = 0.1
+emission_shape = 6
+emission_ring_inner_radius = 0.8
+emission_ring_radius = 228.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 400.0
+initial_velocity_max = 700.0
+angular_velocity_min = 400.0
+angular_velocity_max = 800.0
+orbit_velocity_min = -1.0
+orbit_velocity_max = 1.0
+radial_accel_min = -24.39
+radial_accel_max = -24.39
+angle_min = -70.2
+angle_max = 122.9
+scale_amount_min = 0.15
+scale_amount_max = 0.25
+scale_amount_curve = SubResource("Curve_eqj4r")
+color_ramp = SubResource("Gradient_hjhv8")
+
+[node name="GenericGather" type="CPUParticles2D" parent="." unique_id=129264243]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6392157)
+emitting = false
+amount = 3
+texture = ExtResource("10_a5l4y")
+speed_scale = 2.0
+local_coords = true
+spread = 0.0
+gravity = Vector2(0, 0)
+linear_accel_min = 0.05
+linear_accel_max = 97.29
+radial_accel_min = -300.0
+radial_accel_max = -200.0
+radial_accel_curve = SubResource("Curve_b7r6n")
+scale_amount_min = 0.1
+scale_amount_max = 0.1
+scale_amount_curve = SubResource("Curve_yu6du")
+color = Color(1, 1, 1, 0.5137255)
+
+[node name="CutterStart" type="CPUParticles2D" parent="." unique_id=1185722976]
+unique_name_in_owner = true
+emitting = false
+amount = 3
+texture = ExtResource("13_d5u6u")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.3
+local_coords = true
+gravity = Vector2(0, 0)
+angular_velocity_min = 2500.0
+angular_velocity_max = 2500.0
+scale_amount_min = 0.8
+scale_amount_max = 0.8
+scale_amount_curve = SubResource("Curve_mqf0c")
+color_ramp = SubResource("Gradient_yp8eq")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("8_453c3")]
+ball = NodePath("..")
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+texture = ExtResource("9_h4u4m")
+
+[node name="Casting" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=285207461]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("11_87kt3")
+script = ExtResource("12_mev7i")
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("14_50aj3")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1046730069]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="CutterParry" type="Area2D" parent="." unique_id=718833402 node_paths=PackedStringArray("ball")]
+collision_layer = 112
+collision_mask = 112
+script = ExtResource("17_1muk7")
+ball = NodePath("..")
+active = false
+tick_wait = 0.1
+type = ["PARRY"]
+stat_name = "ParryHitbox"
+metadata/_custom_type_script = "uid://d3q1owtaibrfl"
+
+[node name="ClashBouncer" type="Node" parent="CutterParry" unique_id=1285010933 node_paths=PackedStringArray("ball")]
+script = ExtResource("23_2eo47")
+ball = NodePath("../..")
+disable = true
+cleave = true
+ignore_clash = true
+ignorable = true
+projectile_deflecter = true
+stat_name = "ParryBouncer"
+
+[node name="HitboxDamager" type="Node" parent="CutterParry" unique_id=741464802 node_paths=PackedStringArray("ball")]
+script = ExtResource("18_w75gs")
+ball = NodePath("../..")
+damage = 0.5
+knockback = 500.0
+self_knockback = 0.0
+crit_chance = 0.0
+crit_multiplier = 1.0
+hitstop_scale = 0.0
+hurt_sfx = "uid://c53i1vqlwpjly"
+stat_name = "ParryDamager"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CutterParry" unique_id=197701797]
+shape = SubResource("CircleShape2D_mqf0c")
+debug_color = Color(0, 1, 0.6999998, 0.15686275)
+
+[node name="Rotater" type="Node2D" parent="." unique_id=2010585951 node_paths=PackedStringArray("ball")]
+script = ExtResource("16_5wcs0")
+ball = NodePath("..")
+rotation_rate = 6.5
+normalizer_rate = 19.0
+bounce_spin_boost = 12.0
+flipper_min = 1.5
+aim_mode = "Closest To Direction"
+
+[node name="LazerArea" type="Area2D" parent="Rotater" unique_id=1396294631 node_paths=PackedStringArray("ball")]
+position = Vector2(94, 0)
+collision_layer = 0
+collision_mask = 64
+script = ExtResource("17_1muk7")
+ball = NodePath("../..")
+tick_wait = 0.085
+type = ["LAZER"]
+stat_name = "LazerHitbox"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/LazerArea" unique_id=376407214]
+position = Vector2(981, 0)
+scale = Vector2(1, 1.2237129)
+shape = SubResource("RectangleShape2D_n1ox0")
+disabled = true
+debug_color = Color(0.75711375, 0.36090076, 0.71403307, 0.41960785)
+
+[node name="HitboxDamager" type="Node" parent="Rotater/LazerArea" unique_id=718191579 node_paths=PackedStringArray("ball")]
+script = ExtResource("18_w75gs")
+ball = NodePath("../../..")
+damage = 1.0
+knockback = 30.0
+directional_strength = 0.25
+self_knockback = 0.0
+crit_chance = 0.0
+crit_multiplier = 1.0
+hitstop_scale = 0.1
+hurt_sfx = "uid://bs1fsy6346440"
+stat_name = "LazerDamager"
+
+[node name="ColorRect2" type="ColorRect" parent="Rotater/LazerArea" unique_id=1713261909]
+light_mask = 0
+z_index = -1
+offset_left = 66.0
+offset_top = -20.999996
+offset_right = 1934.0
+offset_bottom = 59.0255
+scale = Vector2(1, 1.2237129)
+pivot_offset = Vector2(683, 125)
+color = Color(0.3254902, 1, 0.99607843, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Rotater/LazerArea/ColorRect2" unique_id=1534161851]
+light_mask = 0
+layout_mode = 0
+offset_left = -126.99997
+offset_top = -14.709335
+offset_right = 2195.9998
+offset_bottom = 59.25325
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(683, 125)
+
+[node name="PointLight2D" type="PointLight2D" parent="Rotater/LazerArea" unique_id=1989491909]
+position = Vector2(761.5, 0)
+scale = Vector2(10.867187, 0.765625)
+blend_mode = 1
+texture = ExtResource("19_6cviq")
+
+[node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1323214935 node_paths=PackedStringArray("ball")]
+position = Vector2(69, 0)
+script = ExtResource("20_6tp0w")
+ball = NodePath("../..")
+
+[node name="WeaponFlipper" type="Node2D" parent="Rotater/WeaponHolder" unique_id=105669273 node_paths=PackedStringArray("rotater")]
+position = Vector2(-69, 0)
+script = ExtResource("21_cquny")
+rotater = NodePath("../..")
+
+[node name="WeaponHitbox" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=1301379483 node_paths=PackedStringArray("ball") instance=ExtResource("22_xjrk8")]
+position = Vector2(114.04, 0)
+collision_mask = 32
+ball = NodePath("../../../..")
+type = ["WEAPON", "CRYSTAL"]
+
+[node name="EnergyGather" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=820815063]
+unique_name_in_owner = true
+position = Vector2(-18.04, 2.1769644e-10)
+rotation = 0.00022639148
+scale = Vector2(1, 1.223713)
+emitting = false
+amount = 1
+texture = ExtResource("24_hnm8m")
+lifetime = 0.5
+one_shot = true
+speed_scale = 1.2
+local_coords = true
+gravity = Vector2(0, 0)
+angular_velocity_min = -600.0
+angular_velocity_max = -600.0
+scale_amount_curve = SubResource("Curve_1ptb1")
+color_ramp = SubResource("Gradient_y5akx")
+
+[node name="GatherShine" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=967162057]
+unique_name_in_owner = true
+z_index = 5
+material = SubResource("CanvasItemMaterial_eqj4r")
+position = Vector2(-18.04, 0)
+emitting = false
+amount = 1
+texture = ExtResource("9_hnm8m")
+one_shot = true
+speed_scale = 5.0
+explosiveness = 0.8
+local_coords = true
+spread = 0.0
+gravity = Vector2(0, 0)
+angle_min = 45.0
+angle_max = 45.0
+scale_amount_min = 0.1
+scale_amount_max = 0.1
+scale_amount_curve = SubResource("Curve_o2hqj")
+color_ramp = SubResource("Gradient_gajus")
+
+[node name="BeamReadyParticles" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1964795521]
+unique_name_in_owner = true
+z_index = 1
+position = Vector2(-19.04, -2.4796484e-10)
+rotation = 0.00022639148
+emitting = false
+texture = ExtResource("8_sa0he")
+lifetime = 0.23
+one_shot = true
+speed_scale = 0.6
+explosiveness = 1.0
+randomness = 0.5
+lifetime_randomness = 0.1
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 1000.0
+initial_velocity_max = 1000.0
+linear_accel_min = 500.0
+linear_accel_max = 500.0
+angle_min = -70.2
+angle_max = 122.9
+scale_amount_min = 0.15
+scale_amount_max = 0.25
+scale_amount_curve = SubResource("Curve_eqj4r")
+color_ramp = SubResource("Gradient_yi14w")
+
+[node name="BeamGather" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=546440436]
+unique_name_in_owner = true
+position = Vector2(-17.04, 0)
+emitting = false
+amount = 30
+texture = ExtResource("8_sa0he")
+lifetime = 1.5
+speed_scale = 6.0
+local_coords = true
+emission_shape = 6
+emission_ring_inner_radius = 100.0
+emission_ring_radius = 150.0
+spread = 35.37
+gravity = Vector2(0, 0)
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.2
+radial_accel_min = -224.8
+radial_accel_max = -224.8
+scale_amount_min = 0.4
+scale_amount_max = 0.6
+scale_amount_curve = SubResource("Curve_c2qxf")
+color_ramp = SubResource("Gradient_lfecx")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=196745771]
+position = Vector2(-18.04, 0)
+emitting = false
+amount = 3
+texture = ExtResource("10_a5l4y")
+speed_scale = 2.0
+local_coords = true
+spread = 0.0
+gravity = Vector2(0, 0)
+linear_accel_min = 0.05
+linear_accel_max = 97.29
+radial_accel_min = -300.0
+radial_accel_max = -200.0
+radial_accel_curve = SubResource("Curve_b7r6n")
+scale_amount_min = 0.1
+scale_amount_max = 0.1
+scale_amount_curve = SubResource("Curve_yu6du")
+color = Color(1, 1, 1, 0.5137255)
+
+[node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1414683577 node_paths=PackedStringArray("ball")]
+unique_name_in_owner = true
+script = ExtResource("23_2eo47")
+ball = NodePath("../../../../..")
+
+[node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1662897099 node_paths=PackedStringArray("ball")]
+script = ExtResource("18_w75gs")
+ball = NodePath("../../../../..")
+damage = 3.0
+self_knockback = 70.0
+crit_multiplier = 1.5
+
+[node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=946663104]
+position = Vector2(-29.04, 0)
+
+[node name="WeaponAura" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=923624613]
+position = Vector2(11, 1.2397766e-06)
+rotation = -1.57057
+scale = Vector2(0.65, 0.65)
+amount = 2
+texture = ExtResource("21_cfkcd")
+lifetime = 0.3
+local_coords = true
+gravity = Vector2(0, 0)
+scale_amount_min = 1.2
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("Curve_33ot0")
+color = Color(0.3254902, 1, 0.99607843, 1)
+color_ramp = SubResource("Gradient_33ot0")
+
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1068405007 node_paths=PackedStringArray("ball")]
+position = Vector2(11, 0)
+rotation = -1.5707964
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("24_0lj74")
+script = ExtResource("25_qc7g0")
+ball = NodePath("../../../../../..")
+
+[node name="CrystalShine" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=682144434]
+unique_name_in_owner = true
+z_index = 5
+material = SubResource("CanvasItemMaterial_eqj4r")
+position = Vector2(12, 0)
+emitting = false
+amount = 1
+texture = ExtResource("9_hnm8m")
+one_shot = true
+speed_scale = 5.0
+explosiveness = 0.8
+local_coords = true
+spread = 0.0
+gravity = Vector2(0, 0)
+scale_amount_min = 0.25
+scale_amount_max = 0.25
+scale_amount_curve = SubResource("Curve_o2hqj")
+color_ramp = SubResource("Gradient_flx30")
+
+[node name="BeamParticles" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1578750204]
+unique_name_in_owner = true
+position = Vector2(256, 0)
+
+[node name="BeamLines" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/BeamParticles" unique_id=491075932]
+unique_name_in_owner = true
+emitting = false
+amount = 10
+texture = ExtResource("28_a5l4y")
+lifetime = 1.2
+preprocess = 0.2
+speed_scale = 10.0
+use_fixed_seed = true
+seed = 3395778217
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(1, 80)
+spread = 180.0
+gravity = Vector2(2400, 0)
+scale_amount_min = 0.5
+scale_amount_max = 0.5
+
+[node name="BeamWave" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/BeamParticles" unique_id=1628351566]
+unique_name_in_owner = true
+light_mask = 0
+position = Vector2(-217, 0)
+emitting = false
+amount = 2
+texture = ExtResource("29_24424")
+lifetime = 0.8
+speed_scale = 4.0
+local_coords = true
+gravity = Vector2(300, 0)
+scale_amount_min = 1.7
+scale_amount_max = 1.7
+scale_amount_curve = SubResource("Curve_mcqm2")
+color_ramp = SubResource("Gradient_1ptb1")
+
+[node name="BeamCircle" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/BeamParticles" unique_id=1043671242]
+unique_name_in_owner = true
+light_mask = 0
+position = Vector2(-144, 0)
+emitting = false
+amount = 2
+texture = ExtResource("7_esh7s")
+lifetime = 0.2
+speed_scale = 2.0
+local_coords = true
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Curve_flx30")
+
+[node name="BeamBurst" type="CPUParticles2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual/BeamParticles" unique_id=205035974]
+unique_name_in_owner = true
+light_mask = 0
+position = Vector2(-145, 0)
+emitting = false
+amount = 1
+texture = ExtResource("10_a5l4y")
+one_shot = true
+speed_scale = 4.0
+direction = Vector2(0, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+scale_amount_min = 1.2
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("Curve_mbnqn")
+color_ramp = SubResource("Gradient_j8xia")
+
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=910781571]
+polygon = PackedVector2Array(-18.04, -77, 8.959999, -2, -16.04, 78, -46.04, 59, -44.04, -65)
+
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=1079331193 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("29_qbt7r")
+hitprocessor = NodePath("../HitProcessor")
+max_health = 125.0
+
+[node name="MeterManager" type="Node" parent="." unique_id=1203685541]
+script = ExtResource("30_nvuci")
+
+[node name="StatsUI" type="Node" parent="." unique_id=24256752]
+
+[node name="BallStatDisplay" parent="StatsUI" unique_id=1663641561 instance=ExtResource("31_umta5")]
+offset_left = -123.0
+offset_top = 101.0
+offset_right = -83.0
+offset_bottom = 141.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Folder" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="0" unique_id=281327603]
+modulate = Color(0.027200002, 0.055973336, 0.16, 1)
+
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="1" unique_id=1921250255]
+modulate = Color(0.3254902, 1, 0.99607843, 1)
+offset_left = 7.0
+offset_top = -5.0
+offset_right = 622.0
+offset_bottom = 53.0
+text = "COSMIC MAGE HANATE"
+label_settings = SubResource("LabelSettings_airei")
+
+[node name="FolderDescription" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="2" unique_id=579873522]
+modulate = Color(0.48907366, 0.6961669, 1.4448881, 1)
+clip_children = 2
+
+[node name="Parallax2D" type="Parallax2D" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/FolderDescription" index="0" unique_id=1987987061]
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(300, 300)
+autoscroll = Vector2(20, 10)
+repeat_times = 8
+follow_viewport = false
+
+[node name="Sprite2D" type="Sprite2D" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/FolderDescription/Parallax2D" unique_id=702418471]
+texture = ExtResource("36_16jx6")
+
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="3" unique_id=794553254]
+modulate = Color(0.3254902, 1, 0.99607843, 1)
+text = "Starts with some power. Every three crystal hits powers up one of her spells beyond their previous limits."
+label_settings = SubResource("LabelSettings_u56u5")
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "The zenith of cosmic power."
+label_settings = SubResource("LabelSettings_4t1g5")
+
+[node name="BBBack" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="0" unique_id=170438548]
+modulate = Color(1, 1, 1, 1)
+
+[node name="Meterbar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="1" unique_id=368834551]
+tint_under = Color(0, 0, 0, 1)
+tint_progress = Color(0.100000024, 1, 0.985, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="2" unique_id=634706039]
+metadata/_edit_use_anchors_ = true
+
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar" index="4" unique_id=1875357996]
+tint_progress = Color(1, 0.76400006, 0.41000003, 1)
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="3" unique_id=1728433949]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.1
+anchor_right = -0.1
+texture = ExtResource("9_h4u4m")
+metadata/_edit_use_anchors_ = true
+
+[node name="Upgrade1" type="TextureRect" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="6" unique_id=647829179]
+unique_name_in_owner = true
+modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 0
+offset_left = 371.0
+offset_top = -35.0
+offset_right = 571.0
+offset_bottom = 165.0
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("14_nvvae")
+
+[node name="Upgrade2" type="TextureRect" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="7" unique_id=77196989]
+unique_name_in_owner = true
+modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 0
+offset_left = 431.00012
+offset_top = -35.0
+offset_right = 631.0001
+offset_bottom = 165.0
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("38_kwlal")
+
+[node name="Upgrade3" type="TextureRect" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="8" unique_id=325150696]
+unique_name_in_owner = true
+modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 0
+offset_left = 495.00037
+offset_top = -35.0
+offset_right = 695.00037
+offset_bottom = 165.0
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("39_d5u6u")
+
+[node name="Upgrade4" type="TextureRect" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="9" unique_id=1172124911]
+unique_name_in_owner = true
+modulate = Color(0.5, 0.5, 0.5, 1)
+layout_mode = 0
+offset_left = 554.0005
+offset_top = -35.0
+offset_right = 754.0005
+offset_bottom = 165.0
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("40_gajus")
+
+[node name="ScaleStar" type="TextureRect" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="10" unique_id=1069235159]
+modulate = Color(0.3254902, 1, 0.99607843, 1)
+layout_mode = 0
+offset_left = 486.0
+offset_top = 24.0
+offset_right = 578.0
+offset_bottom = 119.33333
+texture = ExtResource("8_sa0he")
+expand_mode = 1
+
+[node name="ScaleStar2" type="TextureRect" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="11" unique_id=1055274909]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 33.0
+offset_right = 581.0
+offset_bottom = 129.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_sa0he")
+expand_mode = 5
+script = ExtResource("37_hc08d")
+
+[node name="Scale Hits" type="Label" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="12" unique_id=884331315]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_left = 482.0
+offset_top = 37.0
+offset_right = 582.0
+offset_bottom = 106.0
+text = "0"
+label_settings = ExtResource("38_fkkr6")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpgradeArrows" type="GPUParticles2D" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="13" unique_id=92457600]
+unique_name_in_owner = true
+position = Vector2(532, 106)
+emitting = false
+texture = ExtResource("2_pjs70")
+lifetime = 1.5
+one_shot = true
+speed_scale = 1.5
+fixed_fps = 0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_mqf0c")
+
+[node name="Sprinkle" type="GPUParticles2D" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="14" unique_id=886016504]
+unique_name_in_owner = true
+position = Vector2(532, 106)
+emitting = false
+amount = 16
+texture = ExtResource("7_esh7s")
+lifetime = 1.5
+one_shot = true
+speed_scale = 2.0
+fixed_fps = 0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_ptfh0")
+
+[node name="SpellUpgrade" type="GPUParticles2D" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="15" unique_id=2140619363]
+unique_name_in_owner = true
+position = Vector2(532, 56)
+emitting = false
+amount = 1
+texture = ExtResource("14_nvvae")
+lifetime = 2.0
+one_shot = true
+fixed_fps = 0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_yp8eq")
+
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1663641561, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
+name_sound = ExtResource("36_mp6jf")
+name_text = "Hanate★"
+splasharts = {
+"Default": NodePath("TextureRect")
+}
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_left = -617.0
+offset_top = -452.0
+offset_right = 598.01
+offset_bottom = 1138.0
+texture = null
+expand_mode = 3
+
+[node name="SpecialVS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=2064926473 instance=ExtResource("36_xnnf1")]
+layout_mode = 0
+offset_left = 651.0
+offset_top = 252.0
+offset_right = 651.0
+offset_bottom = 252.0
+
+[node name="SuperFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="1" unique_id=1609705451]
+offset_left = -626.0
+offset_top = -268.0
+offset_right = 831.0
+offset_bottom = 1752.4111
+texture = ExtResource("37_5tenb")
+
+[node name="RemoteTransform2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/SuperFormRect" index="1" unique_id=140278074]
+position = Vector2(574, 750.41113)
+
+[node name="DefaultFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="2" unique_id=1574032586]
+offset_left = -647.0
+offset_top = -267.0
+offset_right = 548.14197
+offset_bottom = 1297.0
+texture = ExtResource("38_gqmgg")
+expand_mode = 3
+
+[node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="3" unique_id=561303567]
+position = Vector2(-52, 482.41113)
+texture = ExtResource("37_5tenb")
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.87514466, 0.5190559, 0.09018338, 1)
+grid_value = Vector2(0.33793104, -0.66206896)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="5" unique_id=2127130666]
+offset_left = 49.0
+offset_top = -96.0
+offset_right = 86.0
+offset_bottom = -58.0
+grid_value = Vector2(0.33793104, -0.66206896)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1663641561, 347726285) index="1" unique_id=316822069]
+modulate = Color(0.3254902, 1, 0.99607843, 1)
+text = "\"Couldn't handle me like this, could you...\""
+
+[node name="Aggresive" type="Node2D" parent="." unique_id=1801327129 node_paths=PackedStringArray("ball")]
+script = ExtResource("34_o8y5i")
+ball = NodePath("..")
+trigger_chance = 0.25
+
+[node name="Boom2" type="Node2D" parent="." unique_id=648109245]
+top_level = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Boom2" unique_id=1476465626]
+visible = false
+modulate = Color(0, 0.6752294, 6.276993, 0.3372549)
+position = Vector2(0, -28.999998)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("40_vfp45")
+hframes = 9
+vframes = 2
+frame = 6
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Boom2" unique_id=717894324]
+libraries/ = SubResource("AnimationLibrary_flx30")
+
+[node name="LazerStart" type="AudioStreamPlayer2D" parent="." unique_id=1900402326]
+stream = ExtResource("33_d7abn")
+volume_db = 5.0
+bus = &"SoundEffect"
+
+[node name="LazerLoop" type="AudioStreamPlayer2D" parent="." unique_id=199009865]
+stream = ExtResource("34_wlq3w")
+volume_db = 5.0
+bus = &"SoundEffect"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]
+[connection signal="area_entered" from="CutterParry" to="CutterParry" method="_on_area_entered"]
+[connection signal="body_entered" from="CutterParry" to="CutterParry" method="_on_body_entered"]
+[connection signal="body_exited" from="CutterParry" to="CutterParry" method="_on_body_exited"]
+[connection signal="area_entered" from="Rotater/LazerArea" to="Rotater/LazerArea" method="_on_area_entered"]
+[connection signal="body_entered" from="Rotater/LazerArea" to="Rotater/LazerArea" method="_on_body_entered"]
+[connection signal="body_exited" from="Rotater/LazerArea" to="Rotater/LazerArea" method="_on_body_exited"]
+[connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
+
+[editable path="Visuals"]
+[editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

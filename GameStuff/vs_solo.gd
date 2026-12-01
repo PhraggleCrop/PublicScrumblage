@@ -17,41 +17,13 @@ func _physics_process(delta):
 	offset=_offset + original_position
 	quake = max(quake - delta*5, 0.0)
 	
-	
 
 
-@onready var winner: ColorRect = $Winner
 
 var delay = 0.85
 func _ready() -> void:
 	original_position=offset
 	Global.quake_trigger.connect(add_quake)
 	
-	Global.credit_scroller.connect(slide_winner)
-	Global.art_showcase.connect(art_showcase)
-	
-	winner.visible=false
-	
-func slide_winner():
-	var cs = get_node("CreditScroller")
-	if cs != null:
-		cs.roll()
-	
-func art_showcase():
-	if !community_art:
-		return
-	community_art.display()
-
-func winner_display(winner):
-	$Winner.visible = true
-	$Winner.color = Color("00000000")
-	$Winner/Label.modulate.a = 0.0
 	
 	
-	Global.credit_scroller.emit()
-	if winner == null:
-		$Winner/TieImages.visible = true
-		$Winner/TieImages/AnimationPlayer.play("Slide")
-	else:
-		$Winner/WinnerImages.visible = true
-		$Winner/WinnerImages/AnimationPlayer.play("Slide")

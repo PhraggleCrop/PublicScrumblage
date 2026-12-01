@@ -7,9 +7,6 @@
 [ext_resource type="Script" uid="uid://h60xb3efa2v5" path="res://GameStuff/noiselight.gd" id="4_f0g2r"]
 [ext_resource type="LabelSettings" uid="uid://lbv7hjxy3002" path="res://VSName.tres" id="5_3rh7a"]
 [ext_resource type="Texture2D" uid="uid://ppe2ljws0l8n" path="res://Assets/VS_2.png" id="6_5ppat"]
-[ext_resource type="PackedScene" uid="uid://ytksf4py1d38" path="res://GameStuff/credit_scroller.tscn" id="6_abl6m"]
-[ext_resource type="PackedScene" uid="uid://df152gwirwy4o" path="res://GameStuff/community_art_showcase.tscn" id="10_10ktq"]
-[ext_resource type="PackedScene" uid="uid://bd3xwpn1t7hb4" path="res://UI/winner.tscn" id="11_10ktq"]
 
 [sub_resource type="Gradient" id="Gradient_vivmo"]
 colors = PackedColorArray(0.5322423, 0.5322424, 0.5322422, 1, 0.7919991, 0.79199916, 0.7919991, 1)
@@ -177,22 +174,3 @@ metadata/_edit_use_anchors_ = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1477690077]
 volume_db = 12.0
-
-[node name="CreditScroller" parent="." unique_id=894832924 instance=ExtResource("6_abl6m")]
-light_mask = 0
-offset_left = -74.5
-offset_top = 69.0
-offset_right = 1375.5
-offset_bottom = 182.0
-metadata/_edit_use_anchors_ = true
-
-[node name="CommunityArt" parent="." unique_id=1879221597 instance=ExtResource("10_10ktq")]
-visible = false
-
-[node name="Winner" parent="." unique_id=219818636 instance=ExtResource("11_10ktq")]
-offset_left = -148.0
-offset_top = 749.0
-offset_right = 1373.0
-offset_bottom = 903.0
-scale = Vector2(1.05, 1.05)
-metadata/_edit_use_anchors_ = true

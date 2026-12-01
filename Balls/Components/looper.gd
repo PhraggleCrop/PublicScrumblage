@@ -19,6 +19,9 @@ signal trigger
 var target_time:float
 
 func _ready():
+	_set_target_time()
+
+func _set_target_time():
 	target_time=(delay_time+randf()*added_rand_time)
 	
 func _process(delta):
@@ -28,11 +31,11 @@ func _process(delta):
 	if timer>target_time:
 		timer=0.0
 		trigger.emit()
-		target_time=delay_time+(randf()*added_rand_time)
+		_set_target_time()
 
 func set_delay(val):
 	delay_time=val
-	target_time=(delay_time+randf()*added_rand_time)
+	_set_target_time()
 	
 func progress_scale():
 	return timer/target_time

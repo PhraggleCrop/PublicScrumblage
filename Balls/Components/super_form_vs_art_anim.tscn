@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://bswgwnt11dnq2" path="res://Balls/Components/VSAfter.tscn" id="4_grfq4"]
 [ext_resource type="Texture2D" uid="uid://pe8rdiblivv8" path="res://Balls/Fighters/Mandalyn/Super/VSMandSuper.png" id="5_1ovxl"]
 
-
 [sub_resource type="Animation" id="Animation_886m3"]
 length = 0.001
 tracks/0/type = "bezier"
@@ -136,7 +135,7 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("AnimationPlayer/Flash:playing")
+tracks/11/path = NodePath("CPUParticles2D:visible")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
@@ -145,17 +144,16 @@ tracks/11/keys = {
 "update": 1,
 "values": [false]
 }
-tracks/12/type = "value"
+tracks/12/type = "method"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("CPUParticles2D:visible")
+tracks/12/path = NodePath("AnimationPlayer")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
 }
 
 [sub_resource type="Animation" id="Animation_jkpag"]
@@ -244,26 +242,28 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("AnimationPlayer/Flash:playing")
+tracks/7/path = NodePath("CPUParticles2D:visible")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(1.5),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("CPUParticles2D:visible")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
 "times": PackedFloat32Array(0, 1.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
+}
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("AnimationPlayer")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(1.4666667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_sound"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dscvl"]
@@ -283,6 +283,7 @@ script = ExtResource("2_k2224")
 [node name="Flash" type="AudioStreamPlayer" parent="AnimationPlayer" unique_id=1838697413]
 stream = ExtResource("3_grfq4")
 volume_db = -5.0
+bus = &"SoundEffect"
 
 [node name="SuperFormRect" type="TextureRect" parent="." unique_id=1609705451]
 modulate = Color(0.972457, 1, 1, 1)
@@ -298,7 +299,6 @@ texture = ExtResource("5_1ovxl")
 stretch_mode = 2
 
 [node name="WhiteFlash" type="ColorRect" parent="SuperFormRect" unique_id=594661801]
-modulate = Color(1, 1, 1, 0.99595296)
 layout_mode = 0
 offset_left = -274.0
 offset_top = -242.0
@@ -311,7 +311,7 @@ remote_path = NodePath("../../CPUParticles2D")
 
 [node name="DefaultFormRect" type="TextureRect" parent="." unique_id=1574032586]
 visible = false
-modulate = Color(0, 0, 0, 1)
+modulate = Color(0.97, 1, 1, 1)
 light_mask = 32768
 layout_mode = 0
 offset_left = -566.0

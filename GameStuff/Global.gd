@@ -13,11 +13,12 @@ var round_remaining:int=0
 signal quake_trigger
 signal credit_scroller
 signal art_showcase
+signal winner_bar
 
 var game_mode:GAME_MODES = GAME_MODES.ONEVONE
 
 var skin_mode = "Default"
-enum GAME_MODES {ONEVONE,DUO,FFA}
+enum GAME_MODES {ONEVONE,DUO,FFA,RAID}
 
 var hitstop:float=0.15
 var critstop:float=0.45

@@ -17,6 +17,7 @@ var resetter :float=40
 var combo_extend=0.0
 var combo_length=0.12
 var max_level=5
+var recent_rank_up:float=0
 
 func _ready() -> void:
 	for i in range(max_level):
@@ -24,17 +25,18 @@ func _ready() -> void:
 
 func gain_progress(value):
 	#print(value)
-	value-=(0.85*value*pow((current_rank)/5.0,2))
+	value-=(0.85*value*pow(clamp(current_rank,0,5)/5.0,2))
 	#print(value)
 	
-	combo_extend=combo_length
+	combo_extend=max(combo_extend,combo_extend+combo_length)
 	progress=min(progress+value,100)
 	var prev_rank=current_rank
-	if current_rank<max_level and progress>=100:
-		current_rank+=1
-		progress=resetter
-		update_rank_symbol()
-		rank_up_sound()
+	if current_rank<max_level:
+		if progress>=100:
+			current_rank+=1
+			progress=resetter
+			update_rank_symbol()
+			rank_up_sound()
 	update_ranks_visuals()
 	if current_rank!=prev_rank:
 		baller.data_transfer.emit({"ID":"UPDATE_COMBO","RANK":current_rank})
@@ -90,56 +92,57 @@ func rank_up_sound():
 			PopUpManager.pop_text("SACRILEGIOUS!!!",baller.global_position)
 			
 func update_rank_symbol():
+	if !rank_s or !rank_a or !rank_b or !rank_c or !rank_d:return
 	match current_rank:
 		1:
 			rank_d.visible=true
-			
 			rank_s.visible=false
 			rank_a.visible=false
 			rank_b.visible=false
 			rank_c.visible=false
 		2:
+			combo_extend=combo_length*1
 			rank_c.visible=true
-			
 			rank_s.visible=false
 			rank_a.visible=false
 			rank_b.visible=false
 			rank_d.visible=false
 		3:
+			combo_extend=combo_length*2
 			rank_b.visible=true
-			
 			rank_s.visible=false
 			rank_a.visible=false
 			rank_c.visible=false
 			rank_d.visible=false
 		4:
+			combo_extend=combo_length*6
 			rank_a.visible=true
-			
 			rank_s.visible=false
 			rank_b.visible=false
 			rank_c.visible=false
 			rank_d.visible=false
 		5:
+			combo_extend=combo_length*10
 			rank_s.visible=true
-			
 			rank_a.visible=false
 			rank_b.visible=false
 			rank_c.visible=false
 			rank_d.visible=false
 
 func update_ranks_visuals():
-	
-	rank_s.value=progress
-	rank_a.value=progress
-	rank_b.value=progress
-	rank_c.value=progress
-	rank_d.value=progress
+	if rank_s:
+		rank_s.value=progress
+		rank_a.value=progress
+		rank_b.value=progress
+		rank_c.value=progress
+		rank_d.value=progress
 
 
 func set_target(ball,value,data):
 	baller=ball
 	#print(ball)
-	super(ball,value,data)
+	if super(ball,value,data)==false:
+		return false
 	gain_progress(max(value,resetter))
 	update_rank_symbol()
 
@@ -157,7 +160,8 @@ func _physics_process(delta):
 		return
 	for i in sound_name_list.keys():
 		sound_name_list[i]+=delta
-	lose_progress((0.5+30*pow(current_rank/5.0,1.8))*delta)
+	
+	lose_progress((0.5+30*pow(clamp(current_rank,0,5)/5.0,1.8))*delta)
 
 func _process(delta):
 	

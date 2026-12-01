@@ -7,6 +7,8 @@ var level = 1
 @onready var rotater = $"../Rotater"
 @onready var hit_processor = $"../HitProcessor"
 @onready var clash_bouncer: ClashBouncer = $"../Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/ClashBouncer"
+@onready var hw_magic = $"../Visuals/MagicCast"
+
 
 var f_res = load("res://Balls/Fighters/Hiro/Fireball.tscn")
 var counter: float = 0.0
@@ -15,6 +17,8 @@ var fb_dmg = 4
 
 func _ready():
 	super()
+	if ball.skin=="Halloween":
+		$"../StatsUI/BallStatDisplay/Box/DescriptionBox/Description".text = "Levels-up from fighting.\nReaching LV.3 crafts his SAINTLY SWORD!"
 	sc = ball.stat_controller
 	clash_bouncer.clash.connect(mid_gain)
 	$Looper.trigger.connect(fire_ball_cast)
@@ -48,6 +52,12 @@ func fhit(amt: float, fball):
 		meter_manager.gain_meter(amt * level_scaler())
 
 func fire_ball_cast():
+	match ball.skin:
+		"_":
+			SoundQueue.play("uid://dad3gtp6cruwj",1,1) ##FIREBALL SOUND
+		"Halloween":
+			hw_magic.emitting=true
+			SoundQueue.play("uid://clr6o56ttogvx",1,1) ##Magic Cast
 	var cast_amount = level
 	while cast_amount>0:
 		cast_amount-=1

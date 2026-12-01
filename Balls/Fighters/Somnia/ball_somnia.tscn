@@ -6,25 +6,31 @@
 [ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="3_s1iut"]
 [ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="4_l16cp"]
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_noe3p"]
-[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="5_daxh2"]
 [ext_resource type="Texture2D" uid="uid://4df4bhtylo6g" path="res://Balls/Fighters/Somnia/Somnia.png" id="5_wirdt"]
 [ext_resource type="Texture2D" uid="uid://no8p65msjr55" path="res://Balls/Fighters/Somnia/scrumblage_som1_summer.png" id="6_gqo1w"]
 [ext_resource type="Texture2D" uid="uid://dj8bl80cpbhaq" path="res://Balls/Fighters/Somnia/SomniaHurt.png" id="7_iodn5"]
 [ext_resource type="Texture2D" uid="uid://o4r1a8wwc33l" path="res://Balls/Fighters/Somnia/scrumblage_som2_summer.png" id="8_6xlfe"]
+[ext_resource type="Texture2D" uid="uid://okjwbqmifinx" path="res://Balls/Fighters/Somnia/scrumblage_Halloween.png" id="9_1rinw"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_clyp3"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="9_daxh2"]
 [ext_resource type="Texture2D" uid="uid://cai0nl8j3bh8w" path="res://Balls/Fighters/Somnia/scrumblage_nightmare.png" id="10_1rinw"]
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="10_m2sp5"]
+[ext_resource type="Texture2D" uid="uid://bqes8ym51j6bk" path="res://Balls/Fighters/Somnia/scrumblage_Christmas_Somnia.png" id="10_tm8pb"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="11_girf3"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="12_2fe56"]
+[ext_resource type="Texture2D" uid="uid://brtg7b73htihs" path="res://Balls/Fighters/Somnia/scrumblage_Halloween_nightmare.png" id="12_dhycx"]
+[ext_resource type="Texture2D" uid="uid://bbcknm74167hv" path="res://Balls/Fighters/Somnia/scrumblage_Nightmare_Summer.png" id="13_5xjuf"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_tb0m5"]
+[ext_resource type="Texture2D" uid="uid://cyjnqd4dqw2ef" path="res://Balls/Fighters/Somnia/scrumblage_Christmas_Somnia_Nightmare.png" id="14_fu8d1"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_thykl"]
 [ext_resource type="Texture2D" uid="uid://cmytjosqsbgtf" path="res://Balls/Fighters/Somnia/SomniaBat.png" id="14_wirdt"]
 [ext_resource type="Texture2D" uid="uid://brt0cm7h13sqk" path="res://Balls/Fighters/Somnia/VisionCone.png" id="15_ak8ts"]
+[ext_resource type="Texture2D" uid="uid://cxqbk18lbqp5j" path="res://Balls/Fighters/Somnia/scrumblage_Halloween_Hurt.png" id="15_udwgq"]
 [ext_resource type="Script" uid="uid://bu8lf26jjbrdg" path="res://Balls/Moods/mood_aggressive.gd" id="17_gqo1w"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="17_t2b2r"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_jpg85"]
 [ext_resource type="Texture2D" uid="uid://bwuoo6ucdhu4k" path="res://Balls/Fighters/Somnia/scrumblage_bat_summer.png" id="18_s1iut"]
+[ext_resource type="Texture2D" uid="uid://bub7b2w1haag0" path="res://Balls/Fighters/Somnia/scrumblage_Christmas_Somnia_Hurt.png" id="19_wdtn6"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_ym6lq"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_o4kts"]
 [ext_resource type="AudioStream" uid="uid://srwsiqvojdin" path="res://Balls/Fighters/Somnia/name_somnia.wav" id="20_w10pd"]
@@ -32,6 +38,11 @@
 [ext_resource type="Texture2D" uid="uid://beq5yfh06af71" path="res://Assets/Folder.png" id="21_gqo1w"]
 [ext_resource type="Texture2D" uid="uid://vvt5uwkq46ik" path="res://Balls/Fighters/Somnia/VSART_somnia_summer.png" id="22_iodn5"]
 [ext_resource type="LabelSettings" uid="uid://ct36rcpeojxat" path="res://Fonts/Meter_bar_font.tres" id="22_noe3p"]
+[ext_resource type="Texture2D" uid="uid://nc1j2uflvm7m" path="res://Balls/Fighters/Somnia/scrumblage_halloween_Wine.png" id="26_ftdjk"]
+[ext_resource type="Texture2D" uid="uid://bi5a46k0dl8r1" path="res://Balls/Fighters/Somnia/scrumblage_Christmas_Bat.png" id="31_wdtn6"]
+[ext_resource type="Texture2D" uid="uid://gws3g0a6c417" path="res://Balls/Fighters/Somnia/VSART_Halloween.png" id="36_8d0io"]
+[ext_resource type="Texture2D" uid="uid://cssabponnk5wx" path="res://Balls/Fighters/Somnia/VSART_christmas_Somnia.png" id="41_ltk2d"]
+[ext_resource type="Script" uid="uid://d1k4qwsia8nrh" path="res://Balls/Components/win_quote_swapper.gd" id="43_ltk2d"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -66,7 +77,7 @@ script = ExtResource("2_ak8ts")
 [node name="Autogain" type="Node" parent="SomniaScript" unique_id=2024673706 node_paths=PackedStringArray("meter_manager")]
 script = ExtResource("3_s1iut")
 meter_manager = NodePath("../../MeterManager")
-gain_rate = 10.0
+gain_rate = 12.5
 
 [node name="AfterImager" type="Node" parent="SomniaScript" unique_id=1860450248 node_paths=PackedStringArray("ball", "visual")]
 script = ExtResource("4_l16cp")
@@ -77,10 +88,6 @@ delay = 0.04
 shrink_scale = 0.1
 duration = 1.0
 starting_a = 1.0
-
-[node name="GainHit" type="Node" parent="SomniaScript" unique_id=1914710767 node_paths=PackedStringArray("meter_manager")]
-script = ExtResource("5_daxh2")
-meter_manager = NodePath("../../MeterManager")
 
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("3_f45pk")
@@ -95,6 +102,8 @@ ball = NodePath("../..")
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("5_wirdt")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("10_tm8pb"),
+"Halloween": ExtResource("9_1rinw"),
 "Summer": ExtResource("6_gqo1w")
 })
 
@@ -105,12 +114,16 @@ texture = ExtResource("10_1rinw")
 script = ExtResource("9_daxh2")
 locked_visual = true
 dict_skin = Dictionary[String, Texture]({
-"Summer": ExtResource("6_gqo1w")
+"Christmas": ExtResource("14_fu8d1"),
+"Halloween": ExtResource("12_dhycx"),
+"Summer": ExtResource("13_5xjuf")
 })
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_iodn5")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("19_wdtn6"),
+"Halloween": ExtResource("15_udwgq"),
 "Summer": ExtResource("8_6xlfe")
 })
 
@@ -185,6 +198,8 @@ texture = ExtResource("14_wirdt")
 script = ExtResource("17_t2b2r")
 ball = NodePath("../../../../../..")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("31_wdtn6"),
+"Halloween": ExtResource("26_ftdjk"),
 "Summer": ExtResource("18_s1iut")
 })
 
@@ -199,8 +214,6 @@ ball = NodePath("..")
 [node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
 script = ExtResource("18_jpg85")
 hitprocessor = NodePath("../HitProcessor")
-overhealth = null
-armor = null
 
 [node name="MeterManager" type="Node" parent="." unique_id=315959434]
 script = ExtResource("19_ym6lq")
@@ -220,8 +233,9 @@ texture = ExtResource("21_gqo1w")
 text = "SOMNIA THE DREAM DEMON"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
-text = "Falling under her gaze puts you to sleep, setting you up for a critical strike from her nasty club.
-Her demon form is incorporeal."
+text = "Her gaze puts you to sleep, setting up her club for a free critical hit.
+Becomes incorporeal while someone
+is sleeping."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "KelvinDoesArt"
@@ -242,6 +256,8 @@ vertical_alignment = 1
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="4" unique_id=1728433949]
 texture = ExtResource("5_wirdt")
 dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("10_tm8pb"),
+"Halloween": ExtResource("9_1rinw"),
 "Summer": ExtResource("6_gqo1w")
 })
 
@@ -249,8 +265,10 @@ dict_skin = Dictionary[String, Texture]({
 name_sound = ExtResource("20_w10pd")
 name_text = "Somnia"
 splasharts = {
+"Christmas": NodePath("ChristmasRect"),
 "Default": NodePath("TextureRect"),
-"Summer": NodePath("TextureRect2")
+"Halloween": NodePath("HalloweenRect"),
+"Summer": NodePath("SummerRect")
 }
 
 [node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
@@ -261,7 +279,7 @@ offset_bottom = 1009.0
 scale = Vector2(0.95, 0.95)
 texture = ExtResource("21_67cli")
 
-[node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1025069265]
+[node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1025069265]
 light_mask = 1024
 layout_mode = 0
 offset_left = -494.0
@@ -270,6 +288,30 @@ offset_right = 507.0526
 offset_bottom = 1057.4211
 scale = Vector2(0.95, 0.95)
 texture = ExtResource("22_iodn5")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="HalloweenRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=1295157552]
+light_mask = 1024
+layout_mode = 0
+offset_left = -494.0
+offset_top = -391.0
+offset_right = 507.0526
+offset_bottom = 1057.4211
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("36_8d0io")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="ChristmasRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="3" unique_id=1231615078]
+light_mask = 1024
+layout_mode = 0
+offset_left = -494.0
+offset_top = -391.0
+offset_right = 507.0526
+offset_bottom = 1057.4211
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("41_ltk2d")
 expand_mode = 4
 stretch_mode = 4
 
@@ -285,10 +327,18 @@ grid_value = Vector2(0, -0.32413793)
 [node name="WinBubble" parent="StatsUI/BallStatDisplay/WinSpeech" parent_id_path=PackedInt32Array(750446237, 641855123) index="0" unique_id=347726285]
 position = Vector2(-142, 1078)
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" index="1" unique_id=316822069]
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" index="1" unique_id=316822069 node_paths=PackedStringArray("ball")]
 modulate = Color(0.47843137, 0.68235296, 1, 1)
 text = "“You’re not waking up
 from this!”"
+script = ExtResource("43_ltk2d")
+ball = NodePath("../../../../..")
+dict_skin = Dictionary[String, String]({
+"Christmas": "\"And to all, A Good Night!\""
+})
+skin_override = Dictionary[String, bool]({
+"Christmas": false
+})
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ptcircgnl36g"]
+
+[ext_resource type="Script" uid="uid://c8u0afpcvkwr6" path="res://GameStuff/best_of_tracker.gd" id="1_onrvp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nfg4c"]
+font_size = 76
+font_color = Color(0.95, 0, 0.06333327, 1)
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yoaeh"]
+font_size = 76
+font_color = Color(0.23360571, 0.45955205, 1, 1)
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[node name="BestOfTracker" type="Control" unique_id=1419738436]
+z_index = -1
+layout_mode = 3
+anchors_preset = 0
+offset_left = 5.0
+offset_top = -579.0
+offset_right = 45.0
+offset_bottom = -539.0
+script = ExtResource("1_onrvp")
+
+[node name="Team1Wins" type="Label" parent="." unique_id=336130860]
+layout_mode = 0
+offset_left = -307.0
+offset_top = -48.0
+offset_right = -227.0
+offset_bottom = 57.0
+text = "1"
+label_settings = SubResource("LabelSettings_nfg4c")
+horizontal_alignment = 1
+
+[node name="Team2Wins" type="Label" parent="." unique_id=757844973]
+layout_mode = 0
+offset_left = 213.0
+offset_top = -48.0
+offset_right = 293.0
+offset_bottom = 57.0
+text = "1"
+label_settings = SubResource("LabelSettings_yoaeh")
+horizontal_alignment = 1

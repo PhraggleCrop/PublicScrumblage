@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://ju4darvvhsxf" path="res://GameStuff/sound_queue.gd" id="1_uttlo"]
 
-[node name="SoundQueue" type="Node2D"]
+[node name="SoundQueue" type="Node2D" unique_id=798288724]
 script = ExtResource("1_uttlo")

@@ -1,5 +1,4 @@
 extends BehaviourScript
-
 @onready var fire_hitbox = $"../Scaler/FireHitbox"
 signal connected
 var fb_dmg=3

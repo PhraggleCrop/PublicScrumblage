@@ -82,27 +82,28 @@ func _physics_process(delta):
 		ignore_tick[i]=ignore_tick[i]-delta
 		if ignore_tick[i]<=0:
 			ignore_tick.erase(i)
+			
+	var p1 = ball.global_position
+	var p2 = ball_2.global_position
+	global_position = p1
+	target_position = p2 - p1
 
 	force_shapecast_update()
-	for i in range(get_collision_count()):
-		if ignore_tick.get(get_collider(i),0.0)>0.0:
+	for i in get_collision_count():
+		var col = get_collider(i)
+		if !is_instance_valid(col):
 			continue
-		if !anti_dodge:
-			if get_collider(i).dodges(ball):
-				ignore_tick[get_collider(i)]=Global.DODGE_DURATION
-				continue
-		ignore_tick[get_collider(i)]=tick_wait
-		tick_to_damage(get_collider(i))
-	
-	var p1 = ball.global_position 
-	var p2 = ball_2.global_position 
-	
+		if ignore_tick.get(col, 0.0) > 0.0:
+			continue
+		if !anti_dodge and col is BallBodyBase and col.dodges(ball):
+			ignore_tick[col] = Global.DODGE_DURATION
+			continue
+		ignore_tick[col] = tick_wait
+		tick_to_damage(col)
+
 	line_2d.clear_points()
 	line_2d.add_point(p1)
 	line_2d.add_point(p2)
-	
-	global_position= p1
-	target_position=to_local(p2)
 
 func tick_to_damage(body):
 	if body==ball:

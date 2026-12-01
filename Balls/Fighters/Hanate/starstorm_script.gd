@@ -12,10 +12,16 @@ func _ready():
 	
 	if ball.skin == "Summer":
 		$"../Boom2/Sprite2D".modulate = Color(4.165, 0.965, 3.205, 0.337)
-		%Burst.color_ramp = load("uid://bitdp1by4ok33")
+		%Burst.color_ramp = load("uid://bluilm85q3kpy")
 		$"../AreaCircle".color = Color("f24cff28")
 		$"../AreaDotted".color = Color("ffdbeeff")
-		#%Spread.color_ramp = load("uid://db0m786gdvcjb")
+		
+	if ball.skin == "Halloween":
+		$"../Boom2/Sprite2D".modulate = Color(0.0, 6.277, 0.775, 0.337)
+		%Burst.color_ramp = load("uid://bu4umes7exh7r")
+		$"../AreaCircle".color = Color("4dff7f28")
+		$"../AreaDotted".color = Color("dbffe6ff")
+		pass
 
 func hit_process(data:Dictionary):
 	var attacker = data["ATTACKER"]
@@ -34,15 +40,26 @@ func hit_process(data:Dictionary):
 
 		
 func attack():
-	var rand_trail = str(randi_range(1,2))
-	SoundQueue.play("res://Balls/Fighters/Hanate/Sounds/starstorm_trail_" + rand_trail + ".wav", 1.0, 0.45)
+	match ball.skin:
+		"Halloween":
+			SoundQueue.play("uid://c0rvrrmjji8ti", 1.0, 0.45)
+		_:
+			var rand_trail = str(randi_range(1,2))
+			SoundQueue.play("res://Balls/Fighters/Hanate/Sounds/starstorm_trail_" + rand_trail + ".wav", 1.0, 0.45)
+	
 	$"../AreaCircle".emitting = true
 	$"../AreaDotted".emitting = true
 	
 	await delay(0.7)
-	var rand_explode = str(randi_range(1,4))
-	SoundQueue.play("res://Balls/Fighters/Hanate/Sounds/starstorm_explode_" + rand_explode + ".wav", 1.0, 0.45)
-	SoundQueue.play("res://Balls/Fighters/Hanate/Sounds/starstorm_land.wav", 1.3, 0.3)
+	
+	match ball.skin:
+		"Halloween":
+			SoundQueue.play("uid://cwr4hmf060ooh", 1.0, 0.8)
+		_:
+			var rand_explode = str(randi_range(1,4))
+			SoundQueue.play("res://Balls/Fighters/Hanate/Sounds/starstorm_explode_" + rand_explode + ".wav", 1.0, 0.45)
+			SoundQueue.play("res://Balls/Fighters/Hanate/Sounds/starstorm_land.wav", 1.3, 0.3)
+	
 	Global.quake_trigger.emit(0.8)
 	
 	$"../AreaCircle".visible = false

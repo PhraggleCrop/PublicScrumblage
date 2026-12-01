@@ -1,6 +1,10 @@
 extends Node2D
 @export var rotate_orbiters:bool=false
-@export var orbit_radius: float = 80
+@export var orbit_radius: float = 80:
+	set(val):
+		orbit_radius=val
+		update_radius_spacing()
+		
 @export var rotation_speed: float = 1.5
 var things: Array[Node2D] = []
 var angles: Array[float] = []
@@ -37,9 +41,9 @@ func update_radius_spacing():
 		things[i].position = Vector2(cos(angles[i]), sin(angles[i])) * orbit_radius
 	update_rotates()
 
-func change_radius(val):
-	orbit_radius = val
-	update_radius_spacing()
+	
+
+
 
 func update_rotates():
 	if rotate_orbiters:
@@ -52,4 +56,7 @@ func _process(delta):
 	rotation += rotation_speed * delta
 
 func _ready() -> void:
+	for i in get_children():
+		remove_child(i)
+		add_orbit_thing(i)
 	update_radius_spacing()

@@ -20,7 +20,7 @@ func update(value,data):
 	electrocute(pot_bol,value)
 	return self
 
-func electrocute(ball:BallBodyBase,strength:int):
+func electrocute(ball:BallBodyBase,strength:float):
 	ongoing_stuns+=1
 	pot_bol=ball
 	await STimer.delay(1.65)

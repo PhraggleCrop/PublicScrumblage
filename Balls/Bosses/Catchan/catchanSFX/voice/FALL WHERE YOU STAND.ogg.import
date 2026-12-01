@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ctop445cko3re"
+path="res://.godot/imported/FALL WHERE YOU STAND.ogg-3f218c6bcf050379ccf403eb5623689e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Balls/Bosses/Catchan/catchanSFX/voice/FALL WHERE YOU STAND.ogg"
+dest_files=["res://.godot/imported/FALL WHERE YOU STAND.ogg-3f218c6bcf050379ccf403eb5623689e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

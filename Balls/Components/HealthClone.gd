@@ -1,6 +1,7 @@
 extends Label
 @export var disable:bool=false
 @export var health_component:HealthManager
+@export var disable_font_switching:bool=false
 var hit_processor:HitProcessor
 const OUTLINE_FONT = preload("uid://cup76ope8qaow")
 const OVERHEALTHFONT = preload("uid://dsnvdmonkoeq8")
@@ -9,6 +10,8 @@ const ARMORFONT = preload("uid://1jlg0bquv8ko")
 
 
 func update_font():
+	if disable_font_switching:
+		return
 	if health_component.overhealth>0.0:
 		label_settings = OVERHEALTHFONT
 		return

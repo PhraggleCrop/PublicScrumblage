@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bmnmylco30geb"]
+
+[ext_resource type="Script" uid="uid://b5ilm8rs5xk8p" path="res://Particle FX/particle_script.gd" id="1_vh7ut"]
+[ext_resource type="Script" uid="uid://nnc2xdnvvv3f" path="res://Particle FX/particle_emit_start.gd" id="3_3u5pj"]
+[ext_resource type="Texture2D" uid="uid://dk26hr7f38d0d" path="res://Balls/Fighters/Hiro/Oppacity_Circle.png" id="4_uhy5j"]
+[ext_resource type="Texture2D" uid="uid://bc2sc2ev4xoo3" path="res://Balls/Fighters/Hanate/Textures/HanateStar.png" id="4_vh7ut"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8d61n"]
+
+[sub_resource type="Curve" id="Curve_gl2yj"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.8187134), 2.2360544, 2.5753422, 0, 0, Vector2(0.31914893, 2), 5.497078, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_3n3ai"]
+offsets = PackedFloat32Array(0, 0.2746781)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_v83rs"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.717433, 0.0, 0, 0]
+point_count = 2
+
+[node name="ParticleEffect" type="Node2D" unique_id=1684968850]
+z_index = 100
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_8d61n")
+script = ExtResource("1_vh7ut")
+lifetime = 0.6
+
+[node name="Burst" type="CPUParticles2D" parent="." unique_id=1957591472]
+emitting = false
+amount = 1
+texture = ExtResource("4_uhy5j")
+lifetime = 0.3
+one_shot = true
+use_fixed_seed = true
+seed = 5
+local_coords = true
+direction = Vector2(0, -1)
+spread = 0.0
+gravity = Vector2(0, 0)
+angle_min = -45.0
+angle_max = -45.0
+scale_amount_min = 0.4
+scale_amount_max = 0.4
+scale_amount_curve = SubResource("Curve_gl2yj")
+color = Color(0.32999998, 1, 1, 0.78431374)
+color_ramp = SubResource("Gradient_3n3ai")
+script = ExtResource("3_3u5pj")
+
+[node name="Bits" type="CPUParticles2D" parent="." unique_id=819855850]
+position = Vector2(0, 32)
+emitting = false
+amount = 6
+texture = ExtResource("4_vh7ut")
+lifetime = 0.6
+one_shot = true
+preprocess = 0.2
+speed_scale = 2.3
+explosiveness = 0.93
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 24.75
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, 1000)
+initial_velocity_min = 300.0
+initial_velocity_max = 450.0
+angular_velocity_min = 400.0
+angular_velocity_max = 800.0
+scale_amount_min = 0.15
+scale_amount_max = 0.2
+scale_amount_curve = SubResource("Curve_v83rs")
+color = Color(0.32941177, 1, 1, 0.22352941)
+script = ExtResource("3_3u5pj")

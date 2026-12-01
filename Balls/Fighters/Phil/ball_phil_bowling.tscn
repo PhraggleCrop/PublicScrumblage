@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://c3qmmmbwp52be"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_xjikg"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="4_8y282"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_ymfyx"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_7cwv8"]
+[ext_resource type="Texture2D" uid="uid://cqw467od6pyjl" path="res://Balls/Fighters/Phil/bowling.png" id="6_hfot8"]
+[ext_resource type="Texture2D" uid="uid://b2m0hch4e501u" path="res://Balls/Fighters/Phil/summerbowlingball.png" id="6_sou6i"]
+[ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="7_layac"]
+[ext_resource type="Texture2D" uid="uid://b1y2fkggo8sh5" path="res://Balls/Fighters/Phil/Sketch/BowlingBall.png" id="7_sou6i"]
+[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="8_layac"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="10_cyi4i"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[node name="PhilBowlingBall" type="RigidBody2D" unique_id=1403036725]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_xjikg")
+ball_scale = 0.75
+groups = Array[String](["Projectile", "AntiInteract", "AntiSleep"])
+velocity = 900.0
+bounce_speed_boost = 0.0
+
+[node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
+script = ExtResource("4_8y282")
+ball = NodePath("..")
+knockback = 0.5
+self_knockback = 25.0
+
+[node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
+script = ExtResource("5_7cwv8")
+ball = NodePath("..")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_ymfyx")]
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
+
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+texture = ExtResource("6_hfot8")
+dict_skin = Dictionary[String, Texture]({
+"Sketch": ExtResource("7_sou6i"),
+"Summer": ExtResource("6_sou6i")
+})
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
+visible = false
+
+[node name="StrLabel" type="Label" parent="Visuals" unique_id=1410126507]
+z_index = 3
+offset_left = -75.0
+offset_top = -43.0
+offset_right = 48.0
+offset_bottom = 26.0
+scale = Vector2(1.2, 1.2)
+text = "1"
+label_settings = ExtResource("8_layac")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=225421673]
+shape = ExtResource("7_layac")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=991021552 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("10_cyi4i")
+hitprocessor = NodePath("../HitProcessor")
+max_health = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals"]

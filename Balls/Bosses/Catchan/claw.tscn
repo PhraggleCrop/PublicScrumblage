@@ -1,0 +1,512 @@
+[gd_scene format=3 uid="uid://c18jdhsp43p4f"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_qygv6"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="2_7nb4q"]
+[ext_resource type="Script" uid="uid://brvg68su5c740" path="res://Balls/Bosses/Catchan/claw_script.gd" id="2_rvpw6"]
+[ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="3_hwduy"]
+[ext_resource type="Texture2D" uid="uid://be4ei5mjp6xkf" path="res://Balls/Bosses/Catchan/catchanIMG/capsule.png" id="4_0cbc0"]
+[ext_resource type="Texture2D" uid="uid://c3imkoq0wl5qy" path="res://Balls/Bosses/Catchan/clawIMG2/shittyclaw.png" id="4_me01x"]
+[ext_resource type="Texture2D" uid="uid://b1g1713syhh8o" path="res://Balls/Bosses/Catchan/clawIMG2/clawExtender.png" id="4_oq5i6"]
+[ext_resource type="Texture2D" uid="uid://bfl4pasjxr4u4" path="res://Balls/Bosses/Catchan/clawIMG2/shitclawFaceAscend.png" id="5_clkrl"]
+[ext_resource type="Texture2D" uid="uid://c3xp05fuov8wx" path="res://Balls/Bosses/Catchan/catchanIMG/capsuleGib1.png" id="5_hwduy"]
+[ext_resource type="Texture2D" uid="uid://d6lru3g4tk5x" path="res://Balls/Bosses/Catchan/catchanIMG/capsuleGib2.png" id="6_3phys"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_cpkh0"]
+[ext_resource type="Texture2D" uid="uid://ceubvo67psbry" path="res://Balls/Bosses/Catchan/clawIMG2/shitclawFaceDecend.png" id="6_f5ad8"]
+[ext_resource type="Texture2D" uid="uid://caklymu3lwupx" path="res://Balls/Bosses/Catchan/clawIMG2/shitclawFaceGrabbed.png" id="7_oq5i6"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="8_2bhc7"]
+[ext_resource type="Texture2D" uid="uid://e7noimexepkv" path="res://Balls/Bosses/Catchan/clawIMG2/shitclawFaceSlamming.png" id="8_y0ql6"]
+[ext_resource type="Texture2D" uid="uid://dqixhpyn2t47u" path="res://Balls/Bosses/Catchan/clawIMG2/shitclawFaceStopped.png" id="9_a0msu"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="9_iux2d"]
+[ext_resource type="Texture2D" uid="uid://dywxexq6nryjf" path="res://Balls/Bosses/Catchan/clawIMG2/ClawPincer.png" id="10_oq5i6"]
+[ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="16_oq5i6"]
+[ext_resource type="Script" uid="uid://1xusfb0kfne1" path="res://Balls/Components/hurtbox.gd" id="17_oq5i6"]
+[ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="17_y0ql6"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
+friction = 0.0
+
+[sub_resource type="Curve" id="Curve_c8nol"]
+_data = [Vector2(0, 1), 0.0, -0.28853875, 0, 0, Vector2(1, 0), 0.16775532, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_pcgqu"]
+curve = SubResource("Curve_c8nol")
+
+[sub_resource type="Curve" id="Curve_up41k"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.68539333), -1.0304971, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_uh2xu"]
+curve = SubResource("Curve_up41k")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_v7y1h"]
+particle_flag_disable_z = true
+direction = Vector3(0, 90, 0)
+initial_velocity_min = 160.0
+initial_velocity_max = 160.0
+angular_velocity_min = -200.00002
+angular_velocity_max = 199.99998
+linear_accel_min = 93.88
+linear_accel_max = 93.88
+scale_min = 0.5
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_uh2xu")
+alpha_curve = SubResource("CurveTexture_pcgqu")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0cbc0"]
+particle_flag_disable_z = true
+direction = Vector3(0, -90, 0)
+initial_velocity_min = 160.0
+initial_velocity_max = 160.0
+angular_velocity_min = -200.00002
+angular_velocity_max = 199.99998
+linear_accel_min = 93.88
+linear_accel_max = 93.88
+scale_min = 0.5
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_uh2xu")
+alpha_curve = SubResource("CurveTexture_pcgqu")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_clkrl"]
+radius = 80.0
+
+[sub_resource type="Animation" id="Animation_f5ad8"]
+resource_name = "Ascend"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 1),
+"transitions": PackedFloat32Array(0.2, 0.2, 1.3),
+"update": 0,
+"values": [Vector2(0, 880), Vector2(0, 950), Vector2(0, -200)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hurtbox/MovingBox:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 1),
+"transitions": PackedFloat32Array(0.2, 0.2, 1.3),
+"update": 0,
+"values": [Vector2(0, 880), Vector2(0, 950), Vector2(0, -200)]
+}
+
+[sub_resource type="Animation" id="Animation_oq5i6"]
+resource_name = "Decend"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 0.8333333),
+"transitions": PackedFloat32Array(1.3, 0.5, 0.2),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 1000), Vector2(0, 880)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hurtbox/MovingBox:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6, 0.8333333),
+"transitions": PackedFloat32Array(1.3, 0.5, 0.2),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 1000), Vector2(0, 880)]
+}
+
+[sub_resource type="Animation" id="Animation_hwduy"]
+resource_name = "Hurt"
+length = 0.6333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666666, 0.13333333, 0.19999999, 0.26666668, 0.33333334, 0.4, 0.46666667, 0.5333333, 0.6),
+"transitions": PackedFloat32Array(1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5),
+"update": 0,
+"values": [Vector2(0, 880), Vector2(40, 880), Vector2(-40, 880), Vector2(30, 880), Vector2(-30, 880), Vector2(20, 880), Vector2(-20, 880), Vector2(10, 880), Vector2(-10, 880), Vector2(0, 880)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_y0ql6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hurtbox/MovingBox:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_a0msu"]
+resource_name = "idle"
+length = 0.001
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 880)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hurtbox/MovingBox:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 880)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a0msu"]
+_data = {
+&"Ascend": SubResource("Animation_f5ad8"),
+&"Decend": SubResource("Animation_oq5i6"),
+&"Hurt": SubResource("Animation_hwduy"),
+&"RESET": SubResource("Animation_y0ql6"),
+&"idle": SubResource("Animation_a0msu")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_clkrl"]
+size = Vector2(212, 141)
+
+[node name="Claw" type="RigidBody2D" unique_id=1936899489]
+z_index = -1
+collision_layer = 4
+physics_material_override = SubResource("PhysicsMaterial_d2ti1")
+gravity_scale = 0.0
+can_sleep = false
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_qygv6")
+freeze_physics = true
+groups = Array[String](["AntiStatus", "AntiGrapple"])
+ball_collide = false
+wall_collide = false
+
+[node name="ClawScript" type="Node" parent="." unique_id=12117130]
+script = ExtResource("2_rvpw6")
+
+[node name="Afterimager" type="Node" parent="ClawScript" unique_id=236450527 node_paths=PackedStringArray("ball", "visual")]
+script = ExtResource("3_hwduy")
+active = false
+ball = NodePath("../..")
+visual = NodePath("../../Visuals")
+delay = 0.05
+shrink_scale = 1.0
+duration = 0.6
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("2_7nb4q")]
+visible = false
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
+visible = false
+scale = Vector2(0.3, 0.3)
+
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+position = Vector2(0, -387.85995)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("4_me01x")
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+position = Vector2(0.2154696, -387.85995)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("4_me01x")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
+visible = false
+
+[node name="Gachapon" type="Marker2D" parent="Visuals" unique_id=797880459]
+position = Vector2(0, 204)
+
+[node name="Capsule" type="Node2D" parent="Visuals" unique_id=285149610]
+visible = false
+position = Vector2(0, 195)
+
+[node name="Capsule" type="Sprite2D" parent="Visuals/Capsule" unique_id=1471656784]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_0cbc0")
+
+[node name="Gibs" type="Node2D" parent="Visuals/Capsule" unique_id=436743254]
+scale = Vector2(0.5, 0.5)
+
+[node name="capsuleGib1" type="GPUParticles2D" parent="Visuals/Capsule/Gibs" unique_id=860500296]
+scale = Vector2(2, 2)
+emitting = false
+amount = 1
+texture = ExtResource("5_hwduy")
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_v7y1h")
+
+[node name="capsuleGib2" type="GPUParticles2D" parent="Visuals/Capsule/Gibs" unique_id=232212650]
+scale = Vector2(2, 2)
+emitting = false
+amount = 1
+texture = ExtResource("6_3phys")
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_0cbc0")
+
+[node name="ClawExtender" type="Sprite2D" parent="Visuals" unique_id=2056428968]
+position = Vector2(9.536743e-07, -1095)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("4_oq5i6")
+
+[node name="GrabPosition" type="Marker2D" parent="Visuals" unique_id=1772525972]
+position = Vector2(0, 137)
+
+[node name="GrabberHitbox" parent="Visuals" unique_id=2019990350 node_paths=PackedStringArray("ball") instance=ExtResource("8_2bhc7")]
+collision_layer = 0
+collision_mask = 64
+ball = NodePath("../..")
+anti_dodge = true
+
+[node name="HitboxDamager" type="Node" parent="Visuals/GrabberHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
+script = ExtResource("9_iux2d")
+ball = NodePath("../../..")
+id = "ClawGrabber"
+damage = 0.0
+knockback = 0.0
+directional_strength = 0.0
+self_knockback = 0.0
+crit_chance = 0.0
+crit_multiplier = 0.0
+hitstop_scale = 0.0
+stat_name = "ClawGrabber"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visuals/GrabberHitbox" unique_id=806267003]
+position = Vector2(-1, 100.95349)
+shape = SubResource("CircleShape2D_clkrl")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="Face" type="Node2D" parent="Visuals" unique_id=2062766420]
+
+[node name="Ascend" type="Sprite2D" parent="Visuals/Face" unique_id=749401794]
+visible = false
+position = Vector2(2.1550062, 8.8200035)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("5_clkrl")
+
+[node name="Descend" type="Sprite2D" parent="Visuals/Face" unique_id=359803015]
+position = Vector2(2.1550062, 8.8200035)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("6_f5ad8")
+
+[node name="Grabbed" type="Sprite2D" parent="Visuals/Face" unique_id=646509335]
+visible = false
+position = Vector2(2.1550062, 8.8200035)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("7_oq5i6")
+
+[node name="Slamming" type="Sprite2D" parent="Visuals/Face" unique_id=1681278192]
+visible = false
+position = Vector2(2.1550062, 8.8200035)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("8_y0ql6")
+
+[node name="Stopped" type="Sprite2D" parent="Visuals/Face" unique_id=1555218589]
+visible = false
+position = Vector2(2.1550062, 8.8200035)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("9_a0msu")
+
+[node name="Claw" type="Node2D" parent="Visuals" unique_id=2112164548]
+position = Vector2(0, -29)
+
+[node name="Neutral" type="Node2D" parent="Visuals/Claw" unique_id=1619726083]
+
+[node name="Claw" type="Sprite2D" parent="Visuals/Claw/Neutral" unique_id=1427758693]
+z_index = -1
+position = Vector2(-115, 83)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("10_oq5i6")
+
+[node name="Claw2" type="Sprite2D" parent="Visuals/Claw/Neutral" unique_id=1263297204]
+z_index = -1
+position = Vector2(110.999985, 83)
+scale = Vector2(-0.33, 0.33)
+texture = ExtResource("10_oq5i6")
+
+[node name="Closed" type="Node2D" parent="Visuals/Claw" unique_id=15740073]
+visible = false
+
+[node name="Claw" type="Sprite2D" parent="Visuals/Claw/Closed" unique_id=776533287]
+z_index = -1
+position = Vector2(-78, 101)
+rotation = -0.2617994
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("10_oq5i6")
+
+[node name="Claw2" type="Sprite2D" parent="Visuals/Claw/Closed" unique_id=2103439045]
+z_index = -1
+position = Vector2(76, 100.99999)
+rotation = 0.2617994
+scale = Vector2(-0.33, 0.33)
+texture = ExtResource("10_oq5i6")
+
+[node name="Opened" type="Node2D" parent="Visuals/Claw" unique_id=570920891]
+visible = false
+
+[node name="Claw" type="Sprite2D" parent="Visuals/Claw/Opened" unique_id=276011595]
+z_index = -1
+position = Vector2(-131.00002, 56.00001)
+rotation = 0.68980384
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("10_oq5i6")
+
+[node name="Claw2" type="Sprite2D" parent="Visuals/Claw/Opened" unique_id=622013503]
+z_index = -1
+position = Vector2(138.00002, 56.000004)
+rotation = -0.6894051
+scale = Vector2(-0.33, 0.33)
+texture = ExtResource("10_oq5i6")
+
+[node name="HitProcessor" type="Node" parent="." unique_id=1927716163 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_cpkh0")
+ball = NodePath("..")
+hitstop_scale = 0.0
+damage_cap = 1.0
+
+[node name="SpawnNodes" type="Node" parent="." unique_id=570725458]
+
+[node name="Arena" type="Node2D" parent="SpawnNodes" unique_id=324915377]
+visible = false
+position = Vector2(-23, -62.92363)
+
+[node name="MapCenter" type="Marker2D" parent="SpawnNodes/Arena" unique_id=2084834356]
+position = Vector2(668, 536.92365)
+script = ExtResource("16_oq5i6")
+
+[node name="StageBorder2" type="ColorRect" parent="SpawnNodes/Arena" unique_id=1632878470]
+light_mask = 0
+z_index = -7
+offset_left = -141.0
+offset_top = -99.07637
+offset_right = 1485.0
+offset_bottom = 1058.9236
+color = Color(0.7817457, 0.88292295, 0.86553365, 1)
+
+[node name="StageBackground" type="TextureRect" parent="SpawnNodes/Arena" unique_id=225358865]
+light_mask = 32
+z_index = -7
+offset_left = -104.0
+offset_top = 62.92363
+offset_right = 1443.0
+offset_bottom = 1027.9236
+texture = ExtResource("17_y0ql6")
+
+[node name="Movement" type="AnimationPlayer" parent="." unique_id=109211378]
+libraries/ = SubResource("AnimationLibrary_a0msu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1121220433]
+visible = false
+shape = SubResource("RectangleShape2D_clkrl")
+disabled = true
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1202246013 node_paths=PackedStringArray("ball")]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("17_oq5i6")
+ball = NodePath("..")
+
+[node name="MovingBox" type="CollisionShape2D" parent="Hurtbox" unique_id=1054958350]
+shape = SubResource("RectangleShape2D_clkrl")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="Visuals/GrabberHitbox" to="Visuals/GrabberHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="Visuals/GrabberHitbox" to="Visuals/GrabberHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Visuals/GrabberHitbox" to="Visuals/GrabberHitbox" method="_on_body_exited"]
+
+[editable path="Visuals"]

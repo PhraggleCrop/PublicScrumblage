@@ -1,0 +1,318 @@
+[gd_scene format=3 uid="uid://doy2a3aleawho"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_ckjkf"]
+[ext_resource type="Script" uid="uid://b8o86a7okthts" path="res://Balls/Fighters/T7/t_7_script.gd" id="2_jcv34"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_eolxa"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_3kbld"]
+[ext_resource type="Texture2D" uid="uid://dpojm64gvdubi" path="res://Balls/Fighters/T7/t7main_summer.png" id="6_23a7j"]
+[ext_resource type="Texture2D" uid="uid://b8uoo8bhejg8q" path="res://Balls/Fighters/T7/t7main.png" id="6_i38p2"]
+[ext_resource type="Texture2D" uid="uid://c88gvtqla5xy6" path="res://Balls/Fighters/T7/t7_ph.png" id="7_23ty5"]
+[ext_resource type="Texture2D" uid="uid://d33oh08oalmcw" path="res://Balls/Fighters/T7/t7hurt.png" id="7_eo4jd"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="8_7ea3n"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_3cmxd"]
+[ext_resource type="Texture2D" uid="uid://7w1ed1vc8xhw" path="res://Balls/Fighters/T7/Halloween/t7weensuper.png" id="10_8e5bj"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="10_pk7e3"]
+[ext_resource type="Texture2D" uid="uid://clvs7t4bcd6ws" path="res://Balls/Fighters/T7/t7hurt_summer.png" id="10_v56i5"]
+[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="11_lp2o3"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="12_x271c"]
+[ext_resource type="Texture2D" uid="uid://dqpjdpr3dduxc" path="res://Balls/Fighters/T7/t7_fist_summer.png" id="13_23a7j"]
+[ext_resource type="Texture2D" uid="uid://cix1k3t04ov04" path="res://Balls/Fighters/T7/Halloween/t7weenhurt.png" id="13_ao38u"]
+[ext_resource type="Texture2D" uid="uid://c07lwb45krkeq" path="res://Balls/Fighters/T7/t7_fist.png" id="13_i38p2"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_ve1d4"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_lw8f8"]
+[ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="16_v56i5"]
+[ext_resource type="PackedScene" uid="uid://c8fk1q8ciub8c" path="res://Balls/Fighters/T7/t7_particles.tscn" id="17_eo4jd"]
+[ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="17_qinn1"]
+[ext_resource type="Texture2D" uid="uid://bp0kvje15ftlp" path="res://Balls/Fighters/T7/Halloween/t7weenfist.png" id="18_6n32o"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="18_jpon5"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_sq02h"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_3y6n8"]
+[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_64stc"]
+[ext_resource type="AudioStream" uid="uid://b7shjeugbuclt" path="res://Balls/Fighters/T7/name_t7.wav" id="20_jcv34"]
+[ext_resource type="Texture2D" uid="uid://jb4p8p84ew81" path="res://Balls/Fighters/T7/VS7.png" id="21_jcv34"]
+[ext_resource type="AudioStream" uid="uid://60tqai656iu2" path="res://Sounds/rocket_loop.wav" id="22_i38p2"]
+[ext_resource type="Texture2D" uid="uid://c17if2qa17u5a" path="res://Balls/Fighters/T7/VS7_summer.png" id="23_jpon5"]
+[ext_resource type="Texture2D" uid="uid://dqoth856fco7l" path="res://Balls/Fighters/T7/Halloween/t7ween.png" id="27_6wyvl"]
+[ext_resource type="Texture2D" uid="uid://bqjyp5cggi7fy" path="res://Balls/Fighters/T7/Halloween/t7weensplash.png" id="30_6wyvl"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 70.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jcv34"]
+size = Vector2(36.70601, 86.51918)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jcv34"]
+radius = 32.0
+
+[sub_resource type="Curve" id="Curve_23a7j"]
+_data = [Vector2(0, 1), 0.0, 0.45052794, 0, 0, Vector2(0.4380032, 0.6618324), -1.5248622, -1.5248622, 0, 0, Vector2(0.86634463, 0.52417123), -2.8127518, -2.8127518, 0, 0, Vector2(1, 0), -13.541807, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_0aasw"]
+offsets = PackedFloat32Array(0, 0.35629252, 1)
+colors = PackedColorArray(0.13067436, 0.43730518, 0.7316925, 1, 0.30960003, 0.7682667, 0.86, 0.85882354, 1, 1, 1, 0.6901961)
+
+[node name="T7Ball" type="RigidBody2D" unique_id=1629520744]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_ckjkf")
+bounce_speed_boost = 320.0
+
+[node name="T7Script" type="Node" parent="." unique_id=802057626]
+script = ExtResource("2_jcv34")
+
+[node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
+script = ExtResource("3_eolxa")
+ball = NodePath("..")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_3kbld")]
+ball = NodePath("..")
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+texture = ExtResource("6_i38p2")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("27_6wyvl"),
+"Summer": ExtResource("6_23a7j")
+})
+
+[node name="Phos" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=139710482]
+visible = false
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("7_23ty5")
+script = ExtResource("8_7ea3n")
+locked_visual = true
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("10_8e5bj")
+})
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("7_eo4jd")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("13_ao38u"),
+"Summer": ExtResource("10_v56i5")
+})
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="Rotater" type="Node2D" parent="." unique_id=466768462 node_paths=PackedStringArray("ball")]
+script = ExtResource("9_3cmxd")
+ball = NodePath("..")
+rotation_rate = 4.5
+bounce_spin_boost = 0.0
+aim_speed = 0.7
+
+[node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1476451661 node_paths=PackedStringArray("ball")]
+position = Vector2(76, 0)
+script = ExtResource("10_pk7e3")
+ball = NodePath("../..")
+
+[node name="WeaponFlipper" type="Node2D" parent="Rotater/WeaponHolder" unique_id=811104591 node_paths=PackedStringArray("rotater")]
+script = ExtResource("11_lp2o3")
+rotater = NodePath("../..")
+
+[node name="WeaponHitbox" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=729923460 node_paths=PackedStringArray("ball") instance=ExtResource("12_x271c")]
+position = Vector2(65.04001, 0)
+collision_mask = 32
+ball = NodePath("../../../..")
+
+[node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=823705917]
+position = Vector2(-1, 0)
+
+[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1734721494 node_paths=PackedStringArray("ball")]
+position = Vector2(-39.039978, 1)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("13_i38p2")
+script = ExtResource("16_v56i5")
+skin_name = "Default"
+ball = NodePath("../../../../../..")
+
+[node name="SummerWeapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=763170916 node_paths=PackedStringArray("ball")]
+visible = false
+position = Vector2(-39.039978, 7)
+scale = Vector2(0.6, -0.6)
+texture = ExtResource("13_23a7j")
+script = ExtResource("16_v56i5")
+ball = NodePath("../../../../../..")
+
+[node name="HalloweenWeapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox/WeaponVisual" unique_id=1795198044 node_paths=PackedStringArray("ball")]
+visible = false
+position = Vector2(-39.039978, 7)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("18_6n32o")
+script = ExtResource("16_v56i5")
+skin_name = "Halloween"
+ball = NodePath("../../../../../..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=822110230]
+position = Vector2(-23.40564, -27.269295)
+rotation = -0.031258933
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_jcv34")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=409175563]
+position = Vector2(-39.04001, 47.999996)
+rotation = -0.069297224
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CircleShape2D_jcv34")
+
+[node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=522708154 node_paths=PackedStringArray("ball")]
+script = ExtResource("13_ve1d4")
+ball = NodePath("../../../../..")
+
+[node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1344898340 node_paths=PackedStringArray("ball")]
+script = ExtResource("14_lw8f8")
+ball = NodePath("../../../../..")
+crit_multiplier = 1.5
+
+[node name="Aggressive" parent="." unique_id=1873440633 node_paths=PackedStringArray("ball") instance=ExtResource("17_qinn1")]
+ball = NodePath("..")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
+visible = false
+script = ExtResource("18_sq02h")
+hitprocessor = NodePath("../HitProcessor")
+
+[node name="ThrusterPivot" type="Node2D" parent="." unique_id=1192405131]
+
+[node name="CPUParticles2D" parent="ThrusterPivot" unique_id=2073711723 instance=ExtResource("17_eo4jd")]
+position = Vector2(-61, -34)
+
+[node name="CPUParticles2D2" parent="ThrusterPivot" unique_id=281381555 instance=ExtResource("17_eo4jd")]
+position = Vector2(-61, 28)
+
+[node name="SummerParticles" type="CPUParticles2D" parent="ThrusterPivot" unique_id=2031191749]
+process_mode = 1
+z_index = -1
+position = Vector2(-61, 0)
+scale = Vector2(0.6, 0.6)
+emitting = false
+amount = 20
+texture = ExtResource("18_jpon5")
+lifetime = 0.35000000000000003
+emission_shape = 3
+emission_rect_extents = Vector2(1, 75)
+direction = Vector2(-1, 0)
+spread = 25.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 700.0
+initial_velocity_max = 1400.0
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+scale_amount_min = 0.1
+scale_amount_max = 0.2
+scale_amount_curve = SubResource("Curve_23a7j")
+color_ramp = SubResource("Gradient_0aasw")
+
+[node name="MeterManager" type="Node" parent="." unique_id=315959434]
+script = ExtResource("19_3y6n8")
+
+[node name="StatsUI" type="Node" parent="." unique_id=137483384]
+
+[node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 instance=ExtResource("20_64stc")]
+offset_left = 44.0
+offset_top = 143.0
+offset_right = 84.0
+offset_bottom = 183.0
+
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
+text = "T7 THE SUPERHERO"
+
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
+text = "Ramps up fist to gain power. 
+Maxing out engages his rocket boots.
+At 20% health, he enters his Phosphorant Pink form."
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "Glislock"
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("6_i38p2")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("27_6wyvl"),
+"Summer": ExtResource("6_23a7j")
+})
+
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
+name_sound = ExtResource("20_jcv34")
+name_text = "T7"
+splasharts = {
+"Default": NodePath("TextureRect"),
+"Halloween": NodePath("HalloweenTextureRect"),
+"Summer": NodePath("SummerTextureRect")
+}
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_left = -487.0
+offset_top = -378.0
+offset_right = 513.0
+offset_bottom = 1022.0
+texture = ExtResource("21_jcv34")
+
+[node name="SummerTextureRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=566683461]
+light_mask = 1024
+layout_mode = 0
+offset_left = -552.0
+offset_top = -378.00003
+offset_right = 627.0
+offset_bottom = 1089.0
+texture = ExtResource("23_jpon5")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="HalloweenTextureRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=1383591196]
+light_mask = 1024
+layout_mode = 0
+offset_left = -552.0
+offset_top = -378.00003
+offset_right = 627.0
+offset_bottom = 1089.0
+texture = ExtResource("30_6wyvl")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.5270218, 0.18643472, 0.48661062, 1)
+grid_value = Vector2(0.32413793, 0.3448276)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
+offset_left = 47.0
+offset_top = 50.0
+offset_right = 87.0
+offset_bottom = 90.0
+grid_value = Vector2(0.32413793, 0.3448276)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
+modulate = Color(0.45882353, 1, 0.6, 1)
+text = "\"That was fun!
+One more round!?\""
+
+[node name="RocketLoop" type="AudioStreamPlayer2D" parent="." unique_id=1422280790]
+stream = ExtResource("22_i38p2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]
+[connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
+
+[editable path="Visuals"]
+[editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

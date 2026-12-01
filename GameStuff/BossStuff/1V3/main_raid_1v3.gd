@@ -6,10 +6,13 @@ extends VSBase
 @export_category("CHARACTERS")
 @export var b1_extra_lives:int=1
 @export var ball1a_res: Resource
+@export var skin_name_b1: String = ""
 @export var b2_extra_lives:int=1
 @export var ball1b_res: Resource
+@export var skin_name_b2: String = ""
 @export var b3_extra_lives:int=1
 @export var ball1c_res: Resource
+@export var skin_name_b3: String = ""
 
 var raid_team : TeamRaid_1v3
 
@@ -41,7 +44,7 @@ var p2a: Dictionary = {}
 
 var team_duration=0.7
 
-var TEAM = load("res://Sounds/TeamAudio/team.wav")
+var CHALLENGERS = load("res://GameStuff/BossStuff/1V3/challengers.wav")
 var RAID_MODE = load("res://GameStuff/BossStuff/Sound/raid_mode.wav")
 var ALERT = load("res://GameStuff/BossStuff/Sound/alert.wav")
 var FAILURE = load("res://GameStuff/BossStuff/Sound/failure.wav")
@@ -71,6 +74,8 @@ var player3 : bool = true
 var player3_num : int = 2
 
 func _ready():
+	
+	await loop_pause()
 	Global.game_mode=Global.GAME_MODES.DUO
 	EventManager.round_time = 999
 	Global.team_fight = true
@@ -95,6 +100,8 @@ func _ready():
 
 	if boss_num < 3:
 		$VS/Top.visible = false
+		flame_left.texture = preload("uid://dpfnfbxvsricf")
+		flame_right.texture = preload("uid://dpfnfbxvsricf")
 
 	await intro_sequence()
 
@@ -119,6 +126,7 @@ func setup_team():
 	if ball1a_res:
 		var b = ball1a_res.instantiate()
 		b.global_position = spawnpos_1a.global_position
+		b.skin=skin_name_b1 if skin_name_b1!="" else Global.skin_mode
 		add_child(b)
 		b.set_team(1)
 		p1a["BALL"] = b
@@ -135,6 +143,8 @@ func setup_team():
 			b.global_position = spawnpos_1b.global_position
 		else:
 			b.global_position = spawnpos_1a.global_position
+		
+		b.skin=skin_name_b2 if skin_name_b2!="" else Global.skin_mode
 		add_child(b)
 		b.set_team(1)
 		p1b["BALL"] = b
@@ -147,6 +157,7 @@ func setup_team():
 	if ball1c_res:
 		var b = ball1c_res.instantiate()
 		b.global_position = spawnpos_1c.global_position
+		b.skin=skin_name_b3 if skin_name_b3!="" else Global.skin_mode
 		add_child(b)
 		b.set_team(1)
 		p1c["BALL"] = b
@@ -301,7 +312,7 @@ func winner_display():
 		
 		
 		
-		SoundQueue.play(boss_music_end,1,0.7)
+		SoundQueue.play(boss_music_end,1,0.7,"Music")
 		
 		
 		
@@ -357,13 +368,13 @@ func is_p2_winner(winner):
 	
 func winner_audio(_p):
 	if !boss_won:
-		audio_stream_player.stream = TEAM
+		audio_stream_player.stream = CHALLENGERS
 		audio_stream_player.play()
 
-		await get_tree().create_timer(1.2).timeout
-
-		audio_stream_player.stream = TTS_WINS
-		audio_stream_player.play()
+		#await get_tree().create_timer(1.2).timeout
+#
+		#audio_stream_player.stream = TTS_WINS
+		#audio_stream_player.play()
 	else:
 		audio_stream_player.stream = FAILURE
 		audio_stream_player.play()
@@ -372,20 +383,11 @@ func setup_stats():
 	var counter := 0
 	var boss_stats
 	var bstats= get_tree().get_nodes_in_group("BStats")
-	
-	if !p2.get("BALL").get_node("StatsUI/BossDisplay"):
-		print("not found")
-		var temp = load("res://GameStuff/BossStuff/boss_stat_display.tscn").instantiate()
-		p2.get("BALL").get_node("StatsUI").add_child(temp)
-	else:
-		print("BossDisplay found")
-	
-	var boss = p2.get("BALL").get_node("StatsUI/BossDisplay/Box/DescriptionBox")
-		
+	var boss = get_tree().get_first_node_in_group("BossStat").box.get_node("DescriptionBox")
 	for i in bstats:
 		i.box.get_node("DescriptionBox").visible = false
 		
-	boss_stats=p2.get("BALL").get_node("StatsUI/BossDisplay")
+	boss_stats=get_tree().get_first_node_in_group("BossStat")
 	
 	if boss_stats:
 		if boss_stats.custom_music_override:
@@ -400,7 +402,7 @@ func setup_stats():
 	%BStatMarker2.set_target(bstatlist[1].box)
 	%BStatMarker3.set_target(bstatlist[2].box)
 
-	bstatlist[3].box.visible=false
+	bstatlist[boss_num].box.visible=false
 	boss_stats.position = Vector2(-55, -115)
 	
 	boss.position = Vector2(724, 1100)

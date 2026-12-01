@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_407as"]
 [ext_resource type="Texture2D" uid="uid://duswltiwx6nrr" path="res://Balls/Fighters/Katie/turret2.png" id="5_kbvqn"]
 [ext_resource type="Texture2D" uid="uid://dvuk31nh4j0rm" path="res://Balls/Fighters/Katie/OCBL_katiebeach_turretblue.png" id="6_j2hm2"]
+[ext_resource type="Texture2D" uid="uid://df6dargkuweeg" path="res://Balls/Fighters/Katie/Halloween/halloweenkatie_turretBLUE.png" id="7_ihwdi"]
 [ext_resource type="Texture2D" uid="uid://c7431s7th0av1" path="res://Balls/Fighters/Katie/turretweapon2.png" id="7_j2hm2"]
 [ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="7_xb6xl"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="7_yuftw"]
@@ -56,7 +57,9 @@ hurt_switch = false
 
 [node name="Default" parent="Visuals2/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("5_kbvqn")
+locked_visual = true
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("7_ihwdi"),
 "Summer": ExtResource("6_j2hm2")
 })
 
@@ -74,7 +77,6 @@ ball = NodePath("..")
 rotation_rate = 4.5
 bounce_spin_boost = 0.0
 aiming = true
-aim_speed = 0.04
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater" unique_id=804581582]
 position = Vector2(126.04, 0)
@@ -87,6 +89,7 @@ texture = ExtResource("7_j2hm2")
 script = ExtResource("10_yuftw")
 ball = NodePath("../../..")
 dict_skin = Dictionary[String, Texture]({
+"Halloween": null,
 "Summer": ExtResource("11_hm4ys")
 })
 

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://doowcck8cddpv"]
 
 [ext_resource type="Script" uid="uid://b5ilm8rs5xk8p" path="res://Particle FX/particle_script.gd" id="1_cs2tr"]
-[ext_resource type="Texture2D" uid="uid://cqohobepmj58x" path="res://Balls/Fighters/Hanate/Textures/HanateStar.png" id="2_3n3ai"]
-[ext_resource type="Texture2D" uid="uid://cabf3x2jn8ccw" path="res://Balls/Fighters/Hanate/Textures/StarStormTrail.png" id="2_fwesh"]
+[ext_resource type="Texture2D" uid="uid://bc2sc2ev4xoo3" path="res://Balls/Fighters/Hanate/Textures/HanateStar.png" id="2_3n3ai"]
+[ext_resource type="Texture2D" uid="uid://dj61etcl714op" path="res://Balls/Fighters/Hanate/Textures/StarStormTrail.png" id="2_fwesh"]
 [ext_resource type="Script" uid="uid://nnc2xdnvvv3f" path="res://Particle FX/particle_emit_start.gd" id="3_fwesh"]
-[ext_resource type="Texture2D" uid="uid://ba0xi41vgpy0n" path="res://Balls/Fighters/Hanate/Textures/BeamShockwave.png" id="4_1ccpi"]
+[ext_resource type="Texture2D" uid="uid://cn5svai1offj2" path="res://Balls/Fighters/Hanate/Textures/BeamShockwave.png" id="4_1ccpi"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8d61n"]
 
@@ -54,7 +54,7 @@ initial_velocity_min = 4000.0
 initial_velocity_max = 4000.0
 angle_min = 180.0
 angle_max = 180.0
-scale_amount_min = 1.2
+scale_amount_min = 0.2
 scale_amount_max = 1.2
 scale_amount_curve = SubResource("Curve_cdsdk")
 color = Color(0.48000002, 0.6186665, 1, 1)

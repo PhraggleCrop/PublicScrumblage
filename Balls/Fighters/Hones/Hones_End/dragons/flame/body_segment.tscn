@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://bd2ntjcf2i28v"]
+
+[ext_resource type="Script" uid="uid://dwx0cjueal6yd" path="res://Balls/Fighters/Hones/Hones_End/dragons/flame/body_segment.gd" id="1_4xatj"]
+[ext_resource type="Texture2D" uid="uid://b8osipxjojac0" path="res://Balls/Fighters/Hones/Hones_End/dragons/flame/serpantBodyTeam.png" id="2_xwip1"]
+[ext_resource type="Script" uid="uid://bawroy2ih2tpf" path="res://GameStuff/animated_team_color.gd" id="4_j78hx"]
+[ext_resource type="Script" uid="uid://b6hq2g2fbkipn" path="res://Balls/VisualNodeController.gd" id="5_invt2"]
+[ext_resource type="Texture2D" uid="uid://cbncwc5qwk13j" path="res://Balls/Effects/Burning/Flame.png" id="5_yr75g"]
+[ext_resource type="Texture2D" uid="uid://dvtldw6att2yt" path="res://Balls/Fighters/Hones/Hones_End/dragons/flame/serpantBodySheet.png" id="6_w0mwg"]
+[ext_resource type="Script" uid="uid://c4ai85l7gh7ci" path="res://Balls/Fighters/Hones/Hones_End/dragons/flame/serpant_sprite_animator.gd" id="7_xwip1"]
+[ext_resource type="Texture2D" uid="uid://csurb8fyj1wd5" path="res://Balls/Fighters/Hones/Hones_End/dragons/flame/serpantTailSheet.png" id="8_xwip1"]
+[ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="9_gqsih"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="10_qbfdj"]
+
+[sub_resource type="Curve" id="Curve_4xatj"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, -1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_k4oj8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_8s2fh"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qghmb"]
+radius = 65.0
+height = 164.0
+
+[node name="BodySegment" type="Node2D" unique_id=546852498]
+script = ExtResource("1_4xatj")
+length = 85
+groups = Array[String](["Projectile", "AntiDeflect"])
+
+[node name="TeamColor" type="Sprite2D" parent="." unique_id=721045816 node_paths=PackedStringArray("visuals")]
+rotation = -1.5707964
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_xwip1")
+hframes = 3
+script = ExtResource("4_j78hx")
+visuals = NodePath("../Default")
+
+[node name="Default" type="Node2D" parent="." unique_id=497107852]
+script = ExtResource("5_invt2")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Default" unique_id=2046854467]
+scale = Vector2(0.99999994, 0.99999994)
+emitting = false
+texture = ExtResource("5_yr75g")
+one_shot = true
+explosiveness = 0.5
+emission_shape = 6
+emission_ring_inner_radius = 75.0
+emission_ring_radius = 100.0
+gravity = Vector2(0, 0)
+orbit_velocity_min = 1.0
+orbit_velocity_max = 1.0
+orbit_velocity_curve = SubResource("Curve_4xatj")
+scale_amount_min = 0.2
+scale_amount_max = 0.2
+scale_amount_curve = SubResource("Curve_k4oj8")
+color_ramp = SubResource("Gradient_8s2fh")
+
+[node name="Default" type="Sprite2D" parent="Default" unique_id=841853729]
+rotation = -1.5707964
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("6_w0mwg")
+hframes = 3
+script = ExtResource("7_xwip1")
+
+[node name="Tail" type="Sprite2D" parent="Default" unique_id=1303086339]
+visible = false
+position = Vector2(-57.5, 0)
+rotation = -1.5707964
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("8_xwip1")
+hframes = 3
+script = ExtResource("7_xwip1")
+
+[node name="BulletHitbox" type="Area2D" parent="." unique_id=1202691909]
+collision_layer = 2
+collision_mask = 64
+script = ExtResource("9_gqsih")
+tick_wait = 2.0
+type = ["PROJECTILE"]
+
+[node name="HitboxDamager" type="Node" parent="BulletHitbox" unique_id=22879360]
+script = ExtResource("10_qbfdj")
+id = "HONES_SERPENT"
+damage = 0.0
+knockback_logic = "VELOCITY_BASED"
+self_knockback = 0.0
+crit_chance = 0.0
+crit_multiplier = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletHitbox" unique_id=413764397]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_qghmb")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[connection signal="area_entered" from="BulletHitbox" to="BulletHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="BulletHitbox" to="BulletHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="BulletHitbox" to="BulletHitbox" method="_on_body_exited"]

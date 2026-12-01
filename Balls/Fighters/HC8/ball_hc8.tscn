@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://du0d0vqft0wc7"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_y84c7"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_p3mtr"]
+[ext_resource type="Script" uid="uid://nuru6mjvh3rb" path="res://Balls/Fighters/HC8/hc_8_script.gd" id="2_vp4w4"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_rc77h"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_vp4w4"]
+[ext_resource type="Texture2D" uid="uid://cbkjxm1cnwhok" path="res://Balls/Fighters/HC8/HC8.png" id="6_p3mtr"]
+[ext_resource type="Texture2D" uid="uid://bwrglt1u2phxh" path="res://Balls/Fighters/HC8/Summerdefault.png" id="7_a28hh"]
+[ext_resource type="Texture2D" uid="uid://dqwussf8awiip" path="res://Balls/Fighters/HC8/Hc8Hurt.png" id="7_dbc1u"]
+[ext_resource type="Texture2D" uid="uid://ctuc5m3rq4d05" path="res://Balls/Fighters/HC8/SummerOwch.png" id="9_ecl0l"]
+[ext_resource type="AudioStream" uid="uid://v2wdn03bexh" path="res://Balls/Fighters/HC8/name_hc8.wav" id="11_dbc1u"]
+[ext_resource type="Texture2D" uid="uid://dbp4xuo27gu48" path="res://Balls/Fighters/HC8/Halloween/hurtface.png" id="11_i5eul"]
+[ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="12_p3mtr"]
+[ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="13_dbc1u"]
+[ext_resource type="Texture2D" uid="uid://c3ccwo5kdw4ov" path="res://Balls/Fighters/HC8/Halloween/face.png" id="13_vcbxw"]
+[ext_resource type="Texture2D" uid="uid://dv6cq87de1ie2" path="res://Balls/Fighters/HC8/HC8VS.png" id="13_w7ip6"]
+[ext_resource type="Texture2D" uid="uid://b2gp1doxf4n2s" path="res://Balls/Fighters/HC8/Halloween/IMG_2352.png" id="16_f74d3"]
+[ext_resource type="Texture2D" uid="uid://cbekilrt5hsjx" path="res://Balls/Fighters/HC8/Summerhc8vs.png" id="16_vcbxw"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_54kjw"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_vo8gr"]
+[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_kravo"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 70.0
+
+[node name="HC8Ball" type="RigidBody2D" unique_id=1629520744]
+collision_layer = 112
+collision_mask = 17
+mass = 2.0
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_y84c7")
+ball_scale = 1.1
+groups = Array[String](["Main", "Robot"])
+velocity = 520.0
+bounce_speed_boost = 420.0
+
+[node name="HC8Script" type="Node" parent="." unique_id=802057626]
+script = ExtResource("2_vp4w4")
+
+[node name="ContactDamager" type="Node" parent="." unique_id=754702766 node_paths=PackedStringArray("ball")]
+script = ExtResource("2_p3mtr")
+ball = NodePath("..")
+id = "MAIN_HIT"
+contact_damage = 2.0
+crit_chance = 0.065
+
+[node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
+script = ExtResource("3_rc77h")
+ball = NodePath("..")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_vp4w4")]
+ball = NodePath("..")
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+texture = ExtResource("6_p3mtr")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("13_vcbxw"),
+"Summer": ExtResource("7_a28hh")
+})
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("7_dbc1u")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("11_i5eul"),
+"Summer": ExtResource("9_ecl0l")
+})
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=1954897956 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("18_54kjw")
+hitprocessor = NodePath("../HitProcessor")
+
+[node name="MeterManager" type="Node" parent="." unique_id=315959434]
+script = ExtResource("19_vo8gr")
+
+[node name="StatsUI" type="Node" parent="." unique_id=137483384]
+
+[node name="BallStatDisplay" parent="StatsUI" unique_id=750446237 instance=ExtResource("20_kravo")]
+offset_left = 44.0
+offset_top = 143.0
+offset_right = 84.0
+offset_bottom = 183.0
+
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="1" unique_id=1921250255]
+text = "HC8 THE ENTROPY ENGINE"
+
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(750446237, 624450934) index="3" unique_id=794553254]
+text = "Summons elemental clones which channel lazers and grant overhealth.
+Lazers duration is shortened when clones take damage."
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "KaceyDeeCee"
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("6_p3mtr")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("13_vcbxw"),
+"Summer": ExtResource("7_a28hh")
+})
+
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(750446237, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
+name_sound = ExtResource("11_dbc1u")
+name_text = "HC8"
+splasharts = {
+"Default": NodePath("TextureRect"),
+"Halloween": NodePath("TextureRect3"),
+"Summer": NodePath("TextureRect2")
+}
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_left = -490.0
+offset_right = 510.0
+texture = ExtResource("13_w7ip6")
+
+[node name="TextureRect2" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=1581606477]
+light_mask = 1024
+layout_mode = 0
+offset_left = -529.0
+offset_top = -410.0
+offset_right = 471.0
+offset_bottom = 990.0
+texture = ExtResource("16_vcbxw")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="TextureRect3" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=824734082]
+light_mask = 1024
+layout_mode = 0
+offset_left = -529.0
+offset_top = -410.0
+offset_right = 471.0
+offset_bottom = 990.0
+texture = ExtResource("16_f74d3")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.9021785, 0.45530838, 0.054543942, 1)
+grid_value = Vector2(0.6689655, -0.6689655)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="5" unique_id=2127130666]
+offset_left = 97.0
+offset_top = -97.0
+offset_right = 137.0
+offset_bottom = -57.0
+grid_value = Vector2(0.6689655, -0.6689655)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
+modulate = Color(0.56, 0.56, 0.56, 1)
+text = "\"Saving battle replay.
+Do not turn off the power.\""
+
+[node name="Centered" parent="." unique_id=2008961676 node_paths=PackedStringArray("ball") instance=ExtResource("12_p3mtr")]
+script = ExtResource("13_dbc1u")
+ball = NodePath("..")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals"]
+[editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

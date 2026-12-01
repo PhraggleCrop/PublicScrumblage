@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://db608567rv6g3"
+path="res://.godot/imported/LIFE FIBER SYNCHRONIZE!.mp3-2ed893e8704793cbf8ba4df3aace980c.mp3str"
+
+[deps]
+
+source_file="res://Balls/Fighters/Hong/Halloween/LIFE FIBER SYNCHRONIZE!.mp3"
+dest_files=["res://.godot/imported/LIFE FIBER SYNCHRONIZE!.mp3-2ed893e8704793cbf8ba4df3aace980c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

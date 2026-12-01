@@ -13,8 +13,12 @@ var magnistrength = 0.01
 func upd():
 	fist_ball.stat_controller.set_base_stat("Ball.ball_scale",ball.ball_scale)
 
+func knockout():
+	deactivate_fist()
+	
 func _ready():
 	super()
+	ball.knocked_down.connect(knockout)
 	fist_ball.creator_ball=ball
 	ball.update_scale.connect(upd)
 	ball.team_setted.connect(fist_ball.set_team)
@@ -34,7 +38,17 @@ func _ready():
 	
 	$"../FistBall/FistBall".skin=ball.skin
 	$"../FistBall/FistBall".set_skin.emit()
-		
+	
+	if ball.is_in_group("Super"):
+		return
+	if ball.skin=="Halloween":
+		$"../Rotater/WeaponHolder/WeaponHitbox/HitFlipper".hurt_sfx = "res://Balls/Fighters/Mandalyn/Halloween/cartoon-bonk-sound.wav"
+		$"../FistBall/FistBall/Scaler/WeaponHitbox/HitboxDamager".hurt_sfx = "res://Balls/Fighters/Mandalyn/Halloween/cartoon-bonk-sound.wav"
+		$"../FistBall/FistBall".bounce_sfx="res://Balls/Fighters/Mandalyn/Halloween/drum-boing_83bpm_B_minor.wav"
+		$"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Description".text="Play my big drum!\nDont know where it come from!"
+		%Digital.emitting=true
+	elif ball.skin=="Summer":
+		%Flowers.visible=true
 		
 func shake():
 	Global.quake_trigger.emit(0.25)

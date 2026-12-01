@@ -3,7 +3,7 @@
 extends Node
 
 var num_players = 200
-var bus = "Master"
+var bus = "SoundEffect"
 
 var available = []
 var queue = []
@@ -24,10 +24,10 @@ func _on_stream_finished(stream):
 	available.append(stream)
 
 ## Play sounds here
-func play(sound_path, pitch = 1.0, volume = 1.0):
+func play(sound_path, pitch = 1.0, volume = 1.0,_bus="SoundEffect"):
 	if sound_path and not recent.has(sound_path):
 		recent_sound(sound_path)
-		queue.append([sound_path, pitch, volume])
+		queue.append([sound_path, pitch, volume,_bus])
 		return true
 	return false
 
@@ -45,4 +45,5 @@ func _process(_delta):
 		player.stream = load(popped[0])
 		player.pitch_scale = popped[1]
 		player.volume_db = volume_db + linear_to_db(popped[2])
+		player.bus = popped[3]
 		player.play()

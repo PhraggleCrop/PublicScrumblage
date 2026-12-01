@@ -1,6 +1,7 @@
 extends Control
 @export var ball_stat_display:Node
-var health_manager:HealthManager
+@export var health_manager:HealthManager
+@export var ignore_health_manager_for_health:bool=false
 
 var frail_amount: float = 0.0
 @onready var healthbar: TextureProgressBar = $Healthbar
@@ -15,13 +16,22 @@ var original_position: Vector2
 
 func _ready() -> void:
 	await get_tree().process_frame
-	health_manager=ball_stat_display.health_manager
-	health_manager.armor_changed.connect(_update_bars.unbind(1))
-	health_manager.overhealth_changed.connect(_update_bars.unbind(1))
-	health_manager.health_changed.connect(health_changed)
-	health_changed(health_manager.health)
+	if ball_stat_display and !ignore_health_manager_for_health:
+		health_manager=ball_stat_display.health_manager
+	if health_manager:
+		health_manager.armor_changed.connect(_update_bars.unbind(1))
+		health_manager.overhealth_changed.connect(_update_bars.unbind(1))
+		health_manager.health_changed.connect(health_changed)
+		health_changed(health_manager.health)
 	original_position = health_label.position
+
+func disconnect_health_manager():
+	health_manager.armor_changed.disconnect(_update_bars)
+	health_manager.overhealth_changed.disconnect(_update_bars)
+	health_manager.health_changed.disconnect(health_changed)
+	health_manager=null
 	
+
 func health_changed(health):
 	
 	health = floor(health * 10.0) / 10.0
@@ -97,7 +107,8 @@ func health_setted():
 	health_chaser.value = display_max
 
 func _update_bar_color():
-	if not ball_stat_display.hit_processor.immune:
+	if not health_manager:return
+	if not health_manager.hitprocessor.immune:
 		healthbar.tint_progress = Color("00b88a")
 
 var quake := 0.0
@@ -105,10 +116,12 @@ var quake_offset := Vector2.ZERO
 var max_offset :float= 12.0  
 	
 func _process(delta):
+	if not health_manager:return
 	var target = healthbar.value
 	health_chaser.value = max(target, health_chaser.value - 0.15)
-	
-	if ball_stat_display.hit_processor.immune:
+	if !ball_stat_display:
+		return
+	if health_manager.hitprocessor.immune:
 		var hue = fmod(Time.get_ticks_msec() / 300.0 * 0.25, 1.0)
 		healthbar.tint_progress = Color.from_hsv(hue, 0.85, 1.0)
 		

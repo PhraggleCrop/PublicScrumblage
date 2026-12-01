@@ -1,42 +1,76 @@
-[gd_scene format=3 uid="uid://04trgdyixemq"]
+[gd_scene format=4 uid="uid://l4ag8emkyc6c"]
 
-[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_q4vue"]
-[ext_resource type="Script" uid="uid://cfdks8du6qnqo" path="res://Balls/Fighters/01/01_script.gd" id="2_5l0mj"]
-[ext_resource type="Texture2D" uid="uid://bw34p0ixx34w2" path="res://Balls/Fighters/01/laserorb.png" id="2_v3h5u"]
-[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="3_vsyc3"]
-[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_yu6du"]
-[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_q0ri8"]
-[ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="4_s8j5m"]
-[ext_resource type="Texture2D" uid="uid://d888lywoiyua" path="res://Balls/Fighters/01/01Main.png" id="6_jj262"]
-[ext_resource type="Texture2D" uid="uid://bft57gpgekywk" path="res://Balls/Fighters/01/01Hurt.png" id="7_5dsrn"]
-[ext_resource type="Texture2D" uid="uid://bsp54wwq74msm" path="res://Balls/Fighters/01/01Blast.png" id="8_b7r6n"]
-[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="9_h7n7g"]
-[ext_resource type="Texture2D" uid="uid://7be1pghdgaq7" path="res://Balls/Fighters/01/01ballsummer1.png" id="9_j35w1"]
-[ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="9_ngm6x"]
-[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="10_vosdl"]
-[ext_resource type="Texture2D" uid="uid://dgnwgsu5l5gft" path="res://Assets/square.png" id="11_1qnd6"]
-[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="11_ggajd"]
-[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="11_wg65w"]
-[ext_resource type="Texture2D" uid="uid://balgksik41ill" path="res://Balls/Fighters/01/01ballsummer3.png" id="12_go8mv"]
-[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="12_tq48m"]
-[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="13_1qnd6"]
-[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="13_blq6g"]
-[ext_resource type="Texture2D" uid="uid://bauw14lp8aaxg" path="res://Balls/Fighters/01/01ballsummer2.png" id="14_2a3jm"]
-[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="15_n1ox0"]
-[ext_resource type="Script" uid="uid://drhn6w30sbyxh" path="res://Balls/Components/parent_seeker.gd" id="16_ngm6x"]
-[ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="18_5l0mj"]
-[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="18_k8fak"]
-[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="19_e8uwx"]
-[ext_resource type="Texture2D" uid="uid://csx8x778uj0ka" path="res://Balls/Fighters/01/01gun.png" id="19_yu6du"]
-[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="20_cobot"]
-[ext_resource type="Texture2D" uid="uid://csvj33h3e8wqh" path="res://Balls/Fighters/01/01VS.png" id="21_1qnd6"]
-[ext_resource type="AudioStream" uid="uid://bojyhjggh5bvg" path="res://Balls/Fighters/01/name_01.wav" id="21_2wlvj"]
-[ext_resource type="AudioStream" uid="uid://c8xwmqb6s12e6" path="res://Balls/Fighters/01/lazer_hardcore_start.wav" id="24_7b3gh"]
-[ext_resource type="AudioStream" uid="uid://dcpoixswj6be8" path="res://Balls/Fighters/01/lazer_hardcore_loop.wav" id="24_jj262"]
-[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="26_2a3jm"]
-[ext_resource type="AudioStream" uid="uid://b5gtd35qqo6o4" path="res://Balls/Fighters/01/lazer_hardcore_end.wav" id="26_v3h5u"]
-[ext_resource type="Texture2D" uid="uid://105gup5tegny" path="res://Balls/Fighters/01/VSART_3.png" id="27_0e1xe"]
-[ext_resource type="Texture2D" uid="uid://dgphhx2oljkof" path="res://Balls/Fighters/01/01gunsummer.png" id="27_7arvj"]
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_dykog"]
+[ext_resource type="Script" uid="uid://djxweo50l6qo0" path="res://Balls/Fighters/01/01_script.gd" id="2_dykog"]
+[ext_resource type="Script" uid="uid://fo53apxu04vr" path="res://Balls/Components/looper.gd" id="3_bqyxv"]
+[ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="4_x666m"]
+[ext_resource type="Texture2D" uid="uid://bw34p0ixx34w2" path="res://Balls/Fighters/01/laserorb.png" id="5_r6plg"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_hl0px"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_8bhjq"]
+[ext_resource type="Script" uid="uid://dmvukno240m73" path="res://Balls/Components/gain_meter_hit.gd" id="7_dpi57"]
+[ext_resource type="Texture2D" uid="uid://d888lywoiyua" path="res://Balls/Fighters/01/01Main.png" id="8_um32e"]
+[ext_resource type="Script" uid="uid://bmjp1eltss0as" path="res://Balls/Components/after_imager.gd" id="8_yn42t"]
+[ext_resource type="Texture2D" uid="uid://7be1pghdgaq7" path="res://Balls/Fighters/01/01ballsummer1.png" id="9_2gg0w"]
+[ext_resource type="Texture2D" uid="uid://dih1mw5ss5eul" path="res://Balls/Fighters/01/Textures/Default/01BALL_4.png" id="10_xeoia"]
+[ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="11_wtijj"]
+[ext_resource type="Texture2D" uid="uid://bsp54wwq74msm" path="res://Balls/Fighters/01/01Blast.png" id="12_1knes"]
+[ext_resource type="Texture2D" uid="uid://balgksik41ill" path="res://Balls/Fighters/01/01ballsummer3.png" id="13_y6lbt"]
+[ext_resource type="Texture2D" uid="uid://bft57gpgekywk" path="res://Balls/Fighters/01/01Hurt.png" id="14_lqvth"]
+[ext_resource type="Texture2D" uid="uid://bauw14lp8aaxg" path="res://Balls/Fighters/01/01ballsummer2.png" id="15_21vj1"]
+[ext_resource type="Texture2D" uid="uid://uovbo1t38xtu" path="res://Balls/Fighters/01/Textures/Halloween/01_HW1.png" id="15_aj7d3"]
+[ext_resource type="Script" uid="uid://bu31ttkgcaxsv" path="res://Balls/Components/rotater.gd" id="16_1gvtq"]
+[ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="17_2k8s0"]
+[ext_resource type="Texture2D" uid="uid://d10ipgun07npb" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_1.png" id="17_k4p85"]
+[ext_resource type="Texture2D" uid="uid://cbu35bpo80id2" path="res://Balls/Fighters/01/Textures/Default/Flame.png" id="17_xeoia"]
+[ext_resource type="Texture2D" uid="uid://d4dhdqe5y3jhy" path="res://Balls/Fighters/01/Textures/Halloween/01_HW2.png" id="18_m7e16"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="18_mdgud"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="18_wtijj"]
+[ext_resource type="Texture2D" uid="uid://dgnwgsu5l5gft" path="res://Assets/square.png" id="19_3i1i2"]
+[ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="20_fia26"]
+[ext_resource type="Texture2D" uid="uid://c66qiloxdpd5r" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_3.png" id="21_63vx8"]
+[ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="21_bdtye"]
+[ext_resource type="Texture2D" uid="uid://bnv162prhwyng" path="res://Balls/Fighters/01/Textures/Halloween/01_HW4.png" id="21_bi3td"]
+[ext_resource type="Script" uid="uid://drhn6w30sbyxh" path="res://Balls/Components/parent_seeker.gd" id="22_hdied"]
+[ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="22_u6062"]
+[ext_resource type="Texture2D" uid="uid://ly86no5hu50u" path="res://Balls/Fighters/01/Textures/Halloween/01_HW4_OVER.png" id="22_yq2br"]
+[ext_resource type="LabelSettings" uid="uid://cup76ope8qaow" path="res://Fonts/OutlineFont.tres" id="23_ds8yx"]
+[ext_resource type="Texture2D" uid="uid://cn20c5kkq8hkn" path="res://Balls/Fighters/Hanate/Textures/ThinLine.png" id="23_lqvth"]
+[ext_resource type="Texture2D" uid="uid://csx8x778uj0ka" path="res://Balls/Fighters/01/01gun.png" id="24_0s7k8"]
+[ext_resource type="Texture2D" uid="uid://cn5svai1offj2" path="res://Balls/Fighters/Hanate/Textures/BeamShockwave.png" id="24_21vj1"]
+[ext_resource type="Texture2D" uid="uid://byyxu4wxbmkt" path="res://Balls/Fighters/01/Textures/Halloween/01_HW3.png" id="24_n7l2f"]
+[ext_resource type="Texture2D" uid="uid://8d8k2v8pqnou" path="res://Balls/Fighters/Hanate/Textures/OutlinedCircle.png" id="25_1gvtq"]
+[ext_resource type="Texture2D" uid="uid://bfdjvng1wyp1x" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_4.png" id="25_8skbe"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="25_m7a8o"]
+[ext_resource type="Texture2D" uid="uid://btdns581432ud" path="res://Balls/Fighters/01/Textures/Default/Laser_end.png" id="26_4r6kf"]
+[ext_resource type="Texture2D" uid="uid://dgphhx2oljkof" path="res://Balls/Fighters/01/01gunsummer.png" id="26_mp1oi"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="27_f5k4p"]
+[ext_resource type="Texture2D" uid="uid://ci6ovrv15qkg" path="res://Balls/Fighters/01/Textures/Default/01BALL_LASERCANNON.png" id="27_x666m"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="28_mmb6m"]
+[ext_resource type="Texture2D" uid="uid://12kcuylxsgkl" path="res://Balls/Fighters/01/Textures/Default/01BALL_LASERMETER.png" id="28_r6plg"]
+[ext_resource type="Texture2D" uid="uid://bm0wqj1yu537h" path="res://Balls/Fighters/01/Textures/Default/01BALL_FIST1.png" id="29_7unq8"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="29_y46vo"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="30_paart"]
+[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="31_8710c"]
+[ext_resource type="Texture2D" uid="uid://c3hrpy8ra3soi" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_2.png" id="31_o3gpi"]
+[ext_resource type="AudioStream" uid="uid://bojyhjggh5bvg" path="res://Balls/Fighters/01/name_01.wav" id="32_8642y"]
+[ext_resource type="Texture2D" uid="uid://c8cms8uigb443" path="res://Assets/Circular_Outline.png" id="32_um32e"]
+[ext_resource type="Texture2D" uid="uid://bgk2sjlcshcgu" path="res://Balls/Fighters/01/Textures/Default/01BALL_FIST2.png" id="33_hl0px"]
+[ext_resource type="Texture2D" uid="uid://csvj33h3e8wqh" path="res://Balls/Fighters/01/01VS.png" id="33_qj202"]
+[ext_resource type="Texture2D" uid="uid://105gup5tegny" path="res://Balls/Fighters/01/VSART_3.png" id="34_gc0dl"]
+[ext_resource type="Script" uid="uid://ccvfjjkdwv5f0" path="res://Balls/Moods/mood_cautious.gd" id="35_2ncb7"]
+[ext_resource type="Script" uid="uid://cs53r7gqbl36i" path="res://Balls/Fighters/01/attach_marker.gd" id="35_xeoia"]
+[ext_resource type="Texture2D" uid="uid://cb80drn4ivfyi" path="res://Balls/Fighters/01/Textures/Default/01TARGET.png" id="41_1knes"]
+[ext_resource type="Texture2D" uid="uid://v7og2f38yvmo" path="res://Balls/Fighters/01/Textures/Halloween/01laserHW.png" id="43_kabny"]
+[ext_resource type="Texture2D" uid="uid://6a88arif6p4m" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_fist1.png" id="45_63vx8"]
+[ext_resource type="Texture2D" uid="uid://bvbfv2n32plni" path="res://Balls/Fighters/01/Textures/Halloween/01_HWfist1.png" id="46_wdyil"]
+[ext_resource type="Texture2D" uid="uid://davu2r8tx8ge8" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_gun.png" id="47_o3gpi"]
+[ext_resource type="Texture2D" uid="uid://d4ehc44aeqr12" path="res://Balls/Fighters/01/Textures/Halloween/01_HWgun.png" id="49_ighlv"]
+[ext_resource type="Texture2D" uid="uid://yqg4gex4dwb0" path="res://Balls/Fighters/01/Textures/Amber/AmberVS.png" id="49_itj6r"]
+[ext_resource type="AudioStream" uid="uid://bsksb7ymqwxl1" path="res://Balls/Fighters/01/Sounds/Default/01_LASERFIRE.wav" id="49_y6lbt"]
+[ext_resource type="Script" uid="uid://bkimrny3hgbml" path="res://Balls/Fighters/01/01_laser_meter.gd" id="50_8skbe"]
+[ext_resource type="Texture2D" uid="uid://bw0xa3nn4c16t" path="res://Balls/Fighters/01/Textures/Halloween/01_HWVSArt.png" id="50_irrdq"]
+[ext_resource type="Texture2D" uid="uid://uci4i0wuvp51" path="res://Balls/Fighters/01/Textures/Amber/amberOCBL_cannon.png" id="50_plun2"]
+[ext_resource type="AudioStream" uid="uid://f34vo4qsbj0d" path="res://Balls/Fighters/01/Sounds/Halloween/01_HW_FLOWERMAN.wav" id="70_eap1t"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -48,17 +82,388 @@ _data = [Vector2(0, 0.56378603), 0.0, 1.3408014, 0, 0, Vector2(1, 1), 0.0, 0.0, 
 point_count = 2
 
 [sub_resource type="Curve" id="Curve_yu6du"]
-_data = [Vector2(0, 0), 0.0, 9.278226, 0, 0, Vector2(0.26565874, 0.95884776), 0.0, 0.0, 0, 0, Vector2(0.76025915, 0.86008227), -0.86606824, -0.86606824, 0, 0, Vector2(1, 0), -0.81657714, 0.0, 0, 0]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 9.278226, 0, 0, Vector2(0.25283018, 1.3622448), 0.0, 0.0, 0, 0, Vector2(0.7396226, 1.1785715), -0.86606824, -0.86606824, 0, 0, Vector2(1, 0), -0.81657714, 0.0, 0, 0]
 point_count = 4
+
+[sub_resource type="Curve" id="Curve_ggx2m"]
+_data = [Vector2(0, 0), 0.0, 12.168368, 0, 0, Vector2(0.2528302, 1), 0.0, 0.0, 0, 0, Vector2(0.8490566, 0), -3.823011, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_eysc3"]
+offsets = PackedFloat32Array(0.17154811, 1)
+colors = PackedColorArray(0.7246441, 0.7246421, 0.7246425, 1, 1, 1, 1, 1)
+
+[sub_resource type="Curve" id="Curve_xeoia"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.46938777), 0.0, 1.187158, 0, 0, Vector2(1, 2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_wtijj"]
+offsets = PackedFloat32Array(0.25523013, 0.8619247)
+colors = PackedColorArray(0.7921569, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_mqf0c"]
+_limits = [0.0, 2.5, 0.0, 1.0]
+_data = [Vector2(0, 2.5), 0.0, 0.0, 0, 0, Vector2(0.011320755, 0.98557687), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_1knes"]
+offsets = PackedFloat32Array(0, 0.016736401)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.6862745)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 70.0
 
+[sub_resource type="Curve" id="Curve_y7jf3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.3064234, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_ggx2m"]
+offsets = PackedFloat32Array(0, 0.8577406, 1)
+colors = PackedColorArray(0.2901961, 0.92941177, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_yp8eq"]
+_data = [Vector2(0, 0.89795923), 0.0, 0.0, 0, 0, Vector2(0.42264152, 0), -3.0285704, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ptfh0"]
+_data = [Vector2(0, 0.5), 0.0, 1.2725093, 0, 0, Vector2(0.65660375, 1), 0.0, 0.08450251, 0, 1]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_y7jf3"]
+offsets = PackedFloat32Array(0.21338913, 0.37238494)
+colors = PackedColorArray(0.32156864, 0.972549, 1, 1, 1, 1, 1, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n1ox0"]
-size = Vector2(1366, 250)
+size = Vector2(2372, 250)
+
+[sub_resource type="Animation" id="Animation_hl0px"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../../../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Fist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(35, 3)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../../../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Fist:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.13962634]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cannon:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(62.960007, 34)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Cannon:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Gun:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(31.960007, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Gun:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Fist:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(35, 3)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Fist:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.65, 0.65)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Fist:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.13962634]
+}
+
+[sub_resource type="Animation" id="Animation_y6lbt"]
+resource_name = "cannon_takeout"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cannon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.26666668),
+"transitions": PackedFloat32Array(1.624505, 0.48296815, 1),
+"update": 0,
+"values": [Vector2(0, 10), Vector2(80, 34), Vector2(62.960007, 34)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cannon:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.26666668),
+"transitions": PackedFloat32Array(1.624505, 0.4829681, 1),
+"update": 0,
+"values": [Vector2(0.2, 0.1), Vector2(0.52, 0.52), Vector2(0.5, 0.5)]
+}
+
+[sub_resource type="Animation" id="Animation_yqjfc"]
+resource_name = "fist_takeout"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(2.5491216, 0.3789293, 1),
+"update": 0,
+"values": [Vector2(0, -28), Vector2(38, 8), Vector2(35, 3)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fist:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(2.5491216, 0.3789293, 1),
+"update": 0,
+"values": [Vector2(0.15, 0.188), Vector2(0.68, 0.68), Vector2(0.65, 0.65)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Fist:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(2.5491216, 0.3789293, 1),
+"update": 0,
+"values": [-0.2792526803190927, 0.20943951023931956, 0.13962634]
+}
+
+[sub_resource type="Animation" id="Animation_1knes"]
+resource_name = "gun_takeout"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Gun:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(0.42044842, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(31.960007, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Gun:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(0.4204483, 1),
+"update": 0,
+"values": [Vector2(0.2, 0.2), Vector2(0.5, 0.5)]
+}
+
+[sub_resource type="Animation" id="Animation_8bhjq"]
+resource_name = "wind_up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../../../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Fist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(1.8660669, 1, 0.45062515, 1),
+"update": 0,
+"values": [Vector2(35, 3), Vector2(-5, 53), Vector2(-151, -56), Vector2(-119, -57)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../../../GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Fist:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(1.8660665, 1, 0.4506253, 1),
+"update": 0,
+"values": [0.13962634, 0.8918632477691028, -1.3386675362796503, -0.9320058205649716]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_um32e"]
+_data = {
+&"RESET": SubResource("Animation_hl0px"),
+&"cannon_takeout": SubResource("Animation_y6lbt"),
+&"fist_takeout": SubResource("Animation_yqjfc"),
+&"gun_takeout": SubResource("Animation_1knes"),
+&"wind_up": SubResource("Animation_8bhjq")
+}
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yp8eq"]
+particle_flag_disable_z = true
+spread = 0.0
+initial_velocity_min = 1200.0
+initial_velocity_max = 1200.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 200.0
+linear_accel_max = 200.0
+scale_min = 0.75
+scale_max = 0.75
+sub_emitter_mode = 2
+sub_emitter_amount_at_end = 1
+
+[sub_resource type="Gradient" id="Gradient_xeoia"]
+offsets = PackedFloat32Array(0, 0.6130653, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_y7jf3"]
+gradient = SubResource("Gradient_xeoia")
+
+[sub_resource type="Curve" id="Curve_wtijj"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 4.225522, 0, 0, Vector2(1, 1.8651686), 0.21669346, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ptfh0"]
+curve = SubResource("Curve_wtijj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mqf0c"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 0.7
+scale_curve = SubResource("CurveTexture_ptfh0")
+color_ramp = SubResource("GradientTexture1D_y7jf3")
+
+[sub_resource type="Curve" id="Curve_yn42t"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.84269667), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ngm6x"]
 size = Vector2(85.54, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hl0px"]
+size = Vector2(177.76999, 97)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dykog"]
+radius = 40.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r6plg"]
+size = Vector2(118, 94)
+
+[sub_resource type="Curve" id="Curve_3i1i2"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.6682868), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_2k8s0"]
+_data = [Vector2(0, 0.50064033), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_mdgud"]
+offsets = PackedFloat32Array(0, 0.47916666, 0.57322174, 1)
+colors = PackedColorArray(1, 1, 1, 0.34509805, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_fia26"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.26114652, 1.5172858), 3.4174116, 3.4174116, 0, 0, Vector2(1, 2), -2.7875497, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_bdtye"]
+offsets = PackedFloat32Array(0, 0.7743056)
+colors = PackedColorArray(1, 1, 1, 0.83137256, 1, 1, 1, 0)
+
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_lqvth"]
+data = PackedByteArray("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")
+format = 3
+loop_mode = 1
+loop_end = 41000
+mix_rate = 48000
+stereo = true
+tags = {
+"encoder": "FL Studio 2025"
+}
 
 [node name="01Ball" type="RigidBody2D" unique_id=1588355393]
 collision_layer = 112
@@ -72,29 +477,18 @@ contact_monitor = true
 max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
-script = ExtResource("1_q4vue")
+script = ExtResource("1_dykog")
 groups = Array[String](["Main", "Robot"])
 velocity = 500.0
 bounce_speed_boost = 400.0
 
-[node name="01Script" type="Node" parent="." unique_id=454580055]
-script = ExtResource("2_5l0mj")
-
-[node name="Looper" type="Node" parent="01Script" unique_id=332379536]
-script = ExtResource("3_yu6du")
-delay_time = 3.9
-
-[node name="Autogain" type="Node" parent="01Script" unique_id=433179568 node_paths=PackedStringArray("meter_manager")]
-script = ExtResource("4_s8j5m")
-meter_manager = NodePath("../../MeterManager")
-gain_rate = 3.5
-
-[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=196745771]
+[node name="LaserChargeUp" type="CPUParticles2D" parent="." unique_id=196745771]
+unique_name_in_owner = true
 light_mask = 0
 emitting = false
-texture = ExtResource("2_v3h5u")
+amount = 12
+texture = ExtResource("5_r6plg")
 speed_scale = 1.5
-local_coords = true
 emission_shape = 6
 emission_ring_inner_radius = 175.0
 emission_ring_radius = 225.0
@@ -107,32 +501,194 @@ scale_amount_min = 0.06
 scale_amount_max = 0.08
 scale_amount_curve = SubResource("Curve_yu6du")
 
+[node name="LaserChargeUpAlt" type="CPUParticles2D" parent="." unique_id=567440642]
+unique_name_in_owner = true
+light_mask = 0
+emitting = false
+amount = 12
+texture = ExtResource("18_wtijj")
+speed_scale = 1.5
+emission_shape = 6
+emission_ring_inner_radius = 175.0
+emission_ring_radius = 225.0
+gravity = Vector2(0, 0)
+linear_accel_max = 75.42
+radial_accel_min = -300.0
+radial_accel_max = -200.0
+radial_accel_curve = SubResource("Curve_b7r6n")
+scale_amount_min = 0.09
+scale_amount_max = 0.11
+scale_amount_curve = SubResource("Curve_yu6du")
+
+[node name="SmokeL" type="CPUParticles2D" parent="." unique_id=362066449]
+unique_name_in_owner = true
+position = Vector2(-32, -32)
+emitting = false
+amount = 30
+texture = ExtResource("18_wtijj")
+lifetime = 1.5
+one_shot = true
+speed_scale = 1.7
+direction = Vector2(-1, -1)
+spread = 10.0
+gravity = Vector2(180, 180)
+initial_velocity_min = 300.0
+initial_velocity_max = 300.0
+scale_amount_min = 0.15
+scale_amount_max = 0.25
+scale_amount_curve = SubResource("Curve_ggx2m")
+color = Color(0.6955031, 0.6955032, 0.6955029, 0.7529412)
+color_ramp = SubResource("Gradient_eysc3")
+
+[node name="SmokeR" type="CPUParticles2D" parent="." unique_id=46983525]
+unique_name_in_owner = true
+position = Vector2(32, -32)
+emitting = false
+amount = 30
+texture = ExtResource("18_wtijj")
+lifetime = 1.5
+one_shot = true
+speed_scale = 1.7
+direction = Vector2(1, -1)
+spread = 10.0
+gravity = Vector2(-180, 180)
+initial_velocity_min = 300.0
+initial_velocity_max = 300.0
+scale_amount_min = 0.15
+scale_amount_max = 0.25
+scale_amount_curve = SubResource("Curve_ggx2m")
+color = Color(0.6955031, 0.6955032, 0.6955029, 0.7529412)
+color_ramp = SubResource("Gradient_eysc3")
+
+[node name="01Script" type="Node" parent="." unique_id=454580055]
+script = ExtResource("2_dykog")
+
+[node name="Looper" type="Node" parent="01Script" unique_id=332379536]
+script = ExtResource("3_bqyxv")
+delay_time = 3.9
+
+[node name="PunchLooper" type="Node" parent="01Script" unique_id=848270121]
+script = ExtResource("3_bqyxv")
+delay_time = 9.75
+
+[node name="Autogain" type="Node" parent="01Script" unique_id=433179568 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("4_x666m")
+meter_manager = NodePath("../../MeterManager")
+gain_rate = 2.5
+
+[node name="GainHit" type="Node" parent="01Script" unique_id=988507184 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("7_dpi57")
+id = "01Bullet"
+multiplier = 0.5
+meter_manager = NodePath("../../MeterManager")
+
+[node name="Afterimager" type="Node" parent="01Script" unique_id=1791886350 node_paths=PackedStringArray("ball", "visual")]
+unique_name_in_owner = true
+script = ExtResource("8_yn42t")
+active = false
+ball = NodePath("../..")
+visual = NodePath("../../Visuals")
+delay = 0.04
+shrink_scale = 0.7
+duration = 0.25
+starting_a = 0.5
+
+[node name="PowerUp" type="Node" parent="01Script" unique_id=1449293211 node_paths=PackedStringArray("ball", "visual")]
+unique_name_in_owner = true
+script = ExtResource("8_yn42t")
+active = false
+ball = NodePath("../..")
+visual = NodePath("../../Visuals")
+delay = 0.05
+shrink_scale = 1.5
+duration = 0.25
+starting_a = 0.5
+
+[node name="DashBurst" type="CPUParticles2D" parent="." unique_id=577493465]
+unique_name_in_owner = true
+emitting = false
+amount = 1
+texture = ExtResource("32_um32e")
+lifetime = 0.3
+one_shot = true
+speed_scale = 1.5
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Curve_xeoia")
+color = Color(1, 1, 1, 0.75686276)
+color_ramp = SubResource("Gradient_wtijj")
+
 [node name="HitProcessor" type="Node" parent="." unique_id=1702066021 node_paths=PackedStringArray("ball")]
-script = ExtResource("3_vsyc3")
+script = ExtResource("6_hl0px")
 ball = NodePath("..")
 
-[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("4_q0ri8")]
+[node name="TargetMarker" type="Marker2D" parent="." unique_id=2035289266 node_paths=PackedStringArray("parent_ball")]
+script = ExtResource("35_xeoia")
+parent_ball = NodePath("..")
+
+[node name="Target" type="CPUParticles2D" parent="TargetMarker" unique_id=367155459]
+unique_name_in_owner = true
+z_index = 1
+emitting = false
+amount = 1
+texture = ExtResource("41_1knes")
+lifetime = 25.0
+one_shot = true
+local_coords = true
+gravity = Vector2(0, 0)
+angular_velocity_min = 80.0
+angular_velocity_max = 80.0
+scale_amount_min = 0.15
+scale_amount_max = 0.15
+scale_amount_curve = SubResource("Curve_mqf0c")
+color_ramp = SubResource("Gradient_1knes")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_8bhjq")]
 ball = NodePath("..")
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
-texture = ExtResource("6_jj262")
+texture = ExtResource("8_um32e")
 dict_skin = Dictionary[String, Texture]({
-"Summer": ExtResource("9_j35w1")
+"Amber": ExtResource("17_k4p85"),
+"Halloween": ExtResource("15_aj7d3"),
+"Summer": ExtResource("9_2gg0w")
 })
 
-[node name="Lazering" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=654089420]
+[node name="Punch" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=2128319101]
 visible = false
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("8_b7r6n")
-script = ExtResource("11_wg65w")
+texture = ExtResource("10_xeoia")
+script = ExtResource("11_wtijj")
 dict_skin = Dictionary[String, Texture]({
-"Summer": ExtResource("12_go8mv")
+"Amber": ExtResource("21_63vx8"),
+"Halloween": ExtResource("18_m7e16"),
+"Summer": ExtResource("9_2gg0w")
 })
 
-[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
-texture = ExtResource("7_5dsrn")
+[node name="Lazering" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="2" unique_id=654089420]
+visible = false
+position = Vector2(0, 1)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("12_1knes")
+script = ExtResource("11_wtijj")
 dict_skin = Dictionary[String, Texture]({
-"Summer": ExtResource("14_2a3jm")
+"Amber": ExtResource("25_8skbe"),
+"Halloween": ExtResource("21_bi3td"),
+"Summer": ExtResource("13_y6lbt")
+})
+
+[node name="Overlay" type="Sprite2D" parent="Visuals/Default/Lazering" unique_id=200605934 node_paths=PackedStringArray("ball")]
+position = Vector2(0, -2.3841858e-07)
+texture = ExtResource("22_yq2br")
+script = ExtResource("22_u6062")
+skin_name = "Halloween"
+ball = NodePath("../../../..")
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("14_lqvth")
+dict_skin = Dictionary[String, Texture]({
+"Amber": ExtResource("31_o3gpi"),
+"Halloween": ExtResource("24_n7l2f"),
+"Summer": ExtResource("15_21vj1")
 })
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
@@ -141,33 +697,107 @@ health_component = NodePath("../../HealthManager")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1046730069]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Rotater" type="Node2D" parent="." unique_id=2010585951 node_paths=PackedStringArray("ball")]
-script = ExtResource("9_h7n7g")
+[node name="GunRotater" type="Node2D" parent="." unique_id=2010585951 node_paths=PackedStringArray("ball")]
+script = ExtResource("16_1gvtq")
 ball = NodePath("..")
-rotation_rate = 1.5
-normalizer_rate = 20.0
-bounce_spin_boost = 10.0
+rotation_rate = 3.75
+normalizer_rate = 12.0
+bounce_spin_boost = 8.0
 aim_mode = "Closest To Direction"
+aim_speed = 0.18
+stat_name = "GunRotater"
 
-[node name="LazerArea" type="Area2D" parent="Rotater" unique_id=1396294631 node_paths=PackedStringArray("ball")]
-position = Vector2(150, 0)
+[node name="BootTrail2" type="CPUParticles2D" parent="GunRotater" unique_id=1001697759]
+unique_name_in_owner = true
+z_index = -1
+position = Vector2(-72, 26)
+emitting = false
+amount = 20
+texture = ExtResource("18_wtijj")
+lifetime = 0.5
+gravity = Vector2(0, 0)
+scale_amount_min = 0.15
+scale_amount_max = 0.15
+scale_amount_curve = SubResource("Curve_y7jf3")
+color_ramp = SubResource("Gradient_ggx2m")
+
+[node name="BootTrail1" type="CPUParticles2D" parent="GunRotater" unique_id=285401322]
+unique_name_in_owner = true
+z_index = -1
+position = Vector2(-72, -24)
+emitting = false
+amount = 20
+texture = ExtResource("18_wtijj")
+lifetime = 0.5
+gravity = Vector2(0, 0)
+scale_amount_min = 0.15
+scale_amount_max = 0.15
+scale_amount_curve = SubResource("Curve_y7jf3")
+color_ramp = SubResource("Gradient_ggx2m")
+
+[node name="BootFlame2" type="CPUParticles2D" parent="GunRotater" unique_id=1993908371]
+unique_name_in_owner = true
+z_index = -1
+position = Vector2(-120, -24)
+emitting = false
+amount = 3
+texture = ExtResource("17_xeoia")
+lifetime = 0.2
+one_shot = true
+local_coords = true
+direction = Vector2(-1, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+angle_min = 90.0
+angle_max = 90.0
+split_scale = true
+scale_curve_x = SubResource("Curve_yp8eq")
+scale_curve_y = SubResource("Curve_ptfh0")
+color_ramp = SubResource("Gradient_y7jf3")
+
+[node name="BootFlame1" type="CPUParticles2D" parent="GunRotater" unique_id=221418578]
+unique_name_in_owner = true
+z_index = -1
+position = Vector2(-120, 24)
+emitting = false
+amount = 3
+texture = ExtResource("17_xeoia")
+lifetime = 0.2
+one_shot = true
+local_coords = true
+direction = Vector2(-1, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+angle_min = 90.0
+angle_max = 90.0
+split_scale = true
+scale_curve_x = SubResource("Curve_yp8eq")
+scale_curve_y = SubResource("Curve_ptfh0")
+color_ramp = SubResource("Gradient_y7jf3")
+
+[node name="LazerArea" type="Area2D" parent="GunRotater" unique_id=1396294631 node_paths=PackedStringArray("ball")]
+position = Vector2(206, 0)
 collision_layer = 0
 collision_mask = 64
-script = ExtResource("9_ngm6x")
+script = ExtResource("17_2k8s0")
 ball = NodePath("../..")
 tick_wait = 0.085
 type = ["LAZER"]
 stat_name = "LazerHitbox"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/LazerArea" unique_id=376407214]
-position = Vector2(775, -0.035888672)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GunRotater/LazerArea" unique_id=376407214]
+position = Vector2(1254, -0.035888672)
 scale = Vector2(1, 1.2237129)
 shape = SubResource("RectangleShape2D_n1ox0")
 disabled = true
 debug_color = Color(0.75711375, 0.36090076, 0.71403307, 0.41960785)
 
-[node name="HitboxDamager" type="Node" parent="Rotater/LazerArea" unique_id=718191579 node_paths=PackedStringArray("ball")]
-script = ExtResource("13_blq6g")
+[node name="HitboxDamager" type="Node" parent="GunRotater/LazerArea" unique_id=718191579 node_paths=PackedStringArray("ball")]
+script = ExtResource("18_mdgud")
 ball = NodePath("../../..")
 damage = 0.5
 knockback = 1.0
@@ -179,53 +809,73 @@ hitstop_scale = 0.1
 hurt_sfx = "res://Sounds/laser-sfx_B_major.wav"
 stat_name = "LazerDamager"
 
-[node name="ColorRect2" type="ColorRect" parent="Rotater/LazerArea" unique_id=1713261909]
+[node name="ColorRect2" type="ColorRect" parent="GunRotater/LazerArea" unique_id=1713261909]
 light_mask = 0
 z_index = -1
-offset_left = 66.0
-offset_top = -125.03589
-offset_right = 2241.0
-offset_bottom = 124.96411
+offset_left = 288.0
+offset_top = -125.03587
+offset_right = 2438.0
+offset_bottom = 125.83995
 scale = Vector2(1, 1.2237129)
 pivot_offset = Vector2(683, 125)
 color = Color(0.22348815, 0.83637875, 0.855265, 1)
 
-[node name="ColorRect3" type="ColorRect" parent="Rotater/LazerArea/ColorRect2" unique_id=1534161851]
+[node name="ColorRect3" type="ColorRect" parent="GunRotater/LazerArea/ColorRect2" unique_id=1534161851]
 light_mask = 0
 layout_mode = 0
-offset_left = -126.99997
-offset_right = 2550.9998
-offset_bottom = 250.0
+offset_left = -131.59995
+offset_top = -4.5703793
+offset_right = 2549.65
+offset_bottom = 259.9933
 scale = Vector2(0.8, 0.8)
 pivot_offset = Vector2(683, 125)
 color = Color(0.7962705, 0.9978631, 0.95161635, 1)
 
-[node name="PointLight2D" type="PointLight2D" parent="Rotater/LazerArea" unique_id=1989491909]
-position = Vector2(1149.5, -2.2649765e-05)
-scale = Vector2(16.929686, 2.390625)
-blend_mode = 1
-texture = ExtResource("11_1qnd6")
+[node name="LaserEndOuter" type="Sprite2D" parent="GunRotater/LazerArea/ColorRect2" unique_id=952821803]
+self_modulate = Color(0.22352941, 0.8352941, 0.85490197, 1)
+light_mask = 0
+position = Vector2(-109.25, 125.43791)
+scale = Vector2(1.5, 0.836)
+texture = ExtResource("26_4r6kf")
 
-[node name="WeaponHolder" type="Node2D" parent="Rotater" unique_id=1323214935 node_paths=PackedStringArray("ball")]
+[node name="LaserEndInner" type="Sprite2D" parent="GunRotater/LazerArea/ColorRect2/LaserEndOuter" unique_id=879430883]
+self_modulate = Color(0.79607844, 0.99607843, 0.9529412, 1)
+light_mask = 0
+position = Vector2(11.833341, 0.54619116)
+scale = Vector2(0.85, 0.844)
+texture = ExtResource("26_4r6kf")
+
+[node name="PointLight2D2" type="PointLight2D" parent="GunRotater/LazerArea" unique_id=181398248]
+position = Vector2(296, 0.99999994)
+scale = Vector2(1.8906249, 1.27)
+blend_mode = 1
+texture = ExtResource("18_wtijj")
+
+[node name="PointLight2D" type="PointLight2D" parent="GunRotater/LazerArea" unique_id=1989491909]
+position = Vector2(1329.4999, 0.9999847)
+scale = Vector2(17.351563, 2.390625)
+blend_mode = 1
+texture = ExtResource("19_3i1i2")
+
+[node name="WeaponHolder" type="Node2D" parent="GunRotater" unique_id=1323214935 node_paths=PackedStringArray("ball")]
 position = Vector2(69, 0)
-script = ExtResource("10_vosdl")
+script = ExtResource("20_fia26")
 ball = NodePath("../..")
 
-[node name="WeaponFlipper" type="Node2D" parent="Rotater/WeaponHolder" unique_id=105669273 node_paths=PackedStringArray("rotater")]
+[node name="WeaponFlipper" type="Node2D" parent="GunRotater/WeaponHolder" unique_id=105669273 node_paths=PackedStringArray("rotater")]
 position = Vector2(-69, 0)
-script = ExtResource("13_1qnd6")
+script = ExtResource("21_bdtye")
 rotater = NodePath("../..")
 
-[node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=946663104]
+[node name="WeaponVisual" type="Node2D" parent="GunRotater/WeaponHolder/WeaponFlipper" unique_id=946663104]
 position = Vector2(85, 0)
 
-[node name="Node2D" type="Node2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual" unique_id=721622853]
+[node name="Node2D" type="Node2D" parent="GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual" unique_id=721622853]
 visible = false
 top_level = true
-script = ExtResource("16_ngm6x")
+script = ExtResource("22_hdied")
 
-[node name="Count" type="Label" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual/Node2D" unique_id=712619735]
-visible = false
+[node name="Count" type="Label" parent="GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Node2D" unique_id=712619735]
 z_index = 1
 offset_left = -42.857147
 offset_top = -34.999992
@@ -234,50 +884,315 @@ offset_bottom = 35.000008
 scale = Vector2(0.75, 0.75)
 pivot_offset = Vector2(50, 35)
 text = "3"
-label_settings = ExtResource("15_n1ox0")
+label_settings = ExtResource("23_ds8yx")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Weapon" type="Sprite2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponVisual" unique_id=1068405007 node_paths=PackedStringArray("ball")]
+[node name="TextureAnims" type="AnimationPlayer" parent="GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual" unique_id=1122476584]
+libraries/ = SubResource("AnimationLibrary_um32e")
+speed_scale = 1.25
+
+[node name="Fist" type="Sprite2D" parent="GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual" unique_id=237239498 node_paths=PackedStringArray("ball")]
+position = Vector2(35, 3)
+rotation = 0.13962634
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("29_7unq8")
+script = ExtResource("25_m7a8o")
+ball = NodePath("../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Amber": ExtResource("45_63vx8"),
+"Halloween": ExtResource("46_wdyil"),
+"Summer": ExtResource("26_mp1oi")
+})
+
+[node name="Gun" type="Sprite2D" parent="GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual" unique_id=1068405007 node_paths=PackedStringArray("ball")]
+visible = false
 position = Vector2(31.960007, 0)
 rotation = -1.5707964
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("19_yu6du")
-script = ExtResource("26_2a3jm")
+texture = ExtResource("24_0s7k8")
+script = ExtResource("25_m7a8o")
 ball = NodePath("../../../../..")
 dict_skin = Dictionary[String, Texture]({
-"Summer": ExtResource("27_7arvj")
+"Amber": ExtResource("47_o3gpi"),
+"Halloween": ExtResource("49_ighlv"),
+"Summer": ExtResource("26_mp1oi")
 })
 
-[node name="WeaponHitbox" parent="Rotater/WeaponHolder/WeaponFlipper" unique_id=1301379483 node_paths=PackedStringArray("ball") instance=ExtResource("11_ggajd")]
+[node name="Cannon" type="Sprite2D" parent="GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual" unique_id=280072781 node_paths=PackedStringArray("ball")]
+visible = false
+z_index = -2
+position = Vector2(62.960007, 34)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("27_x666m")
+script = ExtResource("25_m7a8o")
+ball = NodePath("../../../../..")
+dict_skin = Dictionary[String, Texture]({
+"Amber": ExtResource("50_plun2"),
+"Halloween": ExtResource("43_kabny"),
+"Summer": ExtResource("26_mp1oi")
+})
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Cannon" unique_id=1505833282]
+offset_left = -129.92001
+offset_top = -94.0
+offset_right = -67.92001
+offset_bottom = -54.0
+value = 100.0
+fill_mode = 1
+texture_progress = ExtResource("28_r6plg")
+script = ExtResource("50_8skbe")
+metadata/_edit_use_anchors_ = true
+
+[node name="AfterimagerCannon" type="Node" parent="GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Cannon" unique_id=834943979 node_paths=PackedStringArray("ball", "visual")]
+unique_name_in_owner = true
+script = ExtResource("8_yn42t")
+active = false
+ball = NodePath("../../../../../..")
+visual = NodePath("..")
+delay = 0.04
+shrink_scale = 0.7
+duration = 0.25
+starting_a = 0.5
+spawn_z_index = -3
+
+[node name="Punch" type="GPUParticles2D" parent="GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual" unique_id=293657764]
+unique_name_in_owner = true
+position = Vector2(-117, 0)
+emitting = false
+amount = 1
+sub_emitter = NodePath("Aftershock")
+texture = ExtResource("33_hl0px")
+lifetime = 0.1
+one_shot = true
+speed_scale = 1.1
+fixed_fps = 0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_yp8eq")
+
+[node name="Aftershock" type="GPUParticles2D" parent="GunRotater/WeaponHolder/WeaponFlipper/WeaponVisual/Punch" unique_id=4940893]
+position = Vector2(91, 0)
+emitting = false
+amount = 1
+texture = ExtResource("32_um32e")
+lifetime = 0.25
+one_shot = true
+speed_scale = 1.5
+fixed_fps = 0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_mqf0c")
+
+[node name="LaserCharge" type="CPUParticles2D" parent="GunRotater/WeaponHolder/WeaponFlipper" unique_id=260049948]
+unique_name_in_owner = true
+position = Vector2(319, 0)
+emitting = false
+amount = 1
+texture = ExtResource("18_wtijj")
+lifetime = 0.05
+local_coords = true
+gravity = Vector2(0, 0)
+scale_amount_min = 0.1
+scale_amount_max = 0.1
+scale_amount_curve = SubResource("Curve_yn42t")
+
+[node name="GunHitbox" parent="GunRotater/WeaponHolder/WeaponFlipper" unique_id=1301379483 node_paths=PackedStringArray("ball") instance=ExtResource("27_f5k4p")]
+visible = false
 position = Vector2(114.04, 0)
 collision_mask = 32
 ball = NodePath("../../../..")
+active = false
+stat_name = "GunHitbox"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=59426571]
+[node name="GunCollision" type="CollisionShape2D" parent="GunRotater/WeaponHolder/WeaponFlipper/GunHitbox" unique_id=59426571]
 position = Vector2(18.730003, 0)
 shape = SubResource("RectangleShape2D_ngm6x")
+debug_color = Color(0.98039216, 0, 0.39215687, 0.41960785)
 
-[node name="ClashBouncer" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1414683577 node_paths=PackedStringArray("ball")]
-script = ExtResource("12_tq48m")
+[node name="ClashBouncer" type="Node" parent="GunRotater/WeaponHolder/WeaponFlipper/GunHitbox" unique_id=1414683577 node_paths=PackedStringArray("ball")]
+script = ExtResource("28_mmb6m")
 ball = NodePath("../../../../..")
+stat_name = "GunBouncer"
 
-[node name="HitboxDamager" type="Node" parent="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" unique_id=1662897099 node_paths=PackedStringArray("ball")]
-script = ExtResource("13_blq6g")
+[node name="HitboxDamager" type="Node" parent="GunRotater/WeaponHolder/WeaponFlipper/GunHitbox" unique_id=1662897099 node_paths=PackedStringArray("ball")]
+script = ExtResource("18_mdgud")
 ball = NodePath("../../../../..")
-damage = 2
+damage = 2.0
 self_knockback = 70.0
+stat_name = "GunDamager"
+
+[node name="CannonHitbox" parent="GunRotater/WeaponHolder/WeaponFlipper" unique_id=2113568609 node_paths=PackedStringArray("ball") instance=ExtResource("27_f5k4p")]
+visible = false
+position = Vector2(114.04, 0)
+collision_mask = 32
+ball = NodePath("../../../..")
+active = false
+stat_name = "CannonHitbox"
+
+[node name="CannonCollision" type="CollisionShape2D" parent="GunRotater/WeaponHolder/WeaponFlipper/CannonHitbox" unique_id=1012103651]
+position = Vector2(44.96, 14.5)
+shape = SubResource("RectangleShape2D_hl0px")
+debug_color = Color(0.98039216, 0, 0.39215687, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="GunRotater/WeaponHolder/WeaponFlipper/CannonHitbox" unique_id=1915813896 node_paths=PackedStringArray("ball")]
+script = ExtResource("28_mmb6m")
+ball = NodePath("../../../../..")
+ignore_clash = true
+ignorable = true
+stat_name = "CannonBouncer"
+
+[node name="HitboxDamager" type="Node" parent="GunRotater/WeaponHolder/WeaponFlipper/CannonHitbox" unique_id=1292467350 node_paths=PackedStringArray("ball")]
+script = ExtResource("18_mdgud")
+ball = NodePath("../../../../..")
+damage = 1.0
+knockback = 40.0
+directional_strength = 0.5
+self_knockback = 70.0
+crit_chance = 0.0
+stat_name = "CannonDamager"
+
+[node name="PunchHitbox" parent="GunRotater/WeaponHolder/WeaponFlipper" unique_id=1732633190 node_paths=PackedStringArray("ball") instance=ExtResource("27_f5k4p")]
+position = Vector2(114.04, 0)
+collision_mask = 32
+ball = NodePath("../../../..")
+stat_name = "PunchHitbox"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GunRotater/WeaponHolder/WeaponFlipper/PunchHitbox" unique_id=316131037]
+position = Vector2(5.959999, 20)
+shape = SubResource("CircleShape2D_dykog")
+debug_color = Color(0.98039216, 0, 0.39215687, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="GunRotater/WeaponHolder/WeaponFlipper/PunchHitbox" unique_id=1979277270 node_paths=PackedStringArray("ball")]
+script = ExtResource("28_mmb6m")
+ball = NodePath("../../../../..")
+stat_name = "PunchBouncer"
+
+[node name="HitboxDamager" type="Node" parent="GunRotater/WeaponHolder/WeaponFlipper/PunchHitbox" unique_id=1898715659 node_paths=PackedStringArray("ball")]
+script = ExtResource("18_mdgud")
+ball = NodePath("../../../../..")
+damage = 2.0
+knockback = 175.0
+self_knockback = 40.0
+stat_name = "PunchDamager"
+
+[node name="MarkHitbox" parent="GunRotater/WeaponHolder/WeaponFlipper" unique_id=338661638 node_paths=PackedStringArray("ball") instance=ExtResource("27_f5k4p")]
+visible = false
+position = Vector2(114.04, 0)
+collision_mask = 32
+ball = NodePath("../../../..")
+active = false
+tick_wait = 1.0
+stat_name = "MarkHitbox"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GunRotater/WeaponHolder/WeaponFlipper/MarkHitbox" unique_id=1065920663]
+position = Vector2(16.96, 0)
+shape = SubResource("RectangleShape2D_r6plg")
+debug_color = Color(0.9794399, 0, 0.39189282, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="GunRotater/WeaponHolder/WeaponFlipper/MarkHitbox" unique_id=654329785 node_paths=PackedStringArray("ball")]
+script = ExtResource("28_mmb6m")
+ball = NodePath("../../../../..")
+disable = true
+cleave = true
+ignore_clash = true
+ignorable = true
+stat_name = "MarkBouncer"
+
+[node name="HitboxDamager" type="Node" parent="GunRotater/WeaponHolder/WeaponFlipper/MarkHitbox" unique_id=1156822292 node_paths=PackedStringArray("ball")]
+script = ExtResource("18_mdgud")
+ball = NodePath("../../../../..")
+id = "01MarkATK"
+knockback_logic = "VELOCITY_BASED"
+knockback = 200.0
+self_knockback = 25.0
+crit_chance = 0.0
+stat_name = "MarkDamager"
+
+[node name="BeamParticles" type="Node2D" parent="GunRotater" unique_id=1603856391]
+
+[node name="BeamLines" type="CPUParticles2D" parent="GunRotater/BeamParticles" unique_id=1984783581]
+unique_name_in_owner = true
+position = Vector2(480, 0)
+emitting = false
+amount = 10
+texture = ExtResource("23_lqvth")
+lifetime = 1.3
+speed_scale = 10.0
+use_fixed_seed = true
+seed = 3395778217
+local_coords = true
+emission_shape = 2
+emission_sphere_radius = 128.0
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 1600.0
+initial_velocity_max = 1600.0
+scale_amount_min = 0.5
+scale_amount_max = 0.5
+
+[node name="BeamCircle" type="CPUParticles2D" parent="GunRotater/BeamParticles" unique_id=1413539329]
+unique_name_in_owner = true
+visible = false
+light_mask = 0
+position = Vector2(456, 0)
+emitting = false
+amount = 2
+texture = ExtResource("18_wtijj")
+lifetime = 0.2
+local_coords = true
+gravity = Vector2(0, 0)
+scale_amount_min = 1.7
+scale_amount_max = 1.7
+scale_amount_curve = SubResource("Curve_3i1i2")
+color = Color(0.79607844, 0.99607843, 0.9529412, 1)
+
+[node name="BeamWave" type="CPUParticles2D" parent="GunRotater/BeamParticles" unique_id=437818896]
+unique_name_in_owner = true
+light_mask = 0
+position = Vector2(279, 0)
+emitting = false
+amount = 2
+texture = ExtResource("24_21vj1")
+lifetime = 0.8
+speed_scale = 4.0
+local_coords = true
+gravity = Vector2(900, 0)
+scale_amount_min = 1.8
+scale_amount_max = 1.8
+scale_amount_curve = SubResource("Curve_2k8s0")
+color = Color(0.79607844, 0.99607843, 0.9529412, 1)
+color_ramp = SubResource("Gradient_mdgud")
+
+[node name="BeamBurst" type="CPUParticles2D" parent="GunRotater/BeamParticles" unique_id=1440386531]
+unique_name_in_owner = true
+light_mask = 0
+position = Vector2(352, 0)
+emitting = false
+amount = 1
+texture = ExtResource("25_1gvtq")
+one_shot = true
+speed_scale = 4.0
+direction = Vector2(0, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+scale_amount_min = 2.4
+scale_amount_max = 2.4
+scale_amount_curve = SubResource("Curve_fia26")
+color_ramp = SubResource("Gradient_bdtye")
+
+[node name="BulletSpawn" type="Marker2D" parent="GunRotater" unique_id=471679224]
+position = Vector2(152, 0)
 
 [node name="HealthManager" type="Node2D" parent="." unique_id=1079331193 node_paths=PackedStringArray("hitprocessor")]
-script = ExtResource("18_k8fak")
+unique_name_in_owner = true
+script = ExtResource("29_y46vo")
 hitprocessor = NodePath("../HitProcessor")
 
 [node name="MeterManager" type="Node" parent="." unique_id=1203685541]
-script = ExtResource("19_e8uwx")
+script = ExtResource("30_paart")
 
 [node name="StatsUI" type="Node" parent="." unique_id=24256752]
 
-[node name="BallStatDisplay" parent="StatsUI" unique_id=1663641561 instance=ExtResource("20_cobot")]
+[node name="BallStatDisplay" parent="StatsUI" unique_id=1663641561 instance=ExtResource("31_8710c")]
 offset_left = -123.0
 offset_top = 101.0
 offset_right = -83.0
@@ -288,8 +1203,7 @@ metadata/_edit_use_anchors_ = true
 text = "01 THE ROBOFIGHTER"
 
 [node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(1663641561, 624450934) index="3" unique_id=794553254]
-text = "Fires aimed bullets from his arm.
-Overtime he stores energy and releases it into an energy beam."
+text = "Shoots bullets from his gun arm. Occasionally charges in to mark his target. At full meter, he releases stored energy with a big laser."
 
 [node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
 text = "MaxOKE"
@@ -301,17 +1215,21 @@ metadata/_edit_use_anchors_ = true
 metadata/_edit_use_anchors_ = true
 
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(1663641561, 846234039) index="3" unique_id=1728433949]
-texture = ExtResource("6_jj262")
+texture = ExtResource("8_um32e")
 dict_skin = Dictionary[String, Texture]({
-"Summer": ExtResource("9_j35w1")
+"Amber": ExtResource("17_k4p85"),
+"Halloween": ExtResource("15_aj7d3"),
+"Summer": ExtResource("9_2gg0w")
 })
 metadata/_edit_use_anchors_ = true
 
 [node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(1663641561, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
-name_sound = ExtResource("21_2wlvj")
+name_sound = ExtResource("32_8642y")
 name_text = "01"
 splasharts = {
+"Amber": NodePath("AmberRect"),
 "Default": NodePath("TextureRect"),
+"Halloween": NodePath("HalloweenRect"),
 "Summer": NodePath("SummerRect")
 }
 
@@ -320,7 +1238,7 @@ offset_left = -591.0
 offset_top = -428.0
 offset_right = 409.0
 offset_bottom = 972.0
-texture = ExtResource("21_1qnd6")
+texture = ExtResource("33_qj202")
 
 [node name="SummerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="1" unique_id=2110317710]
 light_mask = 1024
@@ -329,50 +1247,84 @@ offset_left = -591.0
 offset_top = -428.0
 offset_right = 409.0
 offset_bottom = 972.0
-texture = ExtResource("27_0e1xe")
+texture = ExtResource("34_gc0dl")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="HalloweenRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=1905556219]
+light_mask = 1024
+layout_mode = 0
+offset_left = -591.0
+offset_top = -428.0
+offset_right = 409.0
+offset_bottom = 972.0
+texture = ExtResource("50_irrdq")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="AmberRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="3" unique_id=1928118255]
+light_mask = 1024
+layout_mode = 0
+offset_left = -591.0
+offset_top = -428.0
+offset_right = 409.0
+offset_bottom = 972.0
+texture = ExtResource("49_itj6r")
 expand_mode = 4
 stretch_mode = 4
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="0" unique_id=858608945]
-modulate = Color(0.1753796, 0.49770033, 0.7322105, 1)
-grid_value = Vector2(-0.32413793, 0.33793104)
+modulate = Color(0.12624477, 0.41121566, 0.79632676, 1)
+grid_value = Vector2(-0.33793104, 0.95862067)
 
 [node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1663641561, 1935891313) index="5" unique_id=2127130666]
-offset_left = -47.0
-offset_top = 49.0
-offset_right = -7.0
-offset_bottom = 89.0
-grid_value = Vector2(-0.32413793, 0.33793104)
+offset_left = -49.0
+offset_top = 139.0
+offset_right = -9.0
+offset_bottom = 179.0
+grid_value = Vector2(-0.33793104, 0.95862067)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(1663641561, 347726285) index="1" unique_id=316822069]
 modulate = Color(0.3764706, 0.5176471, 0.42745098, 1)
 text = "\"Situation handled. Heading back now, Amber.\""
 
 [node name="Cautious" type="Node2D" parent="." unique_id=1801327129 node_paths=PackedStringArray("ball")]
-script = ExtResource("18_5l0mj")
+script = ExtResource("35_2ncb7")
 ball = NodePath("..")
 
+[node name="LazerMusic" type="AudioStreamPlayer" parent="." unique_id=1930308025]
+stream = ExtResource("70_eap1t")
+bus = &"Music"
+
 [node name="LazerStart" type="AudioStreamPlayer2D" parent="." unique_id=1900402326]
-stream = ExtResource("24_7b3gh")
-volume_db = 3.0
+stream = ExtResource("49_y6lbt")
+volume_db = 7.0
 
 [node name="LazerLoop" type="AudioStreamPlayer2D" parent="." unique_id=199009865]
-stream = ExtResource("24_jj262")
-volume_db = 3.0
-
-[node name="LazerEnd" type="AudioStreamPlayer2D" parent="." unique_id=2067442767]
-stream = ExtResource("26_v3h5u")
-volume_db = 3.0
+stream = SubResource("AudioStreamWAV_lqvth")
+volume_db = 7.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]
-[connection signal="area_entered" from="Rotater/LazerArea" to="Rotater/LazerArea" method="_on_area_entered"]
-[connection signal="body_entered" from="Rotater/LazerArea" to="Rotater/LazerArea" method="_on_body_entered"]
-[connection signal="body_exited" from="Rotater/LazerArea" to="Rotater/LazerArea" method="_on_body_exited"]
-[connection signal="area_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_entered"]
-[connection signal="area_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_area_exited"]
-[connection signal="body_entered" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_entered"]
-[connection signal="body_exited" from="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_body_exited"]
+[connection signal="body_exited" from="." to="GunRotater/WeaponHolder/WeaponFlipper/GunHitbox" method="_on_hiro_ball_body_exited"]
+[connection signal="area_entered" from="GunRotater/LazerArea" to="GunRotater/LazerArea" method="_on_area_entered"]
+[connection signal="body_entered" from="GunRotater/LazerArea" to="GunRotater/LazerArea" method="_on_body_entered"]
+[connection signal="body_exited" from="GunRotater/LazerArea" to="GunRotater/LazerArea" method="_on_body_exited"]
+[connection signal="area_entered" from="GunRotater/WeaponHolder/WeaponFlipper/GunHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/GunHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="GunRotater/WeaponHolder/WeaponFlipper/GunHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/GunHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="GunRotater/WeaponHolder/WeaponFlipper/GunHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/GunHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="GunRotater/WeaponHolder/WeaponFlipper/GunHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/GunHitbox" method="_on_body_exited"]
+[connection signal="area_entered" from="GunRotater/WeaponHolder/WeaponFlipper/CannonHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/CannonHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="GunRotater/WeaponHolder/WeaponFlipper/CannonHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/CannonHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="GunRotater/WeaponHolder/WeaponFlipper/CannonHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/CannonHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="GunRotater/WeaponHolder/WeaponFlipper/CannonHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/CannonHitbox" method="_on_body_exited"]
+[connection signal="area_entered" from="GunRotater/WeaponHolder/WeaponFlipper/PunchHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/PunchHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="GunRotater/WeaponHolder/WeaponFlipper/PunchHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/PunchHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="GunRotater/WeaponHolder/WeaponFlipper/PunchHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/PunchHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="GunRotater/WeaponHolder/WeaponFlipper/PunchHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/PunchHitbox" method="_on_body_exited"]
+[connection signal="area_entered" from="GunRotater/WeaponHolder/WeaponFlipper/MarkHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/MarkHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="GunRotater/WeaponHolder/WeaponFlipper/MarkHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/MarkHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="GunRotater/WeaponHolder/WeaponFlipper/MarkHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/MarkHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="GunRotater/WeaponHolder/WeaponFlipper/MarkHitbox" to="GunRotater/WeaponHolder/WeaponFlipper/MarkHitbox" method="_on_body_exited"]
 
 [editable path="Visuals"]
 [editable path="StatsUI/BallStatDisplay"]

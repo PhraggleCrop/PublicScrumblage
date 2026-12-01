@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://3jrs48t7006t"]
+
+[ext_resource type="Script" uid="uid://ql763uvrl046" path="res://Balls/Effects/Mushroom/status_mushroom.gd" id="1_6arhw"]
+[ext_resource type="Texture2D" uid="uid://dwehb0j0lica" path="res://Assets/ring.png" id="2_8nmsm"]
+
+[sub_resource type="Curve" id="Curve_evomu"]
+_data = [Vector2(0, 0.19513547), 0.0, 0.0, 0, 0, Vector2(0.56716424, 0.68750006), 0.0, 0.0, 0, 0, Vector2(1, 0.38392866), -0.044311997, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_4pfdd"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Burning" type="Node" unique_id=564137416 node_paths=PackedStringArray("gpu_particles_2d")]
+script = ExtResource("1_6arhw")
+gpu_particles_2d = NodePath("CPUParticles2D")
+have_icon = true
+icon_effect = "res://Balls/Effects/Mushroom/StatusIconBurning.png"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=135574960]
+modulate = Color(1, 0.32478753, 0.818512, 1)
+amount = 10
+texture = ExtResource("2_8nmsm")
+lifetime = 3.0
+explosiveness = 0.32
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -10)
+initial_velocity_min = 30.0
+initial_velocity_max = 100.0
+scale_amount_min = 0.05
+scale_amount_max = 0.2
+scale_amount_curve = SubResource("Curve_evomu")
+color_ramp = SubResource("Gradient_4pfdd")

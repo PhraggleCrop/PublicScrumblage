@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c36lao2k2h12j"]
+
+[ext_resource type="Script" uid="uid://bggu8glnusrbm" path="res://Balls/Components/connector_lazer.gd" id="1_cp6uf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cp6uf"]
+radius = 22.5
+
+[node name="Area2D" type="ShapeCast2D" unique_id=1698723786 node_paths=PackedStringArray("line_2d")]
+shape = SubResource("CircleShape2D_cp6uf")
+collision_mask = 64
+script = ExtResource("1_cp6uf")
+line_2d = NodePath("Line2D")
+directional_strength = 0.2
+dir_modifier = -1
+
+[node name="Line2D" type="Line2D" parent="." unique_id=301426990]
+top_level = true
+z_index = -1
+width = 45.0
+default_color = Color(0, 0.91, 0.75833327, 1)

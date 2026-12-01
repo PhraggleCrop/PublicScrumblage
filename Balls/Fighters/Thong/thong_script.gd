@@ -20,24 +20,30 @@ func _ready():
 
 var kiss_ignore = []
 
+var chance=0.08
 func kiss_check(b:BallBodyBase):
 	if !behaviour_active or kiss_cd>0.0:
 		return
 	if kiss_ignore.has(b) or( !b.is_in_group("Main") and !b.is_in_group("Minion")):
 		return
-	var chance=0.05
 	if active:
-		chance*=2
+		chance*=0.5
 	if randf()<chance:
 		kiss(b)
 
 @onready var default: Node2D = $"../Visuals/Default"
 
 func kiss(b:BallBodyBase):
+	chance/=2.0
 	kiss_cd=2.0
 	default.set_visual("Kiss")
 	HitstopManager.set_histop(0.2)
-	SoundQueue.play("res://Sounds/kiss-sfx.wav")
+	
+	if ball.skin=="Halloween" and ball.is_in_group("Main"):
+		SoundQueue.play("res://Balls/Fighters/Thong/Halloween/TetoChuu.wav",1,0.7)
+		
+	else:
+		SoundQueue.play("res://Sounds/kiss-sfx.wav")
 	
 	var kiss_sprite=Sprite2D.new()
 	
@@ -50,9 +56,15 @@ func kiss(b:BallBodyBase):
 		kiss_sprite.position=offset
 		kiss_sprite.rotation = deg_to_rad(randf_range(-25, 25))
 	
+	## PHIL
 	if b.scene_file_path=="res://Balls/Fighters/Phil/ball_phil.tscn":
 		b.data_transfer.emit({"ID":"KISSED"})
 		kiss_sprite.position=Vector2(50,40)
+	
+	## HANATE
+	if b.scene_file_path=="res://Balls/Fighters/Hanate/ball_hanate.tscn":
+		b.data_transfer.emit({"ID":"KISSED"})
+	
 	await HitstopManager.resume
 	
 	default.set_visual("Default")

@@ -17,24 +17,36 @@
 [ext_resource type="Script" uid="uid://dd5wyq35xn3dr" path="res://Balls/Components/weapon_holder.gd" id="9_uuciw"]
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="10_avei3"]
 [ext_resource type="Script" uid="uid://7rdo5jcvynat" path="res://Balls/Components/weapon_flipper.gd" id="10_ohd4v"]
+[ext_resource type="Texture2D" uid="uid://bddodhws17jx8" path="res://Balls/Fighters/Hones/Halloween/honesMain_Halloween.png" id="10_olhr1"]
 [ext_resource type="Texture2D" uid="uid://c2e356gfbjycx" path="res://Balls/Fighters/Hones/Summer/honesMain.png" id="10_wkabw"]
 [ext_resource type="Texture2D" uid="uid://4cmfuxem6nhw" path="res://Balls/Fighters/Hones/warpHurt.png" id="10_yd06c"]
+[ext_resource type="Script" uid="uid://dhvo4knr2ramd" path="res://Balls/Fighters/Hones/Halloween/ghost_rider_skin_hider.gd" id="11_drncv"]
 [ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="11_r4sxw"]
+[ext_resource type="Shader" uid="uid://dfh6lpjoa8xng" path="res://Balls/Fighters/Hones/Halloween/awesome_halloween_shader.gdshader" id="12_drncv"]
 [ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="13_avei3"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="13_d7f5y"]
 [ext_resource type="Texture2D" uid="uid://bemi784pmetxc" path="res://Balls/Fighters/Hones/Summer/warp.png" id="13_fpcxd"]
+[ext_resource type="Texture2D" uid="uid://84nc60b4j3ou" path="res://Balls/Fighters/Hones/Filler/Hones_Main.png" id="13_li4hg"]
 [ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="14_b4ueg"]
+[ext_resource type="Texture2D" uid="uid://dkvjjjdbuxo8d" path="res://Balls/Fighters/Hones/Halloween/flameLines.png" id="14_drncv"]
 [ext_resource type="Texture2D" uid="uid://cs8q7rbjmmdkt" path="res://Balls/Fighters/Hones/Summer/honesHurt.png" id="15_7vquh"]
 [ext_resource type="Texture2D" uid="uid://b8ostahodb0ok" path="res://Balls/Fighters/Hones/honesDagger.png" id="15_xa4s0"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="16_wkabw"]
 [ext_resource type="Texture2D" uid="uid://7siy3ccopg1x" path="res://Balls/Fighters/Hones/Summer/warpHurt.png" id="17_eep6b"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="17_fpcxd"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="18_7vquh"]
+[ext_resource type="Texture2D" uid="uid://gl4umo7liy26" path="res://Balls/Fighters/Hones/Filler/Hones_Warp.png" id="18_l3vt7"]
+[ext_resource type="Texture2D" uid="uid://b1wf51u0ysm2u" path="res://Balls/Fighters/Hones/Halloween/honesWarp_Halloween.png" id="20_21xus"]
 [ext_resource type="Texture2D" uid="uid://c3vs42omgwi4c" path="res://Balls/Fighters/Hones/honesVS.png" id="21_ialbp"]
+[ext_resource type="Texture2D" uid="uid://gyxwy73o62ll" path="res://Balls/Fighters/Hones/Filler/Hones_Hurt.png" id="22_mcdwr"]
 [ext_resource type="AudioStream" uid="uid://c16l0k1kxym0v" path="res://Balls/Fighters/Hones/name_hones.wav" id="23_ohd4v"]
+[ext_resource type="Texture2D" uid="uid://cip3hubryoq74" path="res://Balls/Fighters/Hones/Halloween/honesHurt_Halloween.png" id="23_un5ko"]
 [ext_resource type="Script" uid="uid://dkxbq14sowyw0" path="res://Balls/Moods/mood_centered.gd" id="23_xa4s0"]
 [ext_resource type="AudioStream" uid="uid://innqd1ii8mo0" path="res://Balls/Fighters/Hones/superCast.ogg" id="24_uuciw"]
 [ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="25_mrokr"]
 [ext_resource type="AudioStream" uid="uid://b6sjb22mascmx" path="res://Balls/Fighters/Hones/superFire.ogg" id="25_ohd4v"]
+[ext_resource type="Texture2D" uid="uid://sqsg4fgg3stg" path="res://Balls/Fighters/Hones/Halloween/honesWarpHurt_Halloween.png" id="25_un5ko"]
+[ext_resource type="Texture2D" uid="uid://c4u4rtyvg6hoh" path="res://Balls/Fighters/Hones/Filler/Hones_WarpHurt.png" id="26_fkmir"]
 [ext_resource type="Texture2D" uid="uid://d17u4lel64h8o" path="res://Balls/Fighters/Hones/Summer/dagger.png" id="26_ialbp"]
 [ext_resource type="AudioStream" uid="uid://dfweo8f8ldke5" path="res://Balls/Fighters/Hones/shadow.ogg" id="26_r4sxw"]
 [ext_resource type="AudioStream" uid="uid://ce62snegxwr1t" path="res://Balls/Fighters/Hones/warp.ogg" id="27_b0jw2"]
@@ -48,13 +60,48 @@
 [ext_resource type="Texture2D" uid="uid://dv8od8d3quck1" path="res://Balls/Fighters/Hones/Summer/grabbed.png" id="33_ue4bw"]
 [ext_resource type="Texture2D" uid="uid://bnm03xrg1kcte" path="res://Balls/Fighters/Hones/uiToothGlow.png" id="35_dre2v"]
 [ext_resource type="Script" uid="uid://f6qsypubafkf" path="res://Balls/Fighters/Hones/progress_bar.gd" id="35_yr6jh"]
-[ext_resource type="Script" uid="uid://bem4an5qo5n8q" path="res://Balls/Components/generic_sound_swapper.gd" id="37_ialbp"]
+[ext_resource type="Texture2D" uid="uid://drnjwhqfjtayw" path="res://Balls/Fighters/Hones/Halloween/honesDagger_Halloween.png" id="36_0kimo"]
 [ext_resource type="AudioStream" uid="uid://c2bn8qh1djhd1" path="res://Balls/Fighters/Hones/Summer/hydra/castSuper.ogg" id="38_n6g4x"]
+[ext_resource type="Texture2D" uid="uid://cen5g6cmwjx1o" path="res://Balls/Fighters/Hones/Halloween/honesIcon_Halloween.png" id="39_0ct8j"]
 [ext_resource type="AudioStream" uid="uid://byga1a5mokihy" path="res://Balls/Fighters/Hones/Summer/hydra/superFire.wav" id="40_5b3wk"]
+[ext_resource type="Texture2D" uid="uid://b2utnq548k05k" path="res://Balls/Fighters/Hones/Filler/corn_dagger.png" id="41_l3vt7"]
+[ext_resource type="Texture2D" uid="uid://bg0bbpdix8ft4" path="res://Balls/Fighters/Hones/Halloween/honesVS_halftone.png" id="43_rmhi5"]
+[ext_resource type="AudioStream" uid="uid://bwndlcjlfl7ar" path="res://Balls/Fighters/Hones/Halloween/SFX/hellbike_cast.ogg" id="53_1o3jt"]
+[ext_resource type="Texture2D" uid="uid://6hdfneqdgfd5" path="res://Balls/Fighters/Hones/Filler/honesVS.png" id="54_36qyp"]
+[ext_resource type="AudioStream" uid="uid://bof0t6gd4qo5q" path="res://Balls/Fighters/Hones/Halloween/SFX/hellbike_fire.ogg" id="56_0ct8j"]
+[ext_resource type="AudioStream" uid="uid://ccu7tc3lp7bkf" path="res://Balls/Fighters/Hones/Filler/raah.ogg" id="69_fkmir"]
+[ext_resource type="Script" uid="uid://bem4an5qo5n8q" path="res://Balls/Fighters/Hones/generic_sound_swapper.gd" id="71_fkmir"]
+[ext_resource type="AudioStream" uid="uid://bb32rps54kjfc" path="res://Balls/Fighters/Hones/Filler/bad_to_the_bone.ogg" id="72_yhok4"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
 bounce = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m4qru"]
+shader = ExtResource("12_drncv")
+shader_parameter/outline_width = 2.0
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Curve" id="Curve_pitpm"]
+_data = [Vector2(0, 1), 0.0, -0.5645357, 0, 0, Vector2(0.99667776, 0), -1.8475702, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_esmnr"]
+offsets = PackedFloat32Array(0.0072727273, 0.43272728, 1)
+colors = PackedColorArray(0.9372549, 0.24705882, 0, 1, 0.8980392, 0.79607844, 0, 1, 0.8980392, 0.79607844, 0, 1)
+
+[sub_resource type="Curve" id="Curve_okiw3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="Curve" id="Curve_x134t"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.97391295), 0.0, 0.0, 0, 0, Vector2(1, 2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_pitpm"]
+offsets = PackedFloat32Array(0.0072727273, 0.14909092, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0)
 
 [sub_resource type="Curve" id="Curve_s8hoh"]
 _data = [Vector2(1e-05, 0.7018348), 3.0805883, 3.0805883, 0, 0, Vector2(0.21428573, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -119,10 +166,6 @@ unique_name_in_owner = true
 wait_time = 5.0
 script = ExtResource("7_pvjew")
 
-[node name="aggroTimer" type="Timer" parent="HonesScript" unique_id=1447468147]
-one_shot = true
-script = ExtResource("7_pvjew")
-
 [node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
 script = ExtResource("4_7a6eb")
 ball = NodePath("..")
@@ -136,6 +179,8 @@ ball = NodePath("../..")
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("6_vbfjh")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("13_li4hg"),
+"Halloween": ExtResource("10_olhr1"),
 "Summer": ExtResource("10_wkabw")
 })
 
@@ -146,12 +191,16 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("9_7a6eb")
 script = ExtResource("10_avei3")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("18_l3vt7"),
+"Halloween": ExtResource("20_21xus"),
 "Summer": ExtResource("13_fpcxd")
 })
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("7_w47kp")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("22_mcdwr"),
+"Halloween": ExtResource("23_un5ko"),
 "Summer": ExtResource("15_7vquh")
 })
 
@@ -162,6 +211,8 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("7_w47kp")
 script = ExtResource("10_avei3")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("22_mcdwr"),
+"Halloween": ExtResource("23_un5ko"),
 "Summer": ExtResource("15_7vquh")
 })
 
@@ -172,11 +223,55 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("10_yd06c")
 script = ExtResource("10_avei3")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("26_fkmir"),
+"Halloween": ExtResource("25_un5ko"),
 "Summer": ExtResource("17_eep6b")
 })
 
 [node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
 health_component = NodePath("../../HealthManager")
+
+[node name="GhostRiderHurt" type="CanvasGroup" parent="Visuals" unique_id=546273813 node_paths=PackedStringArray("cpu_particles_array", "ball")]
+visible = false
+z_index = -1
+material = SubResource("ShaderMaterial_m4qru")
+scale = Vector2(0.55, 0.55)
+script = ExtResource("11_drncv")
+cpu_particles_array = [NodePath("Fire"), NodePath("CPUParticles2D")]
+skin_name = "Halloween"
+ball = NodePath("../..")
+
+[node name="Fire" type="CPUParticles2D" parent="Visuals/GhostRiderHurt" unique_id=1663069969]
+amount = 24
+texture = ExtResource("13_d7f5y")
+speed_scale = 3.0
+draw_order = 1
+direction = Vector2(0, -1)
+spread = 35.0
+gravity = Vector2(0, -50)
+initial_velocity_min = 10.0
+initial_velocity_max = 250.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 0.6
+scale_amount_max = 0.6
+scale_amount_curve = SubResource("Curve_pitpm")
+color_ramp = SubResource("Gradient_esmnr")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Visuals/GhostRiderHurt" unique_id=393946045]
+position = Vector2(0, -101.81818)
+texture = ExtResource("14_drncv")
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(100, 1)
+gravity = Vector2(0, -50)
+scale_amount_min = 0.2
+scale_amount_max = 0.2
+split_scale = true
+scale_curve_x = SubResource("Curve_okiw3")
+scale_curve_y = SubResource("Curve_x134t")
+color = Color(0, 0, 0, 1)
+color_ramp = SubResource("Gradient_pitpm")
 
 [node name="Grabbed" type="Sprite2D" parent="Visuals" unique_id=718162958]
 visible = false
@@ -198,6 +293,7 @@ color = Color(0.51, 1, 0.88566667, 0.81960785)
 color_ramp = SubResource("Gradient_s8hoh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
+visible = false
 shape = SubResource("CircleShape2D_0xm2m")
 
 [node name="Look" type="Node2D" parent="." unique_id=1745961522]
@@ -247,6 +343,8 @@ texture = ExtResource("15_xa4s0")
 script = ExtResource("25_mrokr")
 ball = NodePath("../../../../../..")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("41_l3vt7"),
+"Halloween": ExtResource("36_0kimo"),
 "Summer": ExtResource("26_ialbp")
 })
 
@@ -304,6 +402,8 @@ text = "Luggi"
 [node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(750446237, 846234039) index="3" unique_id=1728433949]
 texture = ExtResource("6_vbfjh")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("13_li4hg"),
+"Halloween": ExtResource("39_0ct8j"),
 "Summer": ExtResource("10_wkabw")
 })
 
@@ -368,6 +468,8 @@ name_sound = ExtResource("23_ohd4v")
 name_text = "HONES"
 splasharts = {
 "Default": NodePath("TextureRect"),
+"Filler": NodePath("FillerRect"),
+"Halloween": NodePath("HalloweenRect"),
 "Summer": NodePath("SummerRect")
 }
 
@@ -389,6 +491,28 @@ texture = ExtResource("28_b4ueg")
 expand_mode = 4
 stretch_mode = 4
 
+[node name="HalloweenRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="2" unique_id=1551531319]
+light_mask = 1024
+layout_mode = 0
+offset_left = -665.0
+offset_top = -324.4718
+offset_right = 581.0
+offset_bottom = 1086.0942
+texture = ExtResource("43_rmhi5")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="FillerRect" type="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="3" unique_id=577364419]
+light_mask = 1024
+layout_mode = 0
+offset_left = -998.0
+offset_top = -500.0
+offset_right = 1002.0
+offset_bottom = 1500.0
+texture = ExtResource("54_36qyp")
+expand_mode = 4
+stretch_mode = 4
+
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(750446237, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.53250927, 0.11952002, 0.47010928, 1)
 grid_value = Vector2(0.6758621, 0.6689655)
@@ -402,8 +526,7 @@ grid_value = Vector2(0.6758621, 0.6689655)
 
 [node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(750446237, 347726285) index="1" unique_id=316822069]
 modulate = Color(0, 0.6, 0.44313726, 1)
-text = "\"Sorry pal, how about I make
-you somethin' later?\""
+text = "\"Sorry pal, how about I make you somethin' later?\""
 
 [node name="Centered" type="Node2D" parent="." unique_id=2039483940 node_paths=PackedStringArray("ball")]
 script = ExtResource("23_xa4s0")
@@ -411,29 +534,41 @@ ball = NodePath("..")
 
 [node name="SuperCast" type="AudioStreamPlayer2D" parent="." unique_id=270217070 node_paths=PackedStringArray("ball")]
 stream = ExtResource("24_uuciw")
-script = ExtResource("37_ialbp")
+script = ExtResource("71_fkmir")
 ball = NodePath("..")
 dict_sound = Dictionary[String, AudioStream]({
+"Halloween": ExtResource("53_1o3jt"),
 "Summer": ExtResource("38_n6g4x")
 })
 
 [node name="SuperFire" type="AudioStreamPlayer2D" parent="." unique_id=2083929745 node_paths=PackedStringArray("ball")]
 stream = ExtResource("25_ohd4v")
-script = ExtResource("37_ialbp")
+script = ExtResource("71_fkmir")
 ball = NodePath("..")
 dict_sound = Dictionary[String, AudioStream]({
+"Halloween": ExtResource("56_0ct8j"),
 "Summer": ExtResource("40_5b3wk")
 })
 
 [node name="BeginWarp" type="AudioStreamPlayer2D" parent="." unique_id=1262150667]
 stream = ExtResource("26_r4sxw")
 
-[node name="Warp" type="AudioStreamPlayer2D" parent="." unique_id=1192652589]
+[node name="Warp" type="AudioStreamPlayer2D" parent="." unique_id=1192652589 node_paths=PackedStringArray("ball")]
 stream = ExtResource("27_b0jw2")
+script = ExtResource("71_fkmir")
+ball = NodePath("..")
+dict_sound = Dictionary[String, AudioStream]({
+"Filler": ExtResource("69_fkmir")
+})
 
-[node name="hello" type="AudioStreamPlayer2D" parent="." unique_id=351210560]
+[node name="hello" type="AudioStreamPlayer2D" parent="." unique_id=351210560 node_paths=PackedStringArray("ball")]
 stream = ExtResource("28_avei3")
 volume_db = -2.0
+script = ExtResource("71_fkmir")
+ball = NodePath("..")
+dict_sound = Dictionary[String, AudioStream]({
+"Filler": ExtResource("72_yhok4")
+})
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="Rotater/WeaponHolder/WeaponFlipper/WeaponHitbox" method="_on_hiro_ball_body_exited"]

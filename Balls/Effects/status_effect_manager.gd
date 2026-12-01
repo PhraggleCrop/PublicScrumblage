@@ -20,14 +20,16 @@ var effect_list = {
 	"GRAPPLED":preload("res://Balls/Effects/Grappled/grappled.tscn"),
 	"CHILLED":preload("res://Balls/Effects/Chilled/chilled.tscn"),
 	"FREEZED":preload("res://Balls/Effects/Freeze/freeze.tscn"),
-	"STINKY":preload("res://Balls/Effects/Stinky/stinky.tscn")
+	"STINKY":preload("res://Balls/Effects/Stinky/stinky.tscn"),
+	
+	"MUSHROOM":preload("uid://3jrs48t7006t"),
 }
 
 var effected = {
 	#"BALL" : {"BURNING":null}
 }
 
-func get_balls_with_status(STATUSNAME:String):
+func get_balls_with_status(STATUSNAME:String)->Array:
 	var ball_list=[]
 	for i in effected.keys():
 		if !is_instance_valid(i):
@@ -60,6 +62,7 @@ func set_effect(applier_ball,ball:BallBodyBase,type:String,strength:float,data:D
 			return null
 		val.set_source(applier_ball)
 		delay_emit({"APPLIER":applier_ball,"VICTIM":ball,"EFFECT":type,"STRENGTH":strength,"DATA":data})
+		effect_update.emit()
 		return val
 	else:
 		_efct.set_source(applier_ball)
@@ -67,7 +70,10 @@ func set_effect(applier_ball,ball:BallBodyBase,type:String,strength:float,data:D
 		if !val:
 			return null
 		delay_emit({"APPLIER":applier_ball,"VICTIM":ball,"EFFECT":type,"STRENGTH":strength,"DATA":data})
+		effect_update.emit()
 		return val
+
+signal effect_update
 
 
 func delay_emit(data):
@@ -77,7 +83,12 @@ func delay_emit(data):
 func _create_effect(ball:BallBodyBase,type:String,strength:float,data:Dictionary):
 	if !is_instance_valid(ball):
 		return null
-	var effect:StatusEffect = effect_list[type].instantiate()
+	var effect:StatusEffect
+	if effect_list.has(type):
+		print(type)
+		effect = effect_list[type].instantiate()
+	else:
+		effect = load(type).instantiate()
 	if effect.check_apply(ball)==false:
 		return null
 	
@@ -91,6 +102,10 @@ func _create_effect(ball:BallBodyBase,type:String,strength:float,data:Dictionary
 	add_delay(effect,ball,strength,data)
 	return effect
 
+func clear_effects_from(_ball:BallBodyBase):
+	for i in effected.get(_ball,{}).keys():
+		remove_status(_ball,i)
+
 func add_delay(effect,ball,strength,data):
 	await effect.ready
 	effect.set_target(ball,strength,data)
@@ -102,6 +117,7 @@ func remove_status(ball:BallBodyBase,type:String):
 	var status:StatusEffect = e_list.get(type,null)
 	if status==null:
 		return
+	effect_update.emit()
 	status.queue_free()
 
 func _remove_thing(ball,type:String):
@@ -110,5 +126,6 @@ func _remove_thing(ball,type:String):
 		return
 	e_list.erase(type)
 	EventManager.status_effected.emit({"VICTIM":ball,"EFFECT":type,"STRENGTH":-1})
+	effect_update.emit()
 	return
 	

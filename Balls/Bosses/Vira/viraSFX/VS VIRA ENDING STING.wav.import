@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cekfebl2n0eof"
+path="res://.godot/imported/VS VIRA ENDING STING.wav-fbab108e32de7dfc2a3af450af0886ed.sample"
+
+[deps]
+
+source_file="res://Balls/Bosses/Vira/viraSFX/VS VIRA ENDING STING.wav"
+dest_files=["res://.godot/imported/VS VIRA ENDING STING.wav-fbab108e32de7dfc2a3af450af0886ed.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

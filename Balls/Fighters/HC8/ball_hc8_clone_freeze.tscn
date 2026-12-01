@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://dhx0td7tmwnjl"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_y2mx3"]
+[ext_resource type="PackedScene" uid="uid://c36lao2k2h12j" path="res://Balls/Fighters/HC8/hc8_electrowall.tscn" id="2_m2qsp"]
+[ext_resource type="Script" uid="uid://duo78cghh722l" path="res://Balls/Fighters/HC8/hc_8_clone_script.gd" id="3_kgw34"]
+[ext_resource type="Script" uid="uid://c6nruyxmqkoa" path="res://Balls/Fighters/HC8/elemental_stun.gd" id="4_rqt10"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_ekirk"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="6_fpw01"]
+[ext_resource type="Script" uid="uid://dwugsh8m74ff8" path="res://Balls/hurt_sfx_player.gd" id="6_kgw34"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="7_0ev28"]
+[ext_resource type="Texture2D" uid="uid://dkde4wtifomh8" path="res://Balls/Fighters/HC8/Hc8Freeze.png" id="8_y2mx3"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="9_eb8kd"]
+[ext_resource type="Texture2D" uid="uid://db4m8h326r2aq" path="res://Balls/Fighters/HC8/SummerHc8Freeze.png" id="9_m2qsp"]
+[ext_resource type="Texture2D" uid="uid://b30o4h34s0jok" path="res://Balls/Fighters/HC8/Halloween/4.png" id="11_rqt10"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 55.0
+
+[node name="HC8BallFreeze" type="RigidBody2D" unique_id=1629520744]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_y2mx3")
+ball_scale = 0.8
+groups = Array[String](["Minion", "Robot"])
+velocity = 250.0
+bounce_speed_boost = 300.0
+value_scale = 0.0
+
+[node name="Area2D" parent="." unique_id=1698723786 instance=ExtResource("2_m2qsp")]
+damage_id = "HC8BEAM"
+
+[node name="Line2D" parent="Area2D" index="0" unique_id=301426990]
+texture_repeat = 2
+default_color = Color(0.17122558, 0.8709781, 0.9863208, 1)
+texture_mode = 1
+
+[node name="HC8Script" type="Node" parent="." unique_id=802057626]
+script = ExtResource("3_kgw34")
+
+[node name="Element" type="Node" parent="HC8Script" unique_id=81399720]
+script = ExtResource("4_rqt10")
+type = "FREEZE"
+
+[node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
+script = ExtResource("5_ekirk")
+ball = NodePath("..")
+hitstop_scale = 0.2
+mute_numbers = true
+meter_scale = 0.1
+
+[node name="HurtSFXPlayer" type="Node" parent="HitProcessor" unique_id=1569747649 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_kgw34")
+ball = NodePath("../..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="MeterManager" type="Node" parent="." unique_id=315959434]
+script = ExtResource("6_fpw01")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("7_0ev28")]
+ball = NodePath("..")
+
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+texture = ExtResource("8_y2mx3")
+locked_visual = true
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("11_rqt10"),
+"Summer": ExtResource("9_m2qsp")
+})
+
+[node name="CD" type="TextureProgressBar" parent="." unique_id=522581436]
+self_modulate = Color(0.04760474, 0.7400164, 0.7829599, 0.7411765)
+offset_left = -64.0
+offset_top = -65.0
+offset_right = 192.0
+offset_bottom = 191.0
+scale = Vector2(0.5, 0.5)
+value = 50.0
+fill_mode = 4
+texture_progress = ExtResource("9_eb8kd")
+tint_under = Color(0.35006392, 0.35006395, 0.35006392, 1)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Area2D"]
+[editable path="Visuals"]

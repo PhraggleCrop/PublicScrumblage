@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b183qg4t3cji"
+path="res://.godot/imported/SINFULLY STYLISH.mp3-f3cc69ff32349535e32d1978602fa743.mp3str"
+
+[deps]
+
+source_file="res://Balls/Fighters/Hong/Super/Combo/SINFULLY STYLISH.mp3"
+dest_files=["res://.godot/imported/SINFULLY STYLISH.mp3-f3cc69ff32349535e32d1978602fa743.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

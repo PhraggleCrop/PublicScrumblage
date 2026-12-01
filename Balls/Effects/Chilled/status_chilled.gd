@@ -9,6 +9,7 @@ func set_target(ball, value, data):
 	super(ball, value, data)
 	set_counter(value)
 	gpu_particles_2d.global_position = baller.global_position
+	
 
 func update(value, data):
 	set_counter(counter + value)

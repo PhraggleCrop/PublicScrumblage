@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bp3l3kyit7qtq"]
+
+[ext_resource type="Shader" uid="uid://m8vc3e6cacyh" path="res://GameStuff/transition/transition.gdshader" id="1_gtu15"]
+[ext_resource type="Script" uid="uid://lojysrf8ej0j" path="res://GameStuff/transition/transition.gd" id="1_lwwhn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pitpm"]
+shader = ExtResource("1_gtu15")
+shader_parameter/spacing = 10.0
+shader_parameter/animation_progress = 0.0
+shader_parameter/dot_size = 1.0
+shader_parameter/dot_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_gtu15"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/animation_progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_lwwhn"]
+resource_name = "smear"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/animation_progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r7p1x"]
+_data = {
+&"RESET": SubResource("Animation_gtu15"),
+&"smear": SubResource("Animation_lwwhn")
+}
+
+[node name="Transition" type="CanvasLayer" unique_id=107489946]
+layer = 5
+script = ExtResource("1_lwwhn")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=292358087]
+material = SubResource("ShaderMaterial_pitpm")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1211333410]
+libraries/ = SubResource("AnimationLibrary_r7p1x")

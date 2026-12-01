@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://c6rphkruglopp"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_gdul7"]
+[ext_resource type="Texture2D" uid="uid://cau4dc5ghxobd" path="res://Balls/Fighters/Hong/Rock.png" id="2_6c4x1"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="2_c8ewy"]
+[ext_resource type="Script" uid="uid://bi5b2amsmxpq6" path="res://Balls/Fighters/Hong/spear_script.gd" id="3_88kdh"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="3_wwtds"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="4_6c4x1"]
+[ext_resource type="Texture2D" uid="uid://ber3eknudy7x8" path="res://Balls/Fighters/Hong/spears.png" id="5_c8ewy"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="8_4ultx"]
+[ext_resource type="Texture2D" uid="uid://pvglxjfvbd8i" path="res://Balls/Fighters/Hong/summer_spears.png" id="9_orh73"]
+[ext_resource type="Texture2D" uid="uid://b4vkd3t7kxlsu" path="res://Balls/Fighters/Hong/Butcher/Fillerspears.png" id="10_orh73"]
+[ext_resource type="Texture2D" uid="uid://dxhdchprdegsh" path="res://Balls/Fighters/Hong/HONG_KNIGHT_THEORY/KNIGHT SWORDS.png" id="11_k81s6"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4ultx"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_orh73"]
+_data = [Vector2(0, 0.21150851), 0.0, 2.9259095, 0, 0, Vector2(0.22014926, 0.6967341), 1.1715353, 1.1715353, 0, 0, Vector2(1, 1), -0.08739246, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_k81s6"]
+colors = PackedColorArray(1, 0, 0.3333335, 1, 0.9897637, 0, 0.2694801, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c8ewy"]
+
+[node name="SpearPlacement" type="RigidBody2D" unique_id=1629520744]
+z_index = -1
+collision_layer = 0
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+freeze = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_gdul7")
+freeze_physics = true
+groups = Array[String](["HongSpearBit"])
+velocity = 0.0
+bounce_speed_boost = 0.0
+ball_collide = false
+wall_collide = false
+
+[node name="TFlash" type="CPUParticles2D" parent="." unique_id=996519444]
+unique_name_in_owner = true
+z_index = 5
+material = SubResource("CanvasItemMaterial_4ultx")
+emitting = false
+amount = 1
+texture = ExtResource("2_6c4x1")
+one_shot = true
+speed_scale = 6.0
+explosiveness = 0.8
+spread = 0.0
+gravity = Vector2(0, 0)
+angle_min = -360.0
+angle_max = 360.0
+scale_amount_min = 0.5
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("Curve_orh73")
+color_ramp = SubResource("Gradient_k81s6")
+
+[node name="SpearScript" type="Node" parent="." unique_id=2140429840]
+script = ExtResource("3_88kdh")
+
+[node name="WeaponHitbox" parent="." unique_id=1363265274 node_paths=PackedStringArray("ball") instance=ExtResource("2_c8ewy")]
+collision_layer = 0
+collision_mask = 32
+ball = NodePath("..")
+
+[node name="ClashBouncer" type="Node" parent="WeaponHitbox" unique_id=632758763 node_paths=PackedStringArray("ball")]
+script = ExtResource("3_wwtds")
+ball = NodePath("../..")
+ignorable = true
+
+[node name="HitboxDamager" type="Node" parent="WeaponHitbox" unique_id=910052121 node_paths=PackedStringArray("ball")]
+script = ExtResource("4_6c4x1")
+ball = NodePath("../..")
+damage = 2.0
+knockback = 0.8
+self_knockback = 0.0
+crit_chance = 0.0
+crit_multiplier = 1.0
+stat_name = "HitboxDamager1"
+
+[node name="WeaponVisual" type="Node2D" parent="WeaponHitbox" unique_id=1498293088]
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="Spears" type="Sprite2D" parent="WeaponHitbox/WeaponVisual" unique_id=837950611 node_paths=PackedStringArray("ball")]
+position = Vector2(52.999992, 2.9999998)
+rotation = 1.5707964
+scale = Vector2(-0.3, 0.3)
+texture = ExtResource("5_c8ewy")
+script = ExtResource("8_4ultx")
+ball = NodePath("../../..")
+dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("11_k81s6"),
+"Filler": ExtResource("10_orh73"),
+"Summer": ExtResource("9_orh73")
+})
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WeaponHitbox" unique_id=799394941]
+position = Vector2(3.9999998, 0)
+scale = Vector2(0.7, 0.7)
+polygon = PackedVector2Array(35, -13, 144, -15, 121, 3, 81, 13, 44, 24, 26, 7)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=531715758]
+shape = SubResource("RectangleShape2D_c8ewy")
+disabled = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="WeaponHitbox" to="WeaponHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="WeaponHitbox" to="WeaponHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="WeaponHitbox" to="WeaponHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="WeaponHitbox" to="WeaponHitbox" method="_on_body_exited"]

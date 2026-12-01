@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://6uswf80ttf7q"
+path="res://.godot/imported/BUBBLE POP SOUND EFFECT - FREE.mp3-a684c301e302a31ef0d3782ffab22ac4.mp3str"
+
+[deps]
+
+source_file="res://Balls/Bosses/Vira/BUBBLE POP SOUND EFFECT - FREE.mp3"
+dest_files=["res://.godot/imported/BUBBLE POP SOUND EFFECT - FREE.mp3-a684c301e302a31ef0d3782ffab22ac4.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -34,6 +34,7 @@ func hurt_visual(data):
 					default.visible=false
 				else:
 					play("Hurt")
+					reset_section()
 					hurt.visible=true
 					default.visible=false
 				

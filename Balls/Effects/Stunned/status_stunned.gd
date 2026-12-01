@@ -16,7 +16,8 @@ func update_scale():
 		cpu_particles_2d.scale = Vector2(1,1)*baller.stat_controller.get_stat("Ball.ball_scale")
 	
 func set_target(ball,value,data):
-	super(ball,value,data)
+	if super(ball,value,data)==false:
+		return false
 	update_scale()
 	if data.get("SFXMUTE",false)==false:
 		SoundQueue.play("res://Sounds/knockedout.wav")

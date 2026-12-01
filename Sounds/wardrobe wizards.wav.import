@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d2cnj4xnkdmc1"
+path="res://.godot/imported/wardrobe wizards.wav-f5183bdba0b073b341998f426e69fb74.sample"
+
+[deps]
+
+source_file="res://Sounds/wardrobe wizards.wav"
+dest_files=["res://.godot/imported/wardrobe wizards.wav-f5183bdba0b073b341998f426e69fb74.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

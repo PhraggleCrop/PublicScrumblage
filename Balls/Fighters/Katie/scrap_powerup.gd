@@ -13,6 +13,8 @@ func _ready():
 	
 	if katie.skin=="Summer":
 		$Area2D/CollisionShape2D/Default.texture=load("res://Balls/Fighters/Katie/beachkatie_wreckage.png")
+	elif katie.skin=="Halloween":
+		$Area2D/CollisionShape2D/Default.texture=load("res://Balls/Fighters/Katie/Halloween/halloweenkatie_pileofjunk.png")
 
 func _on_area_2d_body_entered(body):
 	if active==false:

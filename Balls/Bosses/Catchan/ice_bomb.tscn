@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://dl63u52w76dd1"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_skcgj"]
+[ext_resource type="Script" uid="uid://5x74jo6miu61" path="res://Balls/Bosses/Catchan/ice_bomb_script.gd" id="2_r08vl"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="3_421if"]
+[ext_resource type="Texture2D" uid="uid://bqa4d3uxqimx6" path="res://Balls/Fighters/Phil/trafficwhite.png" id="4_0jx6q"]
+[ext_resource type="Texture2D" uid="uid://dumjjh6jhrygs" path="res://Balls/Fighters/Phil/summerroadconewhite.png" id="5_ofnym"]
+[ext_resource type="Texture2D" uid="uid://btkyefipcj2ha" path="res://Balls/Bosses/Catchan/ice bomb.png" id="6_1qfpf"]
+[ext_resource type="Texture2D" uid="uid://drvtvpdny03dv" path="res://Balls/Fighters/Phil/summerroadcone.png" id="7_7ds35"]
+[ext_resource type="FontFile" uid="uid://c3aflamid6upj" path="res://Balls/Bosses/Catchan/advanced_led_board-7.ttf" id="8_0jx6q"]
+[ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="9_ofnym"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="10_1qfpf"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 55.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_7ds35"]
+font = ExtResource("8_0jx6q")
+font_size = 80
+font_color = Color(1, 0.53333336, 0, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dbd13"]
+radius = 589.7267
+
+[node name="IceBombBall" type="RigidBody2D" unique_id=1403036725]
+collision_layer = 112
+collision_mask = 17
+mass = 2.0
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_skcgj")
+ball_scale = 0.75
+groups = Array[String](["Turret", "AntiStatus"])
+velocity = 1.0
+bounce_speed_boost = 10.0
+bounce_sfx = ""
+
+[node name="IceBombScript" type="Node" parent="." unique_id=1950820017]
+script = ExtResource("2_r08vl")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("3_421if")]
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+visible = false
+position = Vector2(0, -7)
+scale = Vector2(0.6, 0.58)
+texture = ExtResource("4_0jx6q")
+ball = NodePath("../..")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("5_ofnym")
+})
+
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals" index="2" unique_id=809842482]
+position = Vector2(0, -6)
+
+[node name="Default" parent="Visuals/Default" index="0" unique_id=550018196]
+texture = ExtResource("6_1qfpf")
+dict_skin = Dictionary[String, Texture]({
+"Summer": ExtResource("7_7ds35")
+})
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
+visible = false
+offset_left = -41.0
+offset_top = -35.0
+offset_right = 45.0
+offset_bottom = 34.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=225421673]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="Timer" type="Label" parent="." unique_id=1039216185]
+offset_left = -40.0
+offset_top = -27.0
+offset_right = 50.0
+offset_bottom = 53.0
+text = "5"
+label_settings = SubResource("LabelSettings_7ds35")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=2032282820 node_paths=PackedStringArray("ball")]
+position = Vector2(0, 1)
+scale = Vector2(0.598, 0.598)
+collision_layer = 0
+collision_mask = 96
+script = ExtResource("9_ofnym")
+ball = NodePath("..")
+active = false
+
+[node name="HitboxDamager" type="Node" parent="Hitbox" unique_id=1976208186 node_paths=PackedStringArray("ball")]
+script = ExtResource("10_1qfpf")
+ball = NodePath("../..")
+id = "IceBomb"
+damage = 0.0
+knockback = 0.0
+directional_strength = 0.0
+self_knockback = 0.0
+crit_chance = 100.0
+crit_multiplier = 1.0
+mute_numbers = true
+stat_name = "IceBomb"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1949398965]
+scale = Vector2(0.5340083, 0.5340083)
+shape = SubResource("CircleShape2D_dbd13")
+debug_color = Color(0.77, 0.385, 0.5775, 0.039215688)
+
+[node name="Hitbox2" type="Area2D" parent="." unique_id=1095660418 node_paths=PackedStringArray("ball")]
+position = Vector2(0, 1)
+scale = Vector2(0.598, 0.598)
+collision_layer = 0
+collision_mask = 96
+script = ExtResource("9_ofnym")
+ball = NodePath("..")
+active = false
+
+[node name="HitboxDamager" type="Node" parent="Hitbox2" unique_id=6328174 node_paths=PackedStringArray("ball")]
+script = ExtResource("10_1qfpf")
+ball = NodePath("../..")
+id = "IceBombFalloff"
+damage = 0.0
+knockback = 0.0
+directional_strength = 0.0
+self_knockback = 0.0
+crit_chance = 100.0
+crit_multiplier = 1.0
+mute_numbers = true
+stat_name = "IceBombFalloff"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox2" unique_id=1305935162]
+shape = SubResource("CircleShape2D_dbd13")
+debug_color = Color(0.77, 0.385, 0.5775, 0.039215688)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals"]

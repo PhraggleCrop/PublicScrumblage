@@ -82,11 +82,12 @@ offset_top = 16.0
 offset_right = 1338.0
 offset_bottom = 116.0
 scale = Vector2(1, 1.4)
-text = "COMMUNITY SHOWCASE!!!"
+text = "Match Results:"
 label_settings = SubResource("LabelSettings_10ktq")
 horizontal_alignment = 1
 
 [node name="ColorRect2" type="ColorRect" parent="Control" unique_id=1173713481]
+visible = false
 modulate = Color(1, 1, 1, 0.80784315)
 light_mask = 32768
 z_index = -1

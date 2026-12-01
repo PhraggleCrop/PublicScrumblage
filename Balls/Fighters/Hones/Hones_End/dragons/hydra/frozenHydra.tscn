@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://dsfp8pqttwsgv"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_d20db"]
+[ext_resource type="Script" uid="uid://cvsbrhygoj25i" path="res://Balls/Fighters/Hones/Hones_End/dragons/hydra/frozenHydra_script.gd" id="2_peaxx"]
+[ext_resource type="Script" uid="uid://djl47nu36ohpx" path="res://Balls/visual_ball.gd" id="4_oh8je"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="5_bk2ja"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="6_l6bdx"]
+[ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="8_83ofx"]
+[ext_resource type="Texture2D" uid="uid://bsphxq1vlo03x" path="res://Balls/Fighters/Hones/Hones_End/dragons/hydra/hydraAfterImage.png" id="8_ggyyn"]
+[ext_resource type="Texture2D" uid="uid://co81bp8sfiq66" path="res://Balls/Fighters/Hones/Hones_End/dragons/hydra/frozenHydraTeam.png" id="8_peaxx"]
+[ext_resource type="Script" uid="uid://bawroy2ih2tpf" path="res://GameStuff/animated_team_color.gd" id="9_6spsp"]
+[ext_resource type="Script" uid="uid://b1hld52wb2cij" path="res://GameStuff/animated_skin_swapper.gd" id="9_83ofx"]
+[ext_resource type="Script" uid="uid://b6hq2g2fbkipn" path="res://Balls/VisualNodeController.gd" id="11_gfp4q"]
+[ext_resource type="Texture2D" uid="uid://oyuvmoy7e22v" path="res://Balls/Fighters/Hones/Hones_End/dragons/hydra/frozenHydra.png" id="12_ggyyn"]
+[ext_resource type="AudioStream" uid="uid://ej8x5lfpxxqf" path="res://Balls/Fighters/Hones/Hones_End/dragons/hydra/hydraCharge.ogg" id="17_mxp31"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
+friction = 0.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e7s2k"]
+radius = 65.0
+height = 446.0
+
+[sub_resource type="Gradient" id="Gradient_awwjl"]
+colors = PackedColorArray(0.13, 0.28949982, 1, 1, 0.592, 0.63706666, 0.8, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dv75e"]
+radius = 53.009434
+
+[node name="FrozenHydraBall" type="RigidBody2D" unique_id=738814232]
+z_index = -1
+collision_layer = 2
+physics_material_override = SubResource("PhysicsMaterial_d2ti1")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_d20db")
+ball_scale = 0.8
+groups = Array[String](["Projectile", "AntiDeflect", "AntiBurn"])
+velocity = 1500.0
+bounce_speed_boost = 250.0
+ball_collide = false
+
+[node name="dragonScript" type="Node" parent="." unique_id=1538254061]
+script = ExtResource("2_peaxx")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=487229136 node_paths=PackedStringArray("ball")]
+script = ExtResource("4_oh8je")
+ball = NodePath("..")
+
+[node name="WeaponHitbox" parent="Visuals" unique_id=2113568609 node_paths=PackedStringArray("ball") instance=ExtResource("5_bk2ja")]
+position = Vector2(127.04, 0)
+collision_layer = 0
+collision_mask = 64
+ball = NodePath("../..")
+tick_wait = 0.65
+type = ["PROJECTILE"]
+
+[node name="HitboxDamager" type="Node" parent="Visuals/WeaponHitbox" unique_id=944025565 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_l6bdx")
+ball = NodePath("../../..")
+damage = 0.0
+knockback_logic = "VELOCITY_BASED"
+self_knockback = 0.0
+crit_chance = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visuals/WeaponHitbox" unique_id=1019237498]
+position = Vector2(-127.04, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_e7s2k")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="afterImages" type="CPUParticles2D" parent="Visuals" unique_id=187936683]
+z_index = -2
+amount = 3
+texture = ExtResource("8_ggyyn")
+local_coords = true
+direction = Vector2(0, 0)
+spread = 0.0
+gravity = Vector2(-900, 0)
+color_ramp = SubResource("Gradient_awwjl")
+
+[node name="TeamColor" type="Sprite2D" parent="Visuals" unique_id=189868978 node_paths=PackedStringArray("ball", "visuals")]
+texture = ExtResource("8_peaxx")
+hframes = 2
+vframes = 2
+script = ExtResource("9_6spsp")
+ball = NodePath("../..")
+visuals = NodePath("..")
+
+[node name="BallMovementSync" type="Node" parent="Visuals" unique_id=337753136 node_paths=PackedStringArray("ball")]
+script = ExtResource("8_83ofx")
+ball = NodePath("../..")
+
+[node name="Default" type="Node2D" parent="Visuals" unique_id=1803251557]
+script = ExtResource("11_gfp4q")
+
+[node name="Default" type="Sprite2D" parent="Visuals/Default" unique_id=1623512055 node_paths=PackedStringArray("ball")]
+texture = ExtResource("12_ggyyn")
+hframes = 2
+vframes = 2
+script = ExtResource("9_83ofx")
+ball = NodePath("../../..")
+
+[node name="Hurt" type="Node2D" parent="Visuals" unique_id=19356701]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1941496462]
+rotation = 1.5707964
+shape = SubResource("CircleShape2D_dv75e")
+
+[node name="Charge" type="AudioStreamPlayer2D" parent="." unique_id=222715485]
+stream = ExtResource("17_mxp31")
+volume_db = 5.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="Visuals/WeaponHitbox" to="Visuals/WeaponHitbox" method="_on_area_entered"]
+[connection signal="area_exited" from="Visuals/WeaponHitbox" to="Visuals/WeaponHitbox" method="_on_area_exited"]
+[connection signal="body_entered" from="Visuals/WeaponHitbox" to="Visuals/WeaponHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Visuals/WeaponHitbox" to="Visuals/WeaponHitbox" method="_on_body_exited"]

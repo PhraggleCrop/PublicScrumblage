@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c355qxj0ihkxj"]
+
+[ext_resource type="Script" uid="uid://db45lhietsygw" path="res://Balls/Fighters/Hong/slam_mini.gd" id="1_88tev"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jalxo"]
+load_path = "res://.godot/imported/detergentspill.png-08ef3d348d70fc8917a4260fdd5ab541.ctex"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_88tev"]
+radius = 210.20952
+
+[node name="SlamSwing" type="Area2D" unique_id=1157982522]
+collision_layer = 0
+collision_mask = 96
+script = ExtResource("1_88tev")
+
+[node name="Pound" type="Sprite2D" parent="." unique_id=1574797195]
+modulate = Color(0.54901963, 0.3019608, 0.13725491, 0.6)
+position = Vector2(-0.19999313, 0)
+scale = Vector2(1.75, 1.75)
+texture = SubResource("CompressedTexture2D_jalxo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=513538774]
+position = Vector2(-0.19999695, 0)
+shape = SubResource("CircleShape2D_88tev")

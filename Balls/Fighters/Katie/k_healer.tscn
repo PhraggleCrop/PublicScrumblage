@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="4_72353"]
 [ext_resource type="Texture2D" uid="uid://6yccr38l4ef7" path="res://Balls/Fighters/Katie/turret3.png" id="5_odkee"]
 [ext_resource type="Texture2D" uid="uid://dspxbqj6uueaf" path="res://Balls/Fighters/Katie/OCBL_katiebeach_turretgreen.png" id="6_hryrk"]
+[ext_resource type="Texture2D" uid="uid://dif02f5w2wuiw" path="res://Balls/Fighters/Katie/Halloween/halloweenkatie_turretGREEN.png" id="7_tahpy"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="7_u1eqa"]
 [ext_resource type="Shape2D" uid="uid://bju74o3xxed5w" path="res://Balls/Ball_Collision.tres" id="7_vnr8g"]
 [ext_resource type="Script" uid="uid://drjecgqnutt2p" path="res://Balls/Components/health_drainer.gd" id="9_tahpy"]
@@ -56,7 +57,9 @@ hurt_switch = false
 
 [node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
 texture = ExtResource("5_odkee")
+locked_visual = true
 dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("7_tahpy"),
 "Summer": ExtResource("6_hryrk")
 })
 

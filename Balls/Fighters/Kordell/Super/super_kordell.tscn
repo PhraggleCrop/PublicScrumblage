@@ -1,0 +1,412 @@
+[gd_scene format=3 uid="uid://tj13j3eyhsg6"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_iifqs"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="2_lywcw"]
+[ext_resource type="Texture2D" uid="uid://dwehb0j0lica" path="res://Assets/ring.png" id="2_y3bub"]
+[ext_resource type="Script" uid="uid://c3a552so16pa8" path="res://Balls/Fighters/Kordell/Super/super_kordell_script.gd" id="3_3evwq"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_crux7"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="5_edwvq"]
+[ext_resource type="Texture2D" uid="uid://f7g08km3kop" path="res://Balls/Fighters/Kordell/Super/KordellSUPER_ClackVSArt_1.png" id="6_o0gxk"]
+[ext_resource type="Texture2D" uid="uid://dsj458sd74c6k" path="res://Balls/Fighters/Kordell/Super/KordellSUPER_ClackVSArt_2.png" id="7_11fib"]
+[ext_resource type="PackedScene" uid="uid://csci2dfu7cv2n" path="res://Balls/Components/after_imager_sb.tscn" id="7_bfhx6"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="10_nruud"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="11_r7waw"]
+[ext_resource type="Texture2D" uid="uid://cvy85wslk5gcf" path="res://Balls/Fighters/Kordell/Super/KordellSUPER_ClackVSArt.png" id="12_62ug6"]
+[ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="12_n4d5s"]
+[ext_resource type="AudioStream" uid="uid://d308aasysxux1" path="res://Balls/Fighters/Kordell/name_kordell.wav" id="13_j7ksw"]
+[ext_resource type="Script" uid="uid://d3q1owtaibrfl" path="res://Balls/hitbox.gd" id="15_bfhx6"]
+[ext_resource type="FontFile" uid="uid://dkxxylu4y30j7" path="res://Balls/Fighters/Kordell/Super/animeace2_bld.otf" id="15_y3bub"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="16_8ipdh"]
+[ext_resource type="PackedScene" uid="uid://vtu8ejttgl1p" path="res://Balls/Moods/mood_aggressive.tscn" id="16_im50g"]
+[ext_resource type="PackedScene" uid="uid://dabjbvbhds20a" path="res://Balls/Components/super_form_vs_art_anim.tscn" id="16_l3rcw"]
+[ext_resource type="Texture2D" uid="uid://wibdbkjruo5s" path="res://Balls/Fighters/Kordell/Kordell_ClackVSArt_.png" id="18_y3bub"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="Animation" id="Animation_3evwq"]
+resource_name = "Dodge"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.06666667, -0.20541584, -3.8629494, -0.06666666, 0.20305109, 0.06666666, 0.10152531, 7.9263906, -0.06666666, 0.20305109, 0.06666666, 0.10152531, -15.333659, -0.06666666, 0.20305109, 0.06666666, 0.10152531, 31.823702, -0.06666666, 0.20305109, 0.06666666, 0.10152531, 0, -0.06666666, 0.20305109, 0.06666666, 0.10152531, 0, -0.03333336, -0.20541584, 0.25, 0),
+"times": PackedFloat32Array(0, 0.035999335, 0.069332674, 0.10266605, 0.13599937, 0.2, 0.49999997)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals:scale:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.06666667, 0.053745985, 1, -0.01, 0, 0.06360622, 1.0036952, 1, -0.01, 0, 0.061771125, 2.8437254, 1, -0.01, 0, 0.06360622, 0.13118732, 1, -0.03333336, -0.08348721, 0.06666672, 0.23514366),
+"times": PackedFloat32Array(0, 0.072393134, 0.10489556, 0.13739796, 0.49999997)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visuals:scale:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.01, 0, 0.05346954, -0.19239533, 0.9654594, -0.01, 0, 0.090260744, -0.7223124, 0.7958846, -0.01, 0, 0.18349719, -1.5383197, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.07396725, 0.103842765, 0.1693327, 0.49999997)
+}
+
+[sub_resource type="Animation" id="Animation_bfhx6"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals:scale:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visuals:scale:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8ipdh"]
+_data = {
+&"Dodge": SubResource("Animation_3evwq"),
+&"RESET": SubResource("Animation_bfhx6")
+}
+
+[sub_resource type="Gradient" id="Gradient_l3rcw"]
+offsets = PackedFloat32Array(0.11706349, 0.36309522, 0.6692708, 0.9980159)
+colors = PackedColorArray(0.7732727, 0.9230541, 0.99125224, 1, 2.7915835e-06, 0.6250355, 0.75061744, 1, 0, 0.016166883, 0.97, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_om7lw"]
+gradient = SubResource("Gradient_l3rcw")
+
+[sub_resource type="Curve" id="Curve_y3bub"]
+_data = [Vector2(0, 0), 0.0, 3.6160712, 0, 0, Vector2(1, 1), 0.0418525, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vnn0b"]
+curve = SubResource("Curve_y3bub")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yeiif"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 0.7
+scale_curve = SubResource("CurveTexture_vnn0b")
+color_ramp = SubResource("GradientTexture1D_om7lw")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0mw0u"]
+radius = 224.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1v6kp"]
+radius = 55.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 70.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_0mw0u"]
+line_spacing = -3.0
+font = ExtResource("15_y3bub")
+font_size = 28
+font_color = Color(0.90639853, 0.9514076, 0.9512939, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1440u"]
+line_spacing = -3.0
+font = ExtResource("15_y3bub")
+font_size = 30
+font_color = Color(0.16000003, 0.45399994, 1, 1)
+outline_size = 4
+outline_color = Color(0.12941177, 0.36862746, 0.8117647, 1)
+stacked_outline_count = 1
+stacked_outline_0/size = 11
+stacked_outline_0/color = Color(0.827451, 0.9098039, 0.9098039, 1)
+
+[node name="KordellBall" type="RigidBody2D" unique_id=319659747]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_iifqs")
+velocity = 900.0
+normalizer_speed_up = 40.0
+default_dodge_effect = false
+
+[node name="Dodge" type="AnimationPlayer" parent="." unique_id=134310591]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_8ipdh")
+
+[node name="Shockwave" type="GPUParticles2D" parent="." unique_id=1070279384 groups=["Super"]]
+unique_name_in_owner = true
+process_mode = 3
+z_index = -1
+emitting = false
+amount = 5
+texture = ExtResource("2_y3bub")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.6
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_yeiif")
+
+[node name="DangerZone" type="Area2D" parent="." unique_id=1626351166 node_paths=PackedStringArray("ball")]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("15_bfhx6")
+ball = NodePath("..")
+active = false
+stat_name = "Hitbox2"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DangerZone" unique_id=1461972218]
+shape = SubResource("CircleShape2D_0mw0u")
+debug_color = Color(0.77180344, 0.3856515, 0.57674, 0.24313726)
+
+[node name="HitboxDamager" type="Node" parent="DangerZone" unique_id=1182320200 node_paths=PackedStringArray("ball")]
+script = ExtResource("16_8ipdh")
+ball = NodePath("../..")
+id = "Shockwave"
+damage = 0.0
+knockback = 0.0
+self_knockback = 0.0
+crit_chance = 0.0
+crit_multiplier = 1.0
+hurt_sfx = ""
+
+[node name="Ability" type="Node" parent="." unique_id=443599600]
+
+[node name="RayCast2D" type="RayCast2D" parent="Ability" unique_id=2097695064]
+exclude_parent = false
+target_position = Vector2(50, 50)
+collision_mask = 65537
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="Ability" unique_id=366971310]
+shape = SubResource("CircleShape2D_1v6kp")
+collision_mask = 65632
+
+[node name="Line2D" type="Line2D" parent="Ability" unique_id=1066124658]
+position = Vector2(-557, -450)
+points = PackedVector2Array(0, 100, 0, 0)
+default_color = Color(0, 0.7166667, 1, 1)
+
+[node name="ContactDamager" type="Node" parent="." unique_id=641726657 node_paths=PackedStringArray("ball")]
+script = ExtResource("2_lywcw")
+ball = NodePath("..")
+contact_damage = 3.0
+knockback = 35.0
+self_knockback = 25.0
+
+[node name="KordellScript" type="Node" parent="." unique_id=138770294]
+script = ExtResource("3_3evwq")
+
+[node name="AfterImagerSB" parent="KordellScript" unique_id=1340659784 node_paths=PackedStringArray("ball", "visual") instance=ExtResource("7_bfhx6")]
+unique_name_in_owner = true
+ball = NodePath("../..")
+visual = NodePath("../../Visuals")
+
+[node name="HitProcessor" type="Node" parent="." unique_id=521663310 node_paths=PackedStringArray("ball")]
+script = ExtResource("4_crux7")
+ball = NodePath("..")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("5_edwvq")]
+ball = NodePath("..")
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+texture = ExtResource("6_o0gxk")
+
+[node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
+texture = ExtResource("7_11fib")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+health_component = NodePath("../../HealthManager")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=154154748]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=287564671 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("10_nruud")
+hitprocessor = NodePath("../HitProcessor")
+max_health = 125.0
+
+[node name="MeterManager" type="Node" parent="." unique_id=1489338769]
+script = ExtResource("11_r7waw")
+
+[node name="StatsUI" type="Node" parent="." unique_id=725571851]
+
+[node name="BallStatDisplay" parent="StatsUI" unique_id=410816553 instance=ExtResource("12_n4d5s")]
+offset_left = -123.0
+offset_top = 126.0
+offset_right = -83.0
+offset_bottom = 166.0
+
+[node name="Folder" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(410816553, 624450934) index="0" unique_id=281327603]
+modulate = Color(0.09411765, 0.23529412, 0.41960785, 1)
+
+[node name="Name" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(410816553, 624450934) index="1" unique_id=1921250255]
+text = "BLUE BOLT KORDELL"
+label_settings = SubResource("LabelSettings_0mw0u")
+
+[node name="FolderDescription" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(410816553, 624450934) index="2" unique_id=579873522]
+modulate = Color(0.09240001, 0.23436002, 0.42, 1)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(410816553, 624450934) index="3" unique_id=794553254]
+text = "Reaching never before seen speeds, every dodge from the                     unleashes a supercharged shockwave!
+"
+label_settings = SubResource("LabelSettings_0mw0u")
+
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
+text = "Suited up to dish out one last race."
+
+[node name="DescName" type="Label" parent="StatsUI/BallStatDisplay/Box/DescriptionBox" parent_id_path=PackedInt32Array(410816553, 624450934) index="4" unique_id=515292199]
+unique_name_in_owner = true
+light_mask = 32768
+layout_mode = 0
+offset_left = 99.0
+offset_top = 255.0
+offset_right = 323.0
+offset_bottom = 297.0
+offset_transform_enabled = true
+text = "BLUE BOLT"
+label_settings = SubResource("LabelSettings_1440u")
+autowrap_mode = 3
+
+[node name="BBBack" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(410816553, 846234039) index="0" unique_id=170438548]
+modulate = Color(0.06619002, 0.16621852, 0.28470382, 1)
+
+[node name="HealthChaser" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar" parent_id_path=PackedInt32Array(410816553, 634706039) index="0" unique_id=656825114]
+tint_under = Color(0.05953142, 0.099758305, 0.14416724, 1)
+tint_progress = Color(0.19782245, 0.64199686, 0.859007, 1)
+
+[node name="Healthbar" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar" parent_id_path=PackedInt32Array(410816553, 634706039) index="4" unique_id=1875357996]
+tint_progress = Color(0.12941177, 0.36862746, 0.8117647, 1)
+
+[node name="Icon" parent="StatsUI/BallStatDisplay/Box/BattleBar" parent_id_path=PackedInt32Array(410816553, 846234039) index="3" unique_id=1728433949]
+texture = ExtResource("6_o0gxk")
+
+[node name="SPLASHART" parent="StatsUI/BallStatDisplay/VsSplash" parent_id_path=PackedInt32Array(410816553, 2023632038) index="0" unique_id=2081690940 node_paths=PackedStringArray("splasharts")]
+offset_left = 1345.0
+offset_top = 210.0
+offset_right = 1345.0
+offset_bottom = 210.0
+name_sound = ExtResource("13_j7ksw")
+name_text = "Kordell★"
+splasharts = {
+"Default": NodePath("TextureRect")
+}
+
+[node name="TextureRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART" index="0" unique_id=1997730014]
+offset_left = -484.0
+offset_top = -397.0
+offset_right = 516.0
+offset_bottom = 1003.0
+texture = null
+
+[node name="SpecialVS" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect" index="0" unique_id=2064926473 instance=ExtResource("16_l3rcw")]
+layout_mode = 0
+
+[node name="SuperFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="1" unique_id=1609705451]
+offset_left = -12.0
+offset_top = 68.0
+offset_right = 1445.0
+offset_bottom = 2088.4111
+texture = ExtResource("12_62ug6")
+
+[node name="RemoteTransform2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/SuperFormRect" index="1" unique_id=140278074]
+position = Vector2(499, 703.41113)
+
+[node name="DefaultFormRect" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="2" unique_id=1574032586]
+offset_left = 7.0
+offset_top = 131.0
+offset_right = 1087.0
+offset_bottom = 1619.0
+texture = ExtResource("18_y3bub")
+
+[node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="3" unique_id=561303567]
+position = Vector2(487, 771.41113)
+texture = ExtResource("12_62ug6")
+
+[node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(410816553, 1935891313) index="0" unique_id=858608945]
+modulate = Color(0.18056418, 0.23607975, 0.8476134, 1)
+grid_value = Vector2(-0.0068965517, 0.9862069)
+
+[node name="StarPoint" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(410816553, 1935891313) index="5" unique_id=2127130666]
+offset_left = -1.0
+offset_top = 143.0
+offset_right = 39.0
+offset_bottom = 183.0
+grid_value = Vector2(-0.0068965517, 0.9862069)
+
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(410816553, 347726285) index="1" unique_id=316822069]
+modulate = Color(0.007843138, 0.38039216, 0.9098039, 1)
+text = "\"Phew! Another Day Saved , another life changed!\""
+
+[node name="Aggressive" parent="." unique_id=1980691133 node_paths=PackedStringArray("ball") instance=ExtResource("16_im50g")]
+ball = NodePath("..")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals"]
+[editable path="StatsUI/BallStatDisplay"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS"]
+[editable path="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cj1r5h66i6jx3"]
 
 [ext_resource type="Script" uid="uid://ctmonysa1h70t" path="res://GameStuff/main_ffa.gd" id="1_knffn"]
-[ext_resource type="PackedScene" uid="uid://7u2bgsyl5c52" path="res://Balls/Fighters/Vee/ball_vee.tscn" id="2_g2ac4"]
+[ext_resource type="PackedScene" uid="uid://bbksgp84t2x71" path="res://Balls/Fighters/Mandalyn/ball_mandalyn.tscn" id="2_rsqdb"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_knffn"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="5_gm154"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="6_0kwm5"]
@@ -18,7 +18,9 @@
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="12_fugnb"]
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="13_wrwy6"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://GameStuff/crit_effect.tscn" id="15_u15jl"]
+[ext_resource type="PackedScene" uid="uid://ptcircgnl36g" path="res://GameStuff/best_of_tracker.tscn" id="16_y40ek"]
 [ext_resource type="PackedScene" uid="uid://8g8eli0h57ig" path="res://GameStuff/VSFFA.tscn" id="17_coeju"]
+[ext_resource type="FontFile" uid="uid://cx73pa2hqwjkg" path="res://Assets/ua-cadet.ttf" id="17_rsqdb"]
 [ext_resource type="PackedScene" uid="uid://boqyjy5wlfsgt" path="res://GameStuff/healthpack.tscn" id="22_y40ek"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
@@ -47,12 +49,109 @@ size = Vector2(2180, 241.99992)
 font_size = 80
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="Animation" id="Animation_yoaeh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.6, 0.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-755, 228.99997)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:horizontal_alignment")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_nfg4c"]
+resource_name = "move"
+length = 1.1333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 0.73333335),
+"transitions": PackedFloat32Array(1, 0.27739263, 1),
+"update": 0,
+"values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(0.25, 0.25)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2995288, 0.73333335, 0.73378694, 1),
+"transitions": PackedFloat32Array(1, 0.26794326, 1, 0.32987693, 1),
+"update": 0,
+"values": [Vector2(-755, 228.99997), Vector2(-755, 228.99997), Vector2(-755, 1519), Vector2(-1120, -500), Vector2(-1120, -168)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = false
+tracks/2/path = NodePath(".:size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1500, 350)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:horizontal_alignment")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.65495175, 0.73333335),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, 1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_coeju"]
+_data = {
+&"RESET": SubResource("Animation_yoaeh"),
+&"move": SubResource("Animation_nfg4c")
+}
+
 [node name="MainFFA" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_knffn")
-ball3_res = ExtResource("2_g2ac4")
-ball4_res = ExtResource("2_g2ac4")
-ball1_res = ExtResource("2_g2ac4")
-ball2_res = ExtResource("2_g2ac4")
+ball3_res = ExtResource("2_rsqdb")
+ball4_res = ExtResource("2_rsqdb")
+ball1_res = ExtResource("2_rsqdb")
+ball2_res = ExtResource("2_rsqdb")
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=1564526608]
 script = ExtResource("6_coeju")
@@ -295,6 +394,33 @@ vertical_alignment = 1
 script = ExtResource("10_hx6af")
 metadata/_edit_use_anchors_ = true
 
+[node name="BestOfTracker" parent="Arena" unique_id=1419738436 node_paths=PackedStringArray("scene") instance=ExtResource("16_y40ek")]
+offset_top = -577.0
+offset_bottom = -537.0
+scene = NodePath("../..")
+metadata/_edit_use_anchors_ = true
+
+[node name="Round" type="RichTextLabel" parent="Arena/BestOfTracker" unique_id=1810113842]
+layout_mode = 0
+offset_left = -755.0
+offset_top = 228.99997
+offset_right = 745.0
+offset_bottom = 578.99994
+scale = Vector2(0.6, 0.6)
+pivot_offset = Vector2(750, 175)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 64
+theme_override_fonts/normal_font = ExtResource("17_rsqdb")
+theme_override_font_sizes/normal_font_size = 240
+bbcode_enabled = true
+text = "round x"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Arena/BestOfTracker/Round" unique_id=1810008124]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_coeju")
+
 [node name="Spawnpos1" type="Marker2D" parent="." unique_id=1824530167]
 position = Vector2(318, 211.5)
 
@@ -308,7 +434,6 @@ position = Vector2(982, 211.5)
 position = Vector2(982, 786.5)
 
 [node name="VS" parent="." unique_id=1969733390 instance=ExtResource("17_coeju")]
-visible = false
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=337822616]
 z_index = 12
@@ -350,3 +475,4 @@ position = Vector2(650, 499)
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]
 
 [editable path="Arena/SummerBackground"]
+[editable path="Arena/BestOfTracker"]

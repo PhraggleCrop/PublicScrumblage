@@ -3,9 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://dykgun60u01lc" path="res://GameStuff/main.gd" id="1_efxa6"]
 [ext_resource type="Script" uid="uid://5btu2l4gh0i4" path="res://GameStuff/deleter.gd" id="1_kek77"]
-[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_dnuga"]
-[ext_resource type="PackedScene" uid="uid://04trgdyixemq" path="res://Balls/Fighters/01/ball_01.tscn" id="3_ejy2k"]
+[ext_resource type="PackedScene" uid="uid://cu4laqyyr3nqr" path="res://Balls/Fighters/Hiro/ball_hiro.tscn" id="2_nfg4c"]
 [ext_resource type="Script" uid="uid://cyrgalcbxrwvg" path="res://GameStuff/game_TIMER.gd" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://doy2a3aleawho" path="res://Balls/Fighters/T7/ball_t7.tscn" id="3_yoaeh"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="4_0xn6e"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_074og"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="4_ejy2k"]
@@ -13,7 +13,11 @@
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://dg2dcbdi6lnbm" path="res://GameStuff/scoreboard.tscn" id="7_074og"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://ptcircgnl36g" path="res://GameStuff/best_of_tracker.tscn" id="9_71ae0"]
+[ext_resource type="FontFile" uid="uid://cx73pa2hqwjkg" path="res://Assets/ua-cadet.ttf" id="9_nfg4c"]
 [ext_resource type="Script" uid="uid://btlo75r35b4an" path="res://GameStuff/arena.gd" id="10_dnuga"]
+[ext_resource type="Texture2D" uid="uid://d056ngjy56rf3" path="res://GameStuff/Halloween_Assets/Halloween.png" id="13_0akiv"]
+[ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="13_71ae0"]
 [ext_resource type="PackedScene" uid="uid://ck71cia82gqol" path="res://GameStuff/summer_background.tscn" id="13_es2f0"]
 [ext_resource type="Script" uid="uid://p0qhuthurwbg" path="res://GameStuff/remote_transformer.gd" id="14_es2f0"]
 [ext_resource type="PackedScene" uid="uid://g0mkg3jdl6rv" path="res://GameStuff/VSSolo.tscn" id="15_82xsv"]
@@ -22,6 +26,104 @@
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="17_074og"]
 [ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="21_es2f0"]
 [ext_resource type="PackedScene" uid="uid://dlnql71mqkyge" path="res://GameStuff/logo.tscn" id="22_dnuga"]
+[ext_resource type="PackedScene" uid="uid://be65muxp33jf7" path="res://GameStuff/Halloween_Assets/special.tscn" id="24_uhj3k"]
+
+[sub_resource type="Animation" id="Animation_yoaeh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.6, 0.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-755, 228.99997)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:horizontal_alignment")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_nfg4c"]
+resource_name = "move"
+length = 1.1333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 0.73333335),
+"transitions": PackedFloat32Array(1, 0.27739263, 1),
+"update": 0,
+"values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(0.25, 0.25)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2995288, 0.73333335, 0.73378694, 1),
+"transitions": PackedFloat32Array(1, 0.26794326, 1, 0.32987693, 1),
+"update": 0,
+"values": [Vector2(-755, 228.99997), Vector2(-755, 228.99997), Vector2(-755, 1519), Vector2(-1120, -500), Vector2(-1120, -168)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = false
+tracks/2/path = NodePath(".:size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1500, 350)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:horizontal_alignment")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.65495175, 0.73333335),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, 1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yoaeh"]
+_data = {
+&"RESET": SubResource("Animation_yoaeh"),
+&"move": SubResource("Animation_nfg4c")
+}
 
 [sub_resource type="LabelSettings" id="LabelSettings_7mycd"]
 font_size = 84
@@ -101,8 +203,9 @@ _data = {
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_efxa6")
-ball1_res = ExtResource("2_dnuga")
-ball2_res = ExtResource("3_ejy2k")
+best_of = 3
+ball1_res = ExtResource("2_nfg4c")
+ball2_res = ExtResource("3_yoaeh")
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=174541411]
 script = ExtResource("4_0xn6e")
@@ -132,6 +235,32 @@ scale = Vector2(-1, 1)
 [node name="Arena" type="Node2D" parent="." unique_id=1622911532]
 position = Vector2(650, 650)
 script = ExtResource("10_dnuga")
+
+[node name="BestOfTracker" parent="Arena" unique_id=1419738436 node_paths=PackedStringArray("scene") instance=ExtResource("9_71ae0")]
+offset_top = -577.0
+offset_bottom = -537.0
+scene = NodePath("../..")
+
+[node name="Round" type="RichTextLabel" parent="Arena/BestOfTracker" unique_id=1087981737]
+layout_mode = 0
+offset_left = -755.0
+offset_top = 228.99997
+offset_right = 745.0
+offset_bottom = 578.99994
+scale = Vector2(0.6, 0.6)
+pivot_offset = Vector2(750, 175)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 64
+theme_override_fonts/normal_font = ExtResource("9_nfg4c")
+theme_override_font_sizes/normal_font_size = 240
+bbcode_enabled = true
+text = "round x"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Arena/BestOfTracker/Round" unique_id=913961051]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_yoaeh")
 
 [node name="Background" type="ColorRect" parent="Arena" unique_id=285512867]
 light_mask = 0
@@ -181,7 +310,19 @@ offset_right = 560.0
 offset_bottom = 178.0
 texture = ExtResource("1_4c57u")
 
-[node name="SummerBackground" parent="Arena" unique_id=1390674956 instance=ExtResource("13_es2f0")]
+[node name="HalloweenBackground3" type="TextureRect" parent="Arena" unique_id=657588932]
+visible = false
+light_mask = 32
+z_index = -5
+offset_left = -560.0
+offset_top = -525.0
+offset_right = 560.0
+offset_bottom = 178.0
+texture = ExtResource("13_0akiv")
+script = ExtResource("13_71ae0")
+skin_name = "Halloween"
+
+[node name="SummerBackground" parent="Arena" unique_id=44359202 instance=ExtResource("13_es2f0")]
 visible = false
 clip_children = 2
 offset_left = -560.0
@@ -293,9 +434,7 @@ position = Vector2(953, 576)
 [node name="VS" parent="." unique_id=1286987048 instance=ExtResource("15_82xsv")]
 visible = false
 
-[node name="Winner" parent="." unique_id=219818636 instance=ExtResource("16_82xsv")]
-offset_top = 697.0
-offset_bottom = 851.0
+[node name="Winner" parent="." unique_id=271725556 instance=ExtResource("16_82xsv")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=337822616]
 z_index = 12
@@ -345,9 +484,12 @@ position = Vector2(-402, 184)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("21_es2f0")
 
+[node name="Special" parent="." unique_id=1280914568 instance=ExtResource("24_uhj3k")]
+
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]
 
+[editable path="Arena/BestOfTracker"]
 [editable path="Arena/Scoreboard"]
 [editable path="Arena/SummerBackground"]
 [editable path="VS"]

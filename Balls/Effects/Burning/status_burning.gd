@@ -32,6 +32,7 @@ func set_source(source):
 func explode():
 	if exploded:
 		return
+	if !is_instance_valid(baller):return
 	exploded=true
 	explosion.global_position=baller.global_position
 	explosion.visible=true

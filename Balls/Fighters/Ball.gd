@@ -213,6 +213,7 @@ var reviving=false
 signal knocked_down
 
 func revive_sequence():
+	StatusEffectManager.clear_effects_from(self)
 	knocked_down.emit()
 	stat_controller.set_base_stat("Global.Enabled",false)
 	reviving=true
@@ -284,6 +285,8 @@ func get_value_scale():
 
 var time_spawned=0
 func _ready():
+	if is_in_group("Super"):
+		skin = "Default"
 	time_spawned=Time.get_ticks_msec()
 	max_contacts_reported=10
 	stat_controller.set_base_stat("Ball.collision_disabled",collision.disabled)
@@ -408,12 +411,18 @@ func add_velocity(val):
 
 signal revive
 func revive_function():
-	stat_controller.set_base_stat("HealthManager.health",stat_controller.get_stat("HealthManager.max_health"))
+	stat_controller.remove_modifier("STUNNED")
+	StatusEffectManager.clear_effects_from(self)
+	var amt=stat_controller.get_stat("HealthManager.max_health")
+	if Global.GAME_MODES.DUO:
+		amt*=0.25
+	stat_controller.set_base_stat("HealthManager.health",amt)
 	reviving=false
-	stat_controller.set_base_stat("Global.Enabled",true)
 	EventManager.log_revived(self)
 	revive.emit()
 	SoundQueue.play("res://Sounds/power-up_F_major.wav")
+	await get_tree().process_frame
+	stat_controller.set_base_stat("Global.Enabled",true)
 
 ## Function called every physics frame
 ## Uses normalizer rate to make the physics velocity match velocity variable

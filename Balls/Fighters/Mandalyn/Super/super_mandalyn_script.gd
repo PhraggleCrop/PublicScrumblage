@@ -66,5 +66,5 @@ func update_scale():
 	fist_ball.stat_controller.set_base_stat("HitboxDamager.damage",min(max(int(stacks),1),10))
 	fist_ball.stat_controller.set_base_stat("HitboxDamager.knockback",300+stacks*15)
 	fist_ball.stat_controller.set_base_stat("Ball.velocity",900-min(0,400*pow(max(0,stacks-10.0)/10.0,1.5)))
-	print(900-min(350,200*pow((stacks-10.0)/10.0,2)))
-	print(stacks)
+	#print(900-min(350,200*pow((stacks-10.0)/10.0,2)))
+	#print(stacks)

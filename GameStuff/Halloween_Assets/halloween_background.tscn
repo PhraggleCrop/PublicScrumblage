@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cmnd5u8qapp2m"]
+
+[ext_resource type="Texture2D" uid="uid://cc4njb44pb6rx" path="res://GameStuff/Halloween_Assets/Halloween2.png" id="1_tdwtx"]
+[ext_resource type="Script" uid="uid://bxfs5y2lbavma" path="res://GameStuff/generic_skin_hider.gd" id="2_fg86n"]
+[ext_resource type="Texture2D" uid="uid://bdvptk7kwo68b" path="res://GameStuff/Halloween_Assets/BatSprites.png" id="3_4be4w"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3xd07"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_jq8tk"]
+_limits = [0.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 94.33963), 0.0, 0.0, 0, 0, Vector2(0.07801418, 1.886795), 0.0, 0.0, 0, 0, Vector2(0.21985814, 0), 0.0, 0.0, 0, 0, Vector2(0.28368792, 96.226425), 0.0, 0.0, 0, 0, Vector2(0.3652482, 0), 0.0, 0.0, 0, 0, Vector2(0.5460993, 0), 0.0, 0.0, 0, 0, Vector2(0.5886525, 96.226425), 0.0, 0.0, 0, 0, Vector2(0.6631205, 0), 0.0, 0.0, 0, 0, Vector2(0.79078007, 0), 0.0, 0.0, 0, 0, Vector2(0.83333325, 98.11322), 0.0, 0.0, 0, 0, Vector2(0.9184396, 0), 0.0, 0.0, 0, 0, Vector2(0.97163117, 107.54718), 0.0, 0.0, 0, 0]
+point_count = 12
+
+[node name="SummerBackground" type="TextureRect" unique_id=1390674956]
+light_mask = 32
+z_index = -5
+offset_left = 40.0
+offset_top = 109.92363
+offset_right = 1160.0
+offset_bottom = 812.92365
+texture = ExtResource("1_tdwtx")
+script = ExtResource("2_fg86n")
+
+[node name="Bats" type="CPUParticles2D" parent="." unique_id=214396129]
+material = SubResource("CanvasItemMaterial_3xd07")
+position = Vector2(265, 733.07635)
+emitting = false
+texture = ExtResource("3_4be4w")
+lifetime = 2.0
+one_shot = true
+explosiveness = 0.53
+emission_shape = 3
+emission_rect_extents = Vector2(238, 4)
+gravity = Vector2(0, -980)
+initial_velocity_max = 668.92
+scale_amount_min = 0.5
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_speed_curve = SubResource("Curve_jq8tk")

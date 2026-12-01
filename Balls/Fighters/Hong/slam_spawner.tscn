@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bj7ddxp1ob15e"]
+
+[ext_resource type="Script" uid="uid://dujmcqdd7rp5i" path="res://Balls/Fighters/Hong/slam_spawner.gd" id="1_vmcwh"]
+
+[node name="SlamSpawner" type="Node2D" unique_id=723921729]
+script = ExtResource("1_vmcwh")

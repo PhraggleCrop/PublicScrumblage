@@ -11,6 +11,13 @@ func _ready():
 	ball.bounce.connect(shake)
 	update_scale()
 	
+	##EventManager.won.connect(like_whatsapp_beta)
+
+##func like_whatsapp_beta():
+	##if ball.skin == "Filler":
+		##await delay(0.1)
+		##MusicManager.play_music(load("res://Balls/Fighters/Beta/Filler/like_whatsapp_beta.mp3"), 0.5, false, 0.5)
+
 func shake():
 	if active==false:
 		return
@@ -27,14 +34,12 @@ func hit_process(data):
 		update_scale()
 		
 var beta_scale = 1.3
-var scl=0.4
+var scl=0.3
 func update_scale():
 	
-	sc.set_base_stat("HitProcessor.damage_scale", 1.0-0.5*scaler())
-	sc.set_base_stat("Ball.ball_scale",(beta_scale+scl*scaler()))
-	
 	aggressive.effect_offset=80*(1+scl*scaler())
-	bonus_damage = 1 * scaler()
+	#bonus_damage = 1 * scaler()
+	
 	#sc.set_base_stat("HitProcessor.damage_scale",1.0-0.3*scaler())
 	#$"../StatsUI/BallStatDisplay/Box/BattleBar/DMGREDUCE".text="RESISTANCE: "+str(  int((0.3*scaler())*100)  ) + "%"
 
@@ -42,7 +47,7 @@ func update_scale():
 		sc.set_base_stat("HitboxDamager.damage",ability_damage)
 	else:
 		var dmg_add=3.0
-		sc.set_base_stat("HitboxDamager.damage",base_damage + bonus_damage)
+		sc.set_base_stat("HitboxDamager.damage",base_damage)
 		
 
 var base_damage = 2
@@ -66,10 +71,11 @@ func ability():
 		sc.set_base_stat("ContactDamage.enabled",true)
 		
 		sc.set_base_stat("Ball.mass",9)
+		sc.set_base_stat("ClashBouncer.projectile_deflecter",true)
 		sc.set_base_stat("ClashBouncer.cleave",true)
 		sc.set_base_stat("Rotater.rotation_rate",10)
 		sc.set_base_stat("Rotater.bounce_spin_boost",0.0)
-		sc.set_base_stat("Ball.velocity",750)
+		sc.set_base_stat("Ball.velocity",600)
 		sc.set_base_stat("HitboxDamager.crit_chance",0.25)
 		sc.set_base_stat("Ball.self_knockback",0.0)
 		sc.set_base_stat("HitboxDamager.knockback",10.0)
@@ -86,6 +92,7 @@ func ability_end():
 		#ball.set_collision_layer_value(1,false)
 		ball.bouncable=true
 	default.set_visual("Default")
+	sc.set_base_stat("ClashBouncer.projectile_deflecter",false)
 	ball.bounce_sfx="res://Sounds/chopwoodz-bounce.wav"
 	sc.set_base_stat("ContactDamage.enabled",false)
 	sc.set_base_stat("Ball.mass",3)
@@ -103,20 +110,29 @@ func ability_end():
 	sc.set_base_stat("Mood.disabled",false)
 	sc.set_base_stat("ClashBouncer.disable",false)
 
-var lose_meter_rate=12.5
-var gain_meter_rate=4
+var lose_meter_rate=15
+var gain_meter_rate=4.75
 func _physics_process(delta):
 	if HitstopManager.hitstopped:
 		return
+	var target_scale = beta_scale+scl*scaler()
+	var target_resist = 1.0-0.5*scaler()
 	if active:
+		target_scale = beta_scale+scl+0.1
+		target_resist = 0.5
+		
 		meter_manager.lose_meter(lose_meter_rate*delta)
 		update_scale()
 		if meter_manager.meter==0.0:
 			ability_end()
 		
-	if active==false:
+	else:
 		meter_manager.gain_meter(gain_meter_rate*delta)
 		update_scale()
 	
 	if meter_manager.is_full():
 		ability()
+	
+	sc.set_base_stat("HitProcessor.damage_scale", lerpf(sc.get_stat("HitProcessor.damage_scale"),target_resist,delta*2))
+	sc.set_base_stat("Ball.ball_scale",(lerpf(sc.get_stat("Ball.ball_scale"),target_scale,delta*2)))
+	

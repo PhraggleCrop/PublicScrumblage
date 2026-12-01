@@ -44,4 +44,4 @@ func shoot():
 	newb.global_position=$"../Rotater/WeaponVisual".global_position
 	
 	
-	newb.set_velocity(dir*1950)
+	newb.set_velocity(dir*3050)

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cgo4d7cvd3ok3"]
+
+[ext_resource type="Texture2D" uid="uid://c8muy67ydmx6i" path="res://Balls/Fighters/Somnia/sup_form/scrumblage_poof.png" id="1_wew2k"]
+[ext_resource type="Script" uid="uid://b30wm6f028csk" path="res://Particle FX/ParticleScriptSimple.gd" id="2_3ahhv"]
+
+[sub_resource type="Curve" id="Curve_e8c5n"]
+_data = [Vector2(0, 0.59285706), 0.0, 3.5038955, 0, 0, Vector2(0.3697183, 1), 0.0, 0.0, 0, 0, Vector2(0.9330986, 0), 0.1789917, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_vnn0b"]
+curve = SubResource("Curve_e8c5n")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yeiif"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 48.48
+angle_min = -14.9999895
+angle_max = 15.0000105
+gravity = Vector3(0, -98, 0)
+scale_min = 0.39999998
+scale_max = 0.75
+scale_curve = SubResource("CurveTexture_vnn0b")
+
+[node name="SomniPoof" type="GPUParticles2D" unique_id=1866150080]
+emitting = false
+texture = ExtResource("1_wew2k")
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.65
+process_material = SubResource("ParticleProcessMaterial_yeiif")
+
+[node name="Node" type="Node" parent="." unique_id=26204693]
+script = ExtResource("2_3ahhv")

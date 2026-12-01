@@ -1,0 +1,217 @@
+[gd_scene format=3 uid="uid://ckqacku653jlb"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_w67be"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="2_mumsu"]
+[ext_resource type="Script" uid="uid://cwleuawdjqkmf" path="res://Balls/Bosses/Catchan/catchan_missile.gd" id="2_oq8a1"]
+[ext_resource type="Texture2D" uid="uid://dcwa6hbalhv7u" path="res://Balls/Bosses/Catchan/catchanIMG/MISSILE2.png" id="3_oq8a1"]
+[ext_resource type="Texture2D" uid="uid://cd5i1k80jxpmp" path="res://Balls/Bosses/Catchan/catchanIMG/MISSILE1.png" id="4_8f2ma"]
+[ext_resource type="Texture2D" uid="uid://c6ajebdrit5hq" path="res://Balls/Bosses/Catchan/catchanIMG/flame.png" id="4_vtvxm"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="5_qb0r0"]
+[ext_resource type="Texture2D" uid="uid://0cw1de87qusl" path="res://Balls/Bosses/Catchan/catchanIMG/missile light.png" id="6_engt0"]
+[ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="6_g848r"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="7_ajf1i"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="8_8xldf"]
+[ext_resource type="Script" uid="uid://by7c4oifa333u" path="res://Balls/Components/clash_bouncer.gd" id="9_h228i"]
+[ext_resource type="Script" uid="uid://chi760q0gtbp7" path="res://Balls/Components/ball_movement_sync.gd" id="13_oq8a1"]
+[ext_resource type="Script" uid="uid://cuf3rfnp8u3ld" path="res://Balls/Bosses/Catchan/traildrawer.gd" id="14_8f2ma"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
+friction = 0.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_h16j1"]
+blend_mode = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
+radius = 31.016125
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d0mkl"]
+radius = 33.0
+
+[sub_resource type="Curve" id="Curve_1paqm"]
+_data = [Vector2(0, 1), 0.0, -2.3820217, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Animation" id="Animation_i7u6m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/Default/Default2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals/Flame:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.55, 0.55)]
+}
+
+[sub_resource type="Animation" id="Animation_yt57j"]
+resource_name = "blink"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/Default/Default2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.46666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals/Flame:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.36666667),
+"transitions": PackedFloat32Array(1.5, 1),
+"update": 0,
+"values": [Vector2(0.3, 0.3), Vector2(0.55, 0.55)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0hvkf"]
+_data = {
+&"RESET": SubResource("Animation_i7u6m"),
+&"blink": SubResource("Animation_yt57j")
+}
+
+[node name="CatchanMissile" type="RigidBody2D" unique_id=1936899489]
+z_index = -1
+collision_layer = 6
+physics_material_override = SubResource("PhysicsMaterial_d2ti1")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_w67be")
+ball_scale = 1.2
+groups = Array[String](["Projectile"])
+velocity = 1500.0
+bounce_speed_boost = 0.0
+ball_collide = false
+wall_collide = false
+
+[node name="BulletScript" type="Node" parent="." unique_id=12117130]
+script = ExtResource("2_oq8a1")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("2_mumsu")]
+z_index = 2
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321]
+visible = false
+scale = Vector2(0.3, 0.3)
+
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+rotation = 1.5707964
+texture = ExtResource("3_oq8a1")
+
+[node name="Default2" type="Sprite2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1031394968]
+rotation = 1.5707964
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("4_8f2ma")
+
+[node name="Glow" type="Sprite2D" parent="Visuals/Default/Default2" unique_id=1557802247]
+material = SubResource("CanvasItemMaterial_h16j1")
+position = Vector2(-3.2584844e-06, -74.54545)
+scale = Vector2(0.6999999, 0.6999999)
+texture = ExtResource("6_engt0")
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732]
+visible = false
+
+[node name="Flame" type="Sprite2D" parent="Visuals" unique_id=1320256230]
+position = Vector2(-41, -1)
+rotation = 1.5707964
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("4_vtvxm")
+offset = Vector2(0, 50)
+
+[node name="BallMovementSync" type="Node" parent="Visuals" unique_id=602589417 node_paths=PackedStringArray("ball")]
+script = ExtResource("13_oq8a1")
+ball = NodePath("../..")
+
+[node name="HitProcessor" type="Node" parent="." unique_id=1927716163 node_paths=PackedStringArray("ball")]
+script = ExtResource("5_qb0r0")
+ball = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968843281]
+shape = SubResource("CircleShape2D_75wk7")
+
+[node name="Scaler" type="Node2D" parent="." unique_id=81419993 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_g848r")
+ball = NodePath("..")
+
+[node name="BulletHitbox" parent="Scaler" unique_id=2019990350 node_paths=PackedStringArray("ball") instance=ExtResource("7_ajf1i")]
+collision_layer = 2
+collision_mask = 64
+ball = NodePath("../..")
+
+[node name="FireballHitProjectile" type="Node" parent="Scaler/BulletHitbox" unique_id=758908638 node_paths=PackedStringArray("ball")]
+script = ExtResource("8_8xldf")
+ball = NodePath("../../..")
+id = "CatchanMissile"
+damage = 1.5
+self_knockback = 0.0
+crit_chance = 0.0
+hitstop_scale = 0.05
+stat_name = "CatchanMissile"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scaler/BulletHitbox" unique_id=806267003]
+shape = SubResource("CircleShape2D_d0mkl")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="ClashBouncer" type="Node" parent="Scaler/BulletHitbox" unique_id=968759462 node_paths=PackedStringArray("ball")]
+script = ExtResource("9_h228i")
+ball = NodePath("../../..")
+ignorable = true
+
+[node name="Marker" type="Marker2D" parent="." unique_id=1026610517]
+
+[node name="Node" type="Node" parent="." unique_id=299027933]
+
+[node name="Trail" type="Line2D" parent="Node" unique_id=1770877874 node_paths=PackedStringArray("target")]
+z_index = -5
+width = 40.0
+width_curve = SubResource("Curve_1paqm")
+default_color = Color(1, 0.20784314, 0.6039216, 1)
+script = ExtResource("14_8f2ma")
+target = NodePath("../../Marker")
+MAX_LENGTH = 20
+
+[node name="Blinky" type="AnimationPlayer" parent="." unique_id=895077291]
+libraries/ = SubResource("AnimationLibrary_0hvkf")
+autoplay = &"blink"
+speed_scale = 2.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="Scaler/BulletHitbox" to="Scaler/BulletHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="Scaler/BulletHitbox" to="Scaler/BulletHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Scaler/BulletHitbox" to="Scaler/BulletHitbox" method="_on_body_exited"]
+
+[editable path="Visuals"]

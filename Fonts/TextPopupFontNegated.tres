@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://cxwjy5xxpkhfc"]
+
+[resource]
+font_size = 50
+font_color = Color(0.11119685, 0.11119685, 0.11119681, 1)
+stacked_outline_count = 2
+stacked_outline_0/size = 3
+stacked_outline_0/color = Color(0.10980392, 0.10980392, 0.10980392, 1)
+stacked_outline_1/size = 6
+stacked_outline_1/color = Color(1, 1, 1, 1)

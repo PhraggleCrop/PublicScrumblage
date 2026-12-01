@@ -54,7 +54,7 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_duo83"]
 radius = 82.29824
 
-[node name="SuperMandalynBall" type="RigidBody2D" unique_id=220243503]
+[node name="SuperMandalynBall" type="RigidBody2D" unique_id=220243503 groups=["Super"]]
 collision_layer = 112
 collision_mask = 17
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")
@@ -67,6 +67,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_u1uqk")
+groups = Array[String](["Main", "Super"])
 
 [node name="SuperMandalynScript" type="Node" parent="." unique_id=1366621914]
 script = ExtResource("2_r26p2")
@@ -145,6 +146,7 @@ ball = NodePath("../..")
 position = Vector2(74.08001, 0)
 collision_mask = 32
 ball = NodePath("../../..")
+tick_wait = 0.5
 
 [node name="WeaponVisual" type="Node2D" parent="Rotater/WeaponHolder/WeaponHitbox" unique_id=912902566]
 
@@ -258,6 +260,15 @@ offset_left = 604.0
 offset_top = 330.0
 offset_right = 604.0
 offset_bottom = 330.0
+
+[node name="WhiteFlash" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/SuperFormRect" parent_id_path=PackedInt32Array(1609705451, 1609705451) index="0" unique_id=594661801]
+visible = false
+
+[node name="RemoteTransform2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS/SuperFormRect" parent_id_path=PackedInt32Array(1609705451, 1609705451) index="1" unique_id=140278074]
+position = Vector2(728, 1006.41113)
+
+[node name="CPUParticles2D" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/TextureRect/SpecialVS" index="3" unique_id=561303567]
+position = Vector2(-84, 577)
 
 [node name="Chart" parent="StatsUI/BallStatDisplay/VsSplash/SPLASHART/AlignmentChart" parent_id_path=PackedInt32Array(1981925345, 1935891313) index="0" unique_id=858608945]
 modulate = Color(0.89733064, 0.8273311, 0.064336866, 1)

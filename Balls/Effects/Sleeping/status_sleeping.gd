@@ -2,7 +2,7 @@ extends StatusEffect
 var delay=1.0
 
 @export var gpu_particles_2d:GPUParticles2D
-
+var saved_vel=0
 func damage_check(data:Dictionary):
 	var victim=data["VICTIM"]
 	var dmg=data["DAMAGE"]
@@ -23,6 +23,7 @@ func check_apply(ball)->bool:
 
 func set_target(ball,value,data):
 	super(ball,value,data)
+	saved_vel = baller.stat_controller.get_stat("Rotater.angular_velocity")
 	EventManager._successfully_damaged_.connect(damage_check)
 	set_counter(value)
 	baller=ball
@@ -63,6 +64,7 @@ func wakeup():
 		return
 	if is_instance_valid(baller):
 		baller.stat_controller.remove_modifier("SLEEPING")
+		baller.stat_controller.set_base_stat("Rotater.angular_velocity",saved_vel)
 	queue_free()
 	
 var done=false

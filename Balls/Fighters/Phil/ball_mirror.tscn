@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://dwswik4fdmrat"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_lx858"]
+[ext_resource type="Script" uid="uid://4tjcbhxtonai" path="res://Balls/Fighters/Phil/phil_mirror_script.gd" id="2_bevgd"]
+[ext_resource type="Script" uid="uid://dyan8qtqdkxmx" path="res://Balls/Effects/Orbiter.gd" id="3_7bqp5"]
+[ext_resource type="Script" uid="uid://dtuxvqxjontcy" path="res://Balls/Components/contact_damager.gd" id="5_w5gnr"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_4hkw6"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="6_bevgd"]
+[ext_resource type="Texture2D" uid="uid://bocws7v4hy0xc" path="res://Balls/Fighters/Phil/whitemirror.png" id="7_y2qjc"]
+[ext_resource type="Texture2D" uid="uid://d2vn1akgvo2y5" path="res://Balls/Fighters/Phil/summervoidbarrier.png" id="9_3xm3t"]
+[ext_resource type="LabelSettings" uid="uid://bqldsemudjwcs" path="res://Fonts/OutlineInvertFont.tres" id="9_bevgd"]
+[ext_resource type="Texture2D" uid="uid://bj10woy1yqsh3" path="res://Balls/Fighters/Phil/PhilMirror.png" id="9_y2qjc"]
+[ext_resource type="Texture2D" uid="uid://cjt2xtuve5djv" path="res://Balls/Fighters/Phil/Halloween/halloweenvoidbarrier.png" id="10_3xm3t"]
+[ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="11_6bqbs"]
+[ext_resource type="Texture2D" uid="uid://dcnflxv6agcxb" path="res://Balls/Fighters/Phil/Sketch/Mirror.png" id="11_g4477"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bevgd"]
+radius = 51.088158
+
+[node name="PhilMirrorBall" type="RigidBody2D" unique_id=1403036725]
+collision_layer = 112
+collision_mask = 17
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+linear_damp = 0.5
+angular_damp_mode = 1
+script = ExtResource("1_lx858")
+groups = Array[String](["Mirror", "AntiStatus"])
+velocity = 0.01
+
+[node name="PhilMirrorScript" type="Node" parent="." unique_id=815719418]
+script = ExtResource("2_bevgd")
+
+[node name="ShieldOrbiter" type="Node2D" parent="." unique_id=1279070742]
+script = ExtResource("3_7bqp5")
+orbit_radius = 160.0
+rotation_speed = 2.0
+
+[node name="ContactDamager" type="Node" parent="." unique_id=659901768 node_paths=PackedStringArray("ball")]
+script = ExtResource("5_w5gnr")
+ball = NodePath("..")
+id = "Contact"
+knockback = 35.0
+self_knockback = 25.0
+
+[node name="HitProcessor" type="Node" parent="." unique_id=547083850 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_4hkw6")
+ball = NodePath("..")
+crit_immune = true
+damage_cap = 1.0
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("6_bevgd")]
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("7_y2qjc")
+ball = NodePath("../..")
+
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+texture = ExtResource("9_y2qjc")
+dict_skin = Dictionary[String, Texture]({
+"Halloween": ExtResource("10_3xm3t"),
+"Sketch": ExtResource("11_g4477"),
+"Summer": ExtResource("9_3xm3t")
+})
+
+[node name="HealthLabel" parent="Visuals" index="4" unique_id=1931190732 node_paths=PackedStringArray("health_component")]
+offset_top = 26.0
+offset_bottom = 95.0
+label_settings = ExtResource("9_bevgd")
+health_component = NodePath("../../HealthManager")
+
+[node name="HealthManager" type="Node2D" parent="." unique_id=991021552 node_paths=PackedStringArray("hitprocessor")]
+script = ExtResource("11_6bqbs")
+hitprocessor = NodePath("../HitProcessor")
+max_health = 3.0
+
+[node name="ShieldOrbiter2" type="Node2D" parent="." unique_id=1972423396]
+script = ExtResource("3_7bqp5")
+orbit_radius = 160.0
+
+[node name="Icon" type="TextureRect" parent="." unique_id=621617056]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.75, 0.75)
+pivot_offset = Vector2(40, 40)
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2001604041]
+shape = SubResource("CircleShape2D_bevgd")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals"]

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c8fk1q8ciub8c"]
+
+[ext_resource type="Texture2D" uid="uid://us5tjinocfqw" path="res://Assets/Octogon.png" id="1_yebtt"]
+
+[sub_resource type="Curve" id="Curve_eo4jd"]
+_data = [Vector2(0.0023809522, 0.4371723), 0.0, 0.21422483, 0, 0, Vector2(0.31666663, 0.61745304), 1.7768372, 1.7768372, 0, 0, Vector2(0.45714283, 0.89886683), 0.8707915, 0.8707915, 0, 0, Vector2(0.9666666, 0.47674614), -3.4817312, -3.4817312, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Gradient" id="Gradient_jpon5"]
+offsets = PackedFloat32Array(0, 0.1873385, 0.4638243, 0.71705425, 0.874677, 0.95478034, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.607887, 0.6240697, 1, 1, 0.41512835, 0.7565056, 1, 0.91387993, 0.50339836, 0.83457667, 0.96182644, 0.7434339, 0.67809945, 0.9890924, 0.8862745, 0.90564775, 0.955085, 1, 0.6123904, 1, 1, 1, 0)
+
+[node name="CPUParticles2D" type="CPUParticles2D" unique_id=2073711723]
+process_mode = 1
+z_index = -1
+scale = Vector2(0.6, 0.6)
+emitting = false
+amount = 20
+texture = ExtResource("1_yebtt")
+lifetime = 0.3
+direction = Vector2(-1, 0)
+spread = 10.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 700.0
+initial_velocity_max = 1400.0
+angular_velocity_min = -300.0
+angular_velocity_max = 300.0
+scale_amount_min = 0.1
+scale_amount_max = 0.2
+scale_amount_curve = SubResource("Curve_eo4jd")
+color_ramp = SubResource("Gradient_jpon5")

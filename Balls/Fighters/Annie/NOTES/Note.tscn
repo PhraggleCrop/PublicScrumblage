@@ -1,0 +1,536 @@
+[gd_scene format=3 uid="uid://bil386dl0dvxo"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_ls6xt"]
+[ext_resource type="Texture2D" uid="uid://dfdsfb2guhnx2" path="res://Balls/Fighters/Annie/NOTES/particle2.png" id="2_qo4jv"]
+[ext_resource type="Texture2D" uid="uid://bd8bet4kfc31f" path="res://Balls/Fighters/Annie/NOTES/particle3.png" id="3_qm834"]
+[ext_resource type="Script" uid="uid://b28gm8hvscttw" path="res://Balls/Components/generic_cpu_particle_skin_swapper.gd" id="3_ymvi4"]
+[ext_resource type="Texture2D" uid="uid://8ibbqhwp0tkx" path="res://Balls/Fighters/Annie/HALLOWEEN/particle3_halloween.png" id="4_li7in"]
+[ext_resource type="Texture2D" uid="uid://62ly8a37x1j3" path="res://Balls/Fighters/Annie/NOTES/particle1.png" id="4_prhdj"]
+[ext_resource type="Texture2D" uid="uid://tdvgsv7ud0tb" path="res://Balls/Fighters/Annie/FILLER/particle3_Filler.png" id="5_iwhil"]
+[ext_resource type="Script" uid="uid://dojwd71lh75nh" path="res://Balls/Fighters/Annie/NOTES/Note_script.gd" id="5_q0kau"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="6_dveci"]
+[ext_resource type="PackedScene" uid="uid://slgqs2t3kpxh" path="res://Balls/Components/weapon_hitbox.tscn" id="7_3h8cn"]
+[ext_resource type="Script" uid="uid://dwigm6aau4fax" path="res://Balls/Components/scaler.gd" id="8_ls6xt"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="8_p42u0"]
+[ext_resource type="Script" uid="uid://pa65lb3d0lpg" path="res://Balls/Components/team_color.gd" id="9_i3w52"]
+[ext_resource type="Script" uid="uid://biq4p8hwljsx4" path="res://Balls/hitbox_damager.gd" id="11_gl1dj"]
+[ext_resource type="Texture2D" uid="uid://4to2chtdk7bt" path="res://Balls/Fighters/Annie/NOTES/musicnote1.png" id="12_qo4jv"]
+[ext_resource type="Texture2D" uid="uid://rdhxe1ljbwsi" path="res://Balls/Fighters/Annie/NOTES/echo.png" id="14_qm834"]
+[ext_resource type="Texture2D" uid="uid://bh2m8s3bs5y43" path="res://Balls/Fighters/Annie/NOTES/musicnote2.png" id="19_1mbo8"]
+[ext_resource type="Texture2D" uid="uid://cb5kuaw5r3y3t" path="res://Balls/Fighters/Annie/CHRISTMAS/maus.png" id="20_gl1dj"]
+[ext_resource type="Script" uid="uid://d4b0fow66y2gv" path="res://GameStuff/generic_skin_swapper.gd" id="20_nsgl8"]
+[ext_resource type="Texture2D" uid="uid://bisd2vnajvtd" path="res://Balls/Fighters/Annie/HALLOWEEN/musicnote2_halloween.png" id="21_5w2x1"]
+[ext_resource type="Texture2D" uid="uid://buekclpqj7u70" path="res://Balls/Fighters/Annie/SUMMER/BeachBall1.png" id="21_p5hse"]
+[ext_resource type="Texture2D" uid="uid://2p55t4ymgmjr" path="res://Balls/Fighters/Annie/FILLER/musicnote1_Filler.png" id="22_ay51g"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d2ti1"]
+friction = 0.0
+
+[sub_resource type="Curve" id="Curve_p5hse"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 16.539326, 0, 0, Vector2(1, -0.28089893), 1.2404495, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_xjb5n"]
+_data = [Vector2(0, 0.28571433), 0.0, 1.2404495, 0, 0, Vector2(0.49836063, 0.58928573), -0.3498704, -0.3498704, 0, 0, Vector2(1, 0.2589286), -0.62350637, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Animation" id="Animation_qm834"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CPUParticles2D3:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CPUParticles2D2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CPUParticles2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Scaler/NoteHitbox:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Scaler/NoteHitbox:active")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprite2D:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.09431729, 0.095325604)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sprite2D:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CollisionShape2D:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.7, 1.7)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Scaler/NoteHitbox/CollisionShape2D:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Scaler/NoteHitbox:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_prhdj"]
+resource_name = "boom"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CPUParticles2D3:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CPUParticles2D2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CPUParticles2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.43333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Scaler/NoteHitbox:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Scaler/NoteHitbox:active")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprite2D:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.68),
+"transitions": PackedFloat32Array(0.14865091, 1),
+"update": 0,
+"values": [Vector2(0.2, 0.202), Vector2(0.989, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sprite2D:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.18090588, 0.47886848, 0.76884997),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.1254902), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CollisionShape2D:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(0.20306323, 1),
+"update": 0,
+"values": [Vector2(2.3, 2.3), Vector2(10, 10)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Scaler/NoteHitbox/CollisionShape2D:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.5719818),
+"transitions": PackedFloat32Array(0.3186402, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(5, 5)]
+}
+
+[sub_resource type="Animation" id="Animation_ls6xt"]
+resource_name = "spinn"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Scaler/NoteHitbox:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.283185307179586]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q0kau"]
+_data = {
+&"RESET": SubResource("Animation_qm834"),
+&"boom": SubResource("Animation_prhdj"),
+&"spinn": SubResource("Animation_ls6xt")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_75wk7"]
+radius = 23.500212
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6em01"]
+radius = 58.00862
+
+[sub_resource type="LabelSettings" id="LabelSettings_ls6xt"]
+font_size = 60
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Note" type="RigidBody2D" unique_id=1457474136]
+z_index = -2
+collision_layer = 0
+physics_material_override = SubResource("PhysicsMaterial_d2ti1")
+gravity_scale = 0.0
+can_sleep = false
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_ls6xt")
+ball_scale = 0.9
+groups = Array[String](["Projectile", "AntiDeflect", "AntiInteract"])
+velocity = 600.0
+bounce_speed_boost = 500.0
+normalizer_speed_up = 50.0
+normalizer_speed_down = 50.0
+bounce_sfx = "res://Balls/Fighters/Annie/SFX/peghit_low.ogg"
+ball_collide = false
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=245402143 node_paths=PackedStringArray("ball")]
+amount = 2
+texture = ExtResource("2_qo4jv")
+lifetime = 0.6
+speed_scale = 2.0
+local_coords = true
+emission_shape = 6
+emission_ring_inner_radius = 100.0
+emission_ring_radius = 200.0
+gravity = Vector2(0, 0)
+angular_velocity_min = 43.63
+angular_velocity_max = 305.45
+orbit_velocity_max = 0.1
+linear_accel_max = 54.55
+radial_accel_min = -300.0
+radial_accel_max = -100.0
+radial_accel_curve = SubResource("Curve_p5hse")
+scale_amount_min = 0.1
+scale_amount_max = 0.4
+scale_amount_curve = SubResource("Curve_xjb5n")
+script = ExtResource("3_ymvi4")
+ball = NodePath("..")
+dict_skin = Dictionary[String, Texture]({
+"Christmas": null,
+"Filler": ExtResource("5_iwhil"),
+"Halloween": ExtResource("4_li7in"),
+"Summer": null
+})
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="." unique_id=1859715084 node_paths=PackedStringArray("ball")]
+amount = 2
+texture = ExtResource("3_qm834")
+speed_scale = 2.0
+explosiveness = 0.25
+local_coords = true
+emission_shape = 6
+emission_ring_inner_radius = 100.0
+emission_ring_radius = 200.0
+spread = 1.0
+gravity = Vector2(0, 0)
+angular_velocity_min = -43.63
+orbit_velocity_max = 0.6
+linear_accel_max = 4.04
+radial_accel_min = -300.0
+radial_accel_max = -100.0
+radial_accel_curve = SubResource("Curve_p5hse")
+scale_amount_min = 0.3
+scale_amount_max = 1.3
+scale_amount_curve = SubResource("Curve_xjb5n")
+script = ExtResource("3_ymvi4")
+ball = NodePath("..")
+dict_skin = Dictionary[String, Texture]({
+"Christmas": null,
+"Filler": ExtResource("5_iwhil"),
+"Halloween": ExtResource("4_li7in"),
+"Summer": null
+})
+
+[node name="CPUParticles2D3" type="CPUParticles2D" parent="." unique_id=1555596646 node_paths=PackedStringArray("ball")]
+amount = 2
+texture = ExtResource("4_prhdj")
+lifetime = 0.7
+local_coords = true
+draw_order = 1
+emission_shape = 6
+emission_ring_inner_radius = 100.0
+emission_ring_radius = 140.0
+gravity = Vector2(0, 0)
+angular_velocity_min = 43.63
+angular_velocity_max = 305.45
+orbit_velocity_max = 1.5
+linear_accel_max = 54.55
+radial_accel_min = -300.0
+radial_accel_max = -100.0
+radial_accel_curve = SubResource("Curve_p5hse")
+scale_amount_min = 0.1
+scale_amount_curve = SubResource("Curve_xjb5n")
+script = ExtResource("3_ymvi4")
+ball = NodePath("..")
+dict_skin = Dictionary[String, Texture]({
+"Christmas": null,
+"Filler": ExtResource("5_iwhil"),
+"Halloween": ExtResource("4_li7in"),
+"Summer": null
+})
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1345994385]
+libraries/ = SubResource("AnimationLibrary_q0kau")
+autoplay = &"spinn"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=562534566]
+scale = Vector2(0.09431729, 0.095325604)
+texture = ExtResource("14_qm834")
+
+[node name="NoteScript" type="Node" parent="." unique_id=1793087243]
+script = ExtResource("5_q0kau")
+
+[node name="HitProcessor" type="Node" parent="." unique_id=996111440 node_paths=PackedStringArray("ball")]
+script = ExtResource("6_dveci")
+ball = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=928203522]
+scale = Vector2(1.7, 1.7)
+shape = SubResource("CircleShape2D_75wk7")
+
+[node name="Scaler" type="Node2D" parent="." unique_id=1733724278 node_paths=PackedStringArray("ball")]
+script = ExtResource("8_ls6xt")
+ball = NodePath("..")
+
+[node name="NoteHitbox" parent="Scaler" unique_id=1327119416 node_paths=PackedStringArray("ball") instance=ExtResource("7_3h8cn")]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 64
+monitorable = false
+ball = NodePath("../..")
+tick_wait = 0.5
+type = ["THROUGHSLEEP"]
+
+[node name="TeamColor" type="Sprite2D" parent="Scaler/NoteHitbox" unique_id=1976479679 node_paths=PackedStringArray("ball")]
+scale = Vector2(0.5546875, 0.5546875)
+texture = ExtResource("8_p42u0")
+script = ExtResource("9_i3w52")
+ball = NodePath("../../..")
+
+[node name="Note1" type="Sprite2D" parent="Scaler/NoteHitbox" unique_id=576895189 node_paths=PackedStringArray("ball")]
+unique_name_in_owner = true
+scale = Vector2(0.476, 0.476)
+texture = ExtResource("19_1mbo8")
+script = ExtResource("20_nsgl8")
+ball = NodePath("../../..")
+dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("20_gl1dj"),
+"Filler": ExtResource("22_ay51g"),
+"Halloween": ExtResource("21_5w2x1"),
+"Summer": ExtResource("21_p5hse")
+})
+
+[node name="Note2" type="Sprite2D" parent="Scaler/NoteHitbox" unique_id=1348324416 node_paths=PackedStringArray("ball")]
+unique_name_in_owner = true
+visible = false
+rotation = 5.842948
+scale = Vector2(0.476, 0.476)
+texture = ExtResource("12_qo4jv")
+script = ExtResource("20_nsgl8")
+ball = NodePath("../../..")
+dict_skin = Dictionary[String, Texture]({
+"Christmas": ExtResource("20_gl1dj"),
+"Filler": ExtResource("22_ay51g"),
+"Halloween": ExtResource("21_5w2x1"),
+"Summer": ExtResource("21_p5hse")
+})
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scaler/NoteHitbox" unique_id=188002948]
+shape = SubResource("CircleShape2D_6em01")
+debug_color = Color(0.9020316, 0.24375501, 0.4918024, 0.41960785)
+
+[node name="FireballHitProjectile" type="Node" parent="Scaler/NoteHitbox" unique_id=1980972544 node_paths=PackedStringArray("ball")]
+script = ExtResource("11_gl1dj")
+ball = NodePath("../../..")
+id = "Note"
+damage = 1.0
+knockback = 15.0
+directional_strength = 0.5
+self_knockback = 15.0
+crit_chance = 0.0
+crit_multiplier = 0.0
+hitstop_scale = 0.0
+stat_name = "HitboxDamagerNote"
+
+[node name="BounceCount" type="Label" parent="Scaler" unique_id=1150612865]
+unique_name_in_owner = true
+offset_left = -54.0
+offset_top = -42.0
+offset_right = 53.0
+offset_bottom = 41.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "5"
+label_settings = SubResource("LabelSettings_ls6xt")
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="Scaler/NoteHitbox" to="Scaler/NoteHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="Scaler/NoteHitbox" to="Scaler/NoteHitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Scaler/NoteHitbox" to="Scaler/NoteHitbox" method="_on_body_exited"]
