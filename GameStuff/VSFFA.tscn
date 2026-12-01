@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://h60xb3efa2v5" path="res://GameStuff/noiselight.gd" id="5_s5sym"]
 [ext_resource type="Texture2D" uid="uid://ppe2ljws0l8n" path="res://Assets/VS_2.png" id="6_j804y"]
 [ext_resource type="PackedScene" uid="uid://df152gwirwy4o" path="res://GameStuff/community_art_showcase.tscn" id="9_rxnok"]
-[ext_resource type="PackedScene" uid="uid://bd3xwpn1t7hb4" path="res://UI/winner.tscn" id="10_ah6jx"]
 
 [sub_resource type="Gradient" id="Gradient_vivmo"]
 colors = PackedColorArray(0.5322423, 0.5322424, 0.5322422, 1, 0.7919991, 0.79199916, 0.7919991, 1)
@@ -223,10 +222,3 @@ texture = SubResource("GradientTexture2D_yaehf")
 volume_db = 12.0
 
 [node name="CommunityArt" parent="." unique_id=562241288 instance=ExtResource("9_rxnok")]
-
-[node name="Winner" parent="." unique_id=219818636 instance=ExtResource("10_ah6jx")]
-offset_left = -844.0
-offset_top = -52.99994
-offset_right = 677.0
-offset_bottom = 101.00006
-scale = Vector2(1.1, 1.1)

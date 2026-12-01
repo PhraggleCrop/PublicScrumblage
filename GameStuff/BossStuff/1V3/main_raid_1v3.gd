@@ -76,7 +76,7 @@ var player3_num : int = 2
 func _ready():
 	
 	await loop_pause()
-	Global.game_mode=Global.GAME_MODES.DUO
+	Global.game_mode=Global.GAME_MODES.RAID
 	EventManager.round_time = 999
 	Global.team_fight = true
 	
@@ -301,7 +301,7 @@ func intro_sequence():
 func winner_display():
 	var nodes = get_tree().get_nodes_in_group("Main")
 	var winner = get_winner(nodes)
-	
+	MusicManager.stop_music()
 	if winner == p2.get("BALL"):
 		SoundQueue.play("uid://cqg22wm6v51sm", 1, 0.7)
 		await get_tree().create_timer(2.5).timeout
@@ -319,9 +319,11 @@ func winner_display():
 		await get_tree().create_timer(2.65).timeout
 
 	var delay = 0.85
-
-	vs.winner_display(winner)
-	$VS.slide_winner()
+	
+	Global.winner_bar.emit(winner)
+	#vs.winner_display(winner)
+	#$VS.slide_winner()
+	
 	if winner == null:
 		audio_stream_player.stream = TIE
 		audio_stream_player.play()
@@ -383,11 +385,26 @@ func setup_stats():
 	var counter := 0
 	var boss_stats
 	var bstats= get_tree().get_nodes_in_group("BStats")
-	var boss = get_tree().get_first_node_in_group("BossStat").box.get_node("DescriptionBox")
+	var boss
+	
+	if !p2.get("BALL").get_node("StatsUI/BossDisplay"):
+		#print("not found")
+		var boss_ball = p2.get("BALL")
+		var stats = boss_ball.get_node("StatsUI/BallStatDisplay")
+		var temp_stats = load("res://GameStuff/BossStuff/boss_stat_display.tscn").instantiate()
+		boss_ball.get_node("StatsUI").add_child(temp_stats)
+		boss = temp_stats.box.get_node("DescriptionBox")
+		temp_stats.box.get_node("DescriptionBox/Description").text = stats.box.get_node("DescriptionBox/Description").text
+		temp_stats.box.get_node("BattleBar/Name").text = stats.box.get_node("DescriptionBox/Name").text
+		await get_tree().create_timer(0.2).timeout
+		temp_stats.box.get_node("BattleBar/Icon").texture = stats.box.get_node("BattleBar/Icon").texture
+	else:
+		boss = get_tree().get_first_node_in_group("BossStat").box.get_node("DescriptionBox")
+		#print("BossDisplay found")
 	for i in bstats:
 		i.box.get_node("DescriptionBox").visible = false
 		
-	boss_stats=get_tree().get_first_node_in_group("BossStat")
+	boss_stats=p2.get("BALL").get_node("StatsUI/BossDisplay")
 	
 	if boss_stats:
 		if boss_stats.custom_music_override:

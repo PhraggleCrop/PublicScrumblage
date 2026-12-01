@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cxfo0ihu6vcqm"]
 
 [ext_resource type="Script" uid="uid://3tupxqok6qvg" path="res://GameStuff/BossStuff/1V3/main_raid_1v3.gd" id="1_h2w3j"]
-[ext_resource type="PackedScene" uid="uid://8kj8m45juyov" path="res://Balls/Bosses/Vira/bossball_vira.tscn" id="2_xpk01"]
+[ext_resource type="PackedScene" uid="uid://l4ag8emkyc6c" path="res://Balls/Fighters/01/ball_01.tscn" id="2_va3kw"]
 [ext_resource type="PackedScene" uid="uid://cd36jj20l11hn" path="res://Balls/Fighters/Katie/ball_katie.tscn" id="3_xpk01"]
 [ext_resource type="PackedScene" uid="uid://cnry6umasfeh5" path="res://Balls/Fighters/Phil/ball_phil.tscn" id="4_jid33"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="4_sqjga"]
@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://p0qhuthurwbg" path="res://GameStuff/remote_transformer.gd" id="16_0so2k"]
 [ext_resource type="Script" uid="uid://b7rux7mmhxtbd" path="res://camera.gd" id="20_axve2"]
 [ext_resource type="Texture2D" uid="uid://bs3xm074lp5db" path="res://Assets/testgraphic.png" id="21_umjpw"]
+[ext_resource type="PackedScene" uid="uid://bd3xwpn1t7hb4" path="res://UI/winner.tscn" id="22_upj6t"]
 [ext_resource type="PackedScene" uid="uid://nh2dnk2v467v" path="res://GameStuff/crit_effect.tscn" id="23_bgcgh"]
 [ext_resource type="PackedScene" uid="uid://ptcircgnl36g" path="res://GameStuff/best_of_tracker.tscn" id="23_va3kw"]
 [ext_resource type="FontFile" uid="uid://cx73pa2hqwjkg" path="res://Assets/ua-cadet.ttf" id="24_upj6t"]
@@ -146,11 +147,10 @@ size = Vector2(2290.0764, 241.99992)
 
 [node name="MainRaid" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_h2w3j")
-boss_res = ExtResource("2_xpk01")
+boss_res = ExtResource("2_va3kw")
 ball1a_res = ExtResource("3_xpk01")
 ball1b_res = ExtResource("4_jid33")
 ball1c_res = ExtResource("5_va3kw")
-space_to_play = true
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=1418057878]
 script = ExtResource("6_urx6i")
@@ -396,6 +396,8 @@ position = Vector2(650, 237)
 visible = false
 offset = Vector2(650, 650)
 transform = Transform2D(1, 0, 0, 1, 650, 650)
+
+[node name="Winner" parent="." unique_id=1180528477 instance=ExtResource("22_upj6t")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=337822616]
 z_index = 12
