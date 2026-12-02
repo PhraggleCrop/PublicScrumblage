@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://chlax5bmvnc23"]
+
+[ext_resource type="FontFile" uid="uid://dmxcw8wkbgd67" path="res://GameStuff/MainModified1v1/Impact - Strive.otf" id="1_7woug"]
+
+[resource]
+font = ExtResource("1_7woug")
+font_size = 120
+outline_size = 25
+outline_color = Color(0, 0, 0, 1)

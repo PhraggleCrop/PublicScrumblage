@@ -2,9 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bvfh63i7mfvlf" path="res://GameStuff/Tourney/special_main_team.gd" id="1_ipua2"]
 [ext_resource type="PackedScene" uid="uid://dr2ifuygynu0a" path="res://Balls/Fighters/Hong/Super/super_hong.tscn" id="2_r0xx2"]
-[ext_resource type="PackedScene" uid="uid://hl5eth5y34k2" path="res://Balls/Fighters/Vee/Super/super_vee.tscn" id="3_1fr88"]
-[ext_resource type="PackedScene" uid="uid://b5v5kr1ai0cy" path="res://Balls/Fighters/Hanate/Super/super_hanate.tscn" id="4_5pddi"]
-[ext_resource type="PackedScene" uid="uid://drnn8fsio3sux" path="res://Balls/Fighters/Mandalyn/Super/super_mandalyn.tscn" id="5_v420a"]
+[ext_resource type="PackedScene" uid="uid://bxx3mk6sbs75x" path="res://Balls/Fighters/Hanate/ball_hanate.tscn" id="4_3opvp"]
+[ext_resource type="PackedScene" uid="uid://c14gr1kww0tl3" path="res://Balls/Fighters/Annie/ball_annie.tscn" id="5_p05si"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="6_nhwhc"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="7_0p82k"]
 [ext_resource type="Script" uid="uid://btlo75r35b4an" path="res://GameStuff/arena.gd" id="8_ior6h"]
@@ -475,9 +474,12 @@ tracks/11/path = NodePath("..")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(1.9666667, 3.4, 3.9),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0.9, 1.9666667, 3.4, 3.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "values": [{
+"args": [],
+"method": &"special_encounter"
+}, {
 "args": [],
 "method": &"intro_sequence"
 }, {
@@ -635,38 +637,38 @@ tracks/23/keys = {
 tracks/24/type = "value"
 tracks/24/imported = false
 tracks/24/enabled = true
-tracks/24/path = NodePath("%SUPER2:visible_ratio")
+tracks/24/path = NodePath("%CUSTOM_INTRO/../VS/Left/FlameLeftAdditional/Path2D/PathFollow2D:progress_ratio")
 tracks/24/interp = 1
 tracks/24/loop_wrap = true
 tracks/24/keys = {
-"times": PackedFloat32Array(0, 0.81, 1.2666667, 1.5666667, 1.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.0, 1.0, 1.0, 0.0]
-}
-tracks/25/type = "value"
-tracks/25/imported = false
-tracks/25/enabled = true
-tracks/25/path = NodePath("%SUPER1:visible_ratio")
-tracks/25/interp = 1
-tracks/25/loop_wrap = true
-tracks/25/keys = {
-"times": PackedFloat32Array(0, 0.81, 1.2666667, 1.5666667, 1.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.0, 1.0, 1.0, 0.0]
-}
-tracks/26/type = "value"
-tracks/26/imported = false
-tracks/26/enabled = true
-tracks/26/path = NodePath("%CUSTOM_INTRO/../VS/Left/FlameLeftAdditional/Path2D/PathFollow2D:progress_ratio")
-tracks/26/interp = 1
-tracks/26/loop_wrap = true
-tracks/26/keys = {
 "times": PackedFloat32Array(0, 6.866667, 7.146667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("%SUPERTEXT2:visible_ratio")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0.59, 1.1666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("%SUPERTEXT1:visible_ratio")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0.59, 1.1666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
 }
 
 [sub_resource type="Animation" id="Animation_i0sfo"]
@@ -899,6 +901,30 @@ tracks/18/keys = {
 "update": 0,
 "values": [0.0]
 }
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("%SUPERTEXT2:visible_ratio")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("%SUPERTEXT1:visible_ratio")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_a2j4f"]
 _data = {
@@ -909,9 +935,8 @@ _data = {
 [node name="SpecialMain2v2" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_ipua2")
 ball1a_res = ExtResource("2_r0xx2")
-ball1b_res = ExtResource("3_1fr88")
-ball2a_res = ExtResource("4_5pddi")
-ball2b_res = ExtResource("5_v420a")
+ball2a_res = ExtResource("4_3opvp")
+ball2b_res = ExtResource("5_p05si")
 best_of = 3
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=1102797375]
@@ -1556,6 +1581,20 @@ texture = ExtResource("36_1fr88")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="SUPER1" type="TextureRect" parent="CUSTOM_INTRO/SPLASHARTS/SPLASHART1/SLOT1" unique_id=1763127632]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 0)
+light_mask = 33792
+layout_mode = 0
+offset_left = -661.39374
+offset_top = -68.508934
+offset_right = 1338.6062
+offset_bottom = 1331.4911
+scale = Vector2(0.92661214, 0.92661214)
+texture = ExtResource("36_1fr88")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="TEXTURE1B" type="TextureRect" parent="CUSTOM_INTRO/SPLASHARTS/SPLASHART1/SLOT1" unique_id=967939597]
 unique_name_in_owner = true
 light_mask = 33792
@@ -1570,14 +1609,28 @@ texture = ExtResource("36_1fr88")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SUPER1" type="Label" parent="CUSTOM_INTRO/SPLASHARTS/SPLASHART1/SLOT1" unique_id=364241003]
+[node name="SUPER1B" type="TextureRect" parent="CUSTOM_INTRO/SPLASHARTS/SPLASHART1/SLOT1" unique_id=328929563]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 0)
+light_mask = 33792
+layout_mode = 0
+offset_left = -659.398
+offset_top = 437.66074
+offset_right = 1340.602
+offset_bottom = 1837.6608
+scale = Vector2(0.92661214, 0.92661214)
+texture = ExtResource("36_1fr88")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SUPERTEXT1" type="Label" parent="CUSTOM_INTRO/SPLASHARTS/SPLASHART1/SLOT1" unique_id=129877362]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
 offset_left = 97.58284
-offset_top = 544.59045
+offset_top = 1028.8868
 offset_right = 852.5828
-offset_bottom = 1145.5905
+offset_bottom = 1629.8868
 scale = Vector2(0.47404996, 0.47404996)
 text = "DANGEROUS
 ENEMY
@@ -1623,6 +1676,20 @@ texture = ExtResource("39_k5ifr")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="SUPER2" type="TextureRect" parent="CUSTOM_INTRO/SPLASHARTS/SPLASHART2/SLOT2" unique_id=638691849]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 0)
+light_mask = 33792
+layout_mode = 0
+offset_left = -622.6391
+offset_top = -92.11316
+offset_right = 1377.3608
+offset_bottom = 1307.8868
+scale = Vector2(0.89343977, 0.89343977)
+texture = ExtResource("39_k5ifr")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="TEXTURE2B" type="TextureRect" parent="CUSTOM_INTRO/SPLASHARTS/SPLASHART2/SLOT2" unique_id=296285151]
 unique_name_in_owner = true
 light_mask = 33792
@@ -1637,14 +1704,28 @@ texture = ExtResource("39_k5ifr")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SUPER2" type="Label" parent="CUSTOM_INTRO/SPLASHARTS/SPLASHART2/SLOT2" unique_id=463174120]
+[node name="SUPER2B" type="TextureRect" parent="CUSTOM_INTRO/SPLASHARTS/SPLASHART2/SLOT2" unique_id=380116095]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 0)
+light_mask = 33792
+layout_mode = 0
+offset_left = -622.63916
+offset_top = 414.0562
+offset_right = 1377.3608
+offset_bottom = 1814.0562
+scale = Vector2(0.89343977, 0.89343977)
+texture = ExtResource("39_k5ifr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SUPERTEXT2" type="Label" parent="CUSTOM_INTRO/SPLASHARTS/SPLASHART2/SLOT2" unique_id=1413558822]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
-offset_left = 139.77792
-offset_top = 544.59045
-offset_right = 894.77795
-offset_bottom = 1145.5905
+offset_left = 97.58284
+offset_top = 1049.8384
+offset_right = 852.5828
+offset_bottom = 1650.8384
 scale = Vector2(0.47404996, 0.47404996)
 text = "DANGEROUS
 ENEMY
@@ -1715,7 +1796,7 @@ texture = ExtResource("43_ookb8")
 offset_left = 568.0
 offset_top = 1325.2369
 offset_right = 731.0
-offset_bottom = 2582.2383
+offset_bottom = 2582.2378
 pivot_offset = Vector2(80, 24)
 text = "G
 E

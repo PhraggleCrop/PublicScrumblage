@@ -80,10 +80,11 @@ func intro_sequence():
 	await sound_names()
 	#await slide_sequence()
 
+var special1
+var special1b
+var special2
+var special2b
 func custom_intro(arts):
-	var special1
-	var special2
-	var t2_offset = 1 if team1_is_solo() else 2
 	for i in arts[0].get_children():
 		if i is TextureRect:
 			if i.get_child(0):
@@ -91,9 +92,22 @@ func custom_intro(arts):
 					for j in i.get_child(0).get_children():
 						if j.name == "DefaultFormRect":
 							special1 = true
-							%TEXTURE1.modulate = Color(0,0,0,0.0)
-							%SUPER1.visible = true
+							%TEXTURE1.texture = j.texture
+							%SUPER1.texture = j.texture
+							%SUPERTEXT1.visible = true
 							break
+	if !team1_is_solo():
+		for i in arts[1].get_children():
+			if i is TextureRect:
+				if i.get_child(0):
+					if i.get_child(0).name == "SpecialVS":
+						for j in i.get_child(0).get_children():
+							if j.name == "DefaultFormRect":
+								special1b = true
+								%TEXTURE1B.texture = j.texture
+								%SUPER1B.texture = j.texture
+								break
+	var t2_offset = 1 if team1_is_solo() else 2
 	for i in arts[t2_offset].get_children():
 		if i is TextureRect:
 			if i.get_child(0):
@@ -101,66 +115,84 @@ func custom_intro(arts):
 					for j in i.get_child(0).get_children():
 						if j.name == "DefaultFormRect":
 							special2 = true
-							%TEXTURE2.modulate = Color(0,0,0,0.0)
-							%SUPER2.visible = true
+							%TEXTURE2.texture = j.texture
+							%SUPER2.texture = j.texture
+							%SUPERTEXT2.visible = true
 							break
-	var found1 = false
-	for i in arts[0].splasharts.keys():
-		if arts[0].splasharts[i].visible and arts[0].splasharts[i] != arts[0].splasharts["Default"]:
-			%TEXTURE1.texture = arts[0].splasharts[i].texture
-			%SLOT1.material.shader = null
-			found1 = true
-			break
-	if !found1:
-		%TEXTURE1.texture = arts[0].splasharts["Default"].texture
-		if arts[0].splasharts["Default"].visible and !special1:
-			%SLOT1.material.shader = null
+	if !team2_is_solo():
+		for i in arts[t2_offset+1].get_children():
+			if i is TextureRect:
+				if i.get_child(0):
+					if i.get_child(0).name == "SpecialVS":
+						for j in i.get_child(0).get_children():
+							if j.name == "DefaultFormRect":
+								special2b = true
+								%TEXTURE2B.texture = j.texture
+								%SUPER2B.texture = j.texture
+								break
+	if !special1:
+		var found1 = false
+		for i in arts[0].splasharts.keys():
+			if arts[0].splasharts[i].visible and arts[0].splasharts[i] != arts[0].splasharts["Default"]:
+				%TEXTURE1.texture = arts[0].splasharts[i].texture
+				%SLOT1.material.shader = null
+				found1 = true
+				break
+		if !found1:
+			%TEXTURE1.texture = arts[0].splasharts["Default"].texture
+			if arts[0].splasharts["Default"].visible and !special1:
+				%SLOT1.material.shader = null
 	
 	if !team1_is_solo():
-		var found1b = false
-		for i in arts[1].splasharts.keys():
-			if arts[1].splasharts[i].visible and arts[1].splasharts[i] != arts[1].splasharts["Default"]:
-				%TEXTURE1B.texture = arts[1].splasharts[i].texture
-				%SLOT1.material.shader = null
-				found1b = true
-				break
-		if !found1b:
-			%TEXTURE1B.texture = arts[1].splasharts["Default"].texture
-			#print("bleh")
-			if arts[1].splasharts["Default"].visible and !special1:
-				%SLOT1.material.shader = null
+		if !special1b:
+			var found1b = false
+			for i in arts[1].splasharts.keys():
+				if arts[1].splasharts[i].visible and arts[1].splasharts[i] != arts[1].splasharts["Default"]:
+					%TEXTURE1B.texture = arts[1].splasharts[i].texture
+					%SLOT1.material.shader = null
+					found1b = true
+					break
+			if !found1b:
+				%TEXTURE1B.texture = arts[1].splasharts["Default"].texture
+				#print("bleh")
+				if arts[1].splasharts["Default"].visible and !special1:
+					%SLOT1.material.shader = null
 	else:
 		%TEXTURE1B.texture = null
 		%TEXTURE1.global_position.y +=100
+		%SUPER1.global_position.y +=100
 	
-	var found2 = false
-	for i in arts[t2_offset].splasharts.keys():
-		if arts[t2_offset].splasharts[i].visible and arts[t2_offset].splasharts[i] != arts[t2_offset].splasharts["Default"]:
-			%TEXTURE2.texture = arts[t2_offset].splasharts[i].texture
-			%SLOT2.material.shader = null
-			found2 = true
-			break
-	if !found2:
-		%TEXTURE2.texture = arts[t2_offset].splasharts["Default"].texture
-		if arts[t2_offset].splasharts["Default"].visible and !special2:
-			%SLOT2.material.shader = null
+	if !special2:
+		var found2 = false
+		for i in arts[t2_offset].splasharts.keys():
+			if arts[t2_offset].splasharts[i].visible and arts[t2_offset].splasharts[i] != arts[t2_offset].splasharts["Default"]:
+				%TEXTURE2.texture = arts[t2_offset].splasharts[i].texture
+				%SLOT2.material.shader = null
+				found2 = true
+				break
+		if !found2:
+			%TEXTURE2.texture = arts[t2_offset].splasharts["Default"].texture
+			if arts[t2_offset].splasharts["Default"].visible and !special2:
+				%SLOT2.material.shader = null
 	
 	if !team2_is_solo():
-		var found2b = false
-		for i in arts[t2_offset+1].splasharts.keys():
-			if arts[t2_offset+1].splasharts[i].visible and arts[t2_offset+1].splasharts[i] != arts[t2_offset+1].splasharts["Default"]:
-				%TEXTURE2B.texture = arts[t2_offset+1].splasharts[i].texture
-				%SLOT2.material.shader = null
-				found2b = true
-				break
-		if !found2b:
-			%TEXTURE2B.texture = arts[t2_offset+1].splasharts["Default"].texture
-			#print("bleh2")
-			if arts[t2_offset+1].splasharts["Default"].visible and !special2:
-				%SLOT2.material.shader = null
+		if !special2b:
+			var found2b = false
+			for i in arts[t2_offset+1].splasharts.keys():
+				if arts[t2_offset+1].splasharts[i].visible and arts[t2_offset+1].splasharts[i] != arts[t2_offset+1].splasharts["Default"]:
+					%TEXTURE2B.texture = arts[t2_offset+1].splasharts[i].texture
+					%SLOT2.material.shader = null
+					found2b = true
+					break
+			if !found2b:
+				%TEXTURE2B.texture = arts[t2_offset+1].splasharts["Default"].texture
+				#print("bleh2")
+				if arts[t2_offset+1].splasharts["Default"].visible and !special2:
+					%SLOT2.material.shader = null
 	else:
 		%TEXTURE2B.texture = null
 		%TEXTURE2.global_position.y +=150
+		%SUPER2B.global_position.y +=150
 	intro_quote_picker()
 	
 	c_intro.play("INTRO")
@@ -242,3 +274,18 @@ func delete_intro_assets():
 	var eyes = get_tree().get_nodes_in_group("EyeGlow")
 	for i in eyes:
 		i.queue_free()
+
+func special_encounter():
+	var tween = get_tree().create_tween()
+	tween.tween_interval(0.5)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_EXPO)
+	tween.set_parallel()
+	if special1:
+		tween.tween_property(%SUPER1, "modulate", Color(0.0, 0.0, 0.0, 1.0), 0.5)
+	if special1b:
+		tween.tween_property(%SUPER1B, "modulate", Color(0.0, 0.0, 0.0, 1.0), 0.5)
+	if special2:
+		tween.tween_property(%SUPER2, "modulate", Color(0.0, 0.0, 0.0, 1.0), 0.5)
+	if special2b:
+		tween.tween_property(%SUPER2B, "modulate", Color(0.0, 0.0, 0.0, 1.0), 0.5)
