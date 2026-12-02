@@ -492,4 +492,4 @@ func is_p1_winner(winner):
 	return (winner == p1a.get("BALL") or (not team1_is_solo() and winner == p1b.get("BALL"))) or winner == p1b.get("BALL")
 
 func is_p2_winner(winner):
-	return (winner == p1a.get("BALL") or (not team1_is_solo() and winner == p1b.get("BALL"))) or winner == p1b.get("BALL")
+	return (winner == p2a.get("BALL") or (not team2_is_solo() and winner == p2b.get("BALL"))) or winner == p2b.get("BALL")
