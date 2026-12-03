@@ -8,7 +8,8 @@ func _ready() -> void:
 
 
 func winner_display(winner):
-	if !RoundSystem.win_con_met():return
+	if !RoundSystem.win_con_met() && (Global.game_mode == Global.GAME_MODES.ONEVONE || Global.game_mode == Global.GAME_MODES.DUO):
+		return
 	$Winner.visible = true
 	$Winner.color = Color("00000000")
 	$Winner/Label.modulate.a = 0.0

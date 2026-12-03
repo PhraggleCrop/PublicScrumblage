@@ -158,11 +158,13 @@ func intro_sequence():
 
 func winner_display():
 	$VS/Left/FlameLeft/VS.visible = false
-
+	MusicManager.stop_music()
 	SoundQueue.play("res://Sounds/victory-sound_130bpm_F_major.wav", 1, 0.7)
 	
 	await get_tree().create_timer(0.8).timeout
+	
 	EventManager.win_stinger()
+	
 	await get_tree().create_timer(2.65).timeout
 	var nodes = get_tree().get_nodes_in_group("Main")
 	var winner = get_winner(nodes)
