@@ -87,7 +87,7 @@ radius = 32.0
 offsets = PackedFloat32Array(0, 0.1873385, 0.4638243, 0.71705425, 0.866, 0.998, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 0.607887, 0.6240697, 1, 0.86883765, 0, 0.28968698, 1, 0.5157904, 0.20401484, 0.55913323, 0.96182644, 0.14155507, 0.032745276, 0.30754533, 0.8862745, 0.24367982, 0.33100605, 0.3588213, 0.6123904, 0.014554787, 0.120252974, 0.17163202, 0)
 
-[node name="T7Ball" type="RigidBody2D" unique_id=1629520744]
+[node name="SuperT7Ball" type="RigidBody2D" unique_id=1629520744]
 collision_layer = 112
 collision_mask = 17
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")
