@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://cv1raailtldmw"]
+
+[ext_resource type="Script" uid="uid://ckpfcnw0bipfi" path="res://Balls/Fighters/Ball.gd" id="1_y6xqy"]
+[ext_resource type="Script" uid="uid://b2wghehywxkgb" path="res://Balls/Fighters/Okina/sup_form/super_portal_script.gd" id="2_60qsr"]
+[ext_resource type="Script" uid="uid://1ipvihctelcs" path="res://Balls/Components/meter_autogain.gd" id="3_nhn1a"]
+[ext_resource type="Script" uid="uid://cpml5x1thhodd" path="res://Balls/Fighters/hit_processor.gd" id="4_eq2x4"]
+[ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="5_6tmo1"]
+[ext_resource type="PackedScene" uid="uid://gfer2umhn1ir" path="res://Balls/Fighters/visuals.tscn" id="6_cqqy5"]
+[ext_resource type="Texture2D" uid="uid://b6fopju0spdxb" path="res://Balls/Fighters/Okina/sup_form/Sprites/superOkina_portal1.png" id="7_60qsr"]
+[ext_resource type="Script" uid="uid://cmxjkfol5i5iq" path="res://Balls/Components/simple_rotater.gd" id="9_nsf57"]
+[ext_resource type="Texture2D" uid="uid://csm7rkb1yndi" path="res://Assets/circle.png" id="10_6fgv7"]
+[ext_resource type="Texture2D" uid="uid://8g7cl0osldie" path="res://Balls/Fighters/Okina/sup_form/Sprites/superOkina_portalstars.png" id="10_60qsr"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_drllw"]
+radius = 66.0303
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 74.0
+
+[sub_resource type="Gradient" id="Gradient_pitpm"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="PortalBall" type="RigidBody2D" unique_id=1629520744]
+collision_layer = 16384
+collision_mask = 16385
+mass = 0.2
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_y6xqy")
+ball_scale = 0.8
+groups = Array[String](["AntiPortal", "Invisible", "Super"])
+velocity = 200.0
+bounce_speed_boost = 100.0
+ball_collide = false
+
+[node name="PortalArea" type="Area2D" parent="." unique_id=525069886]
+visible = false
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PortalArea" unique_id=684586842]
+shape = SubResource("CircleShape2D_drllw")
+
+[node name="PortalScript" type="Node" parent="." unique_id=802057626]
+script = ExtResource("2_60qsr")
+
+[node name="AutoGain" type="Node" parent="PortalScript" unique_id=536552369 node_paths=PackedStringArray("meter_manager")]
+script = ExtResource("3_nhn1a")
+meter_manager = NodePath("../../MeterManager")
+gain_rate = 25.0
+
+[node name="HitProcessor" type="Node" parent="." unique_id=863726566 node_paths=PackedStringArray("ball")]
+script = ExtResource("4_eq2x4")
+ball = NodePath("..")
+crit_immune = true
+mute_numbers = true
+meter_scale = 0.1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=988549373]
+visible = false
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="MeterManager" type="Node" parent="." unique_id=315959434]
+script = ExtResource("5_6tmo1")
+
+[node name="Visuals" parent="." unique_id=487229136 node_paths=PackedStringArray("ball") instance=ExtResource("6_cqqy5")]
+z_index = -1
+ball = NodePath("..")
+
+[node name="TeamColor" parent="Visuals" index="0" unique_id=1460291321 node_paths=PackedStringArray("ball")]
+ball = NodePath("../..")
+
+[node name="AnimationPlayer" parent="Visuals" index="1" unique_id=984181658]
+hurt_switch = false
+
+[node name="Default" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="0" unique_id=550018196]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("7_60qsr")
+
+[node name="SimpleRotate" type="Node2D" parent="Visuals/Default/Default" index="0" unique_id=656364125 node_paths=PackedStringArray("other_target", "ball")]
+scale = Vector2(1.6666666, 1.6666666)
+script = ExtResource("9_nsf57")
+other_target = NodePath("..")
+ball = NodePath("../../../..")
+rotation_rate = 75.0
+
+[node name="Stars" type="CPUParticles2D" parent="Visuals/Default" parent_id_path=PackedInt32Array(487229136, 809842482) index="1" unique_id=1147120855]
+amount = 4
+texture = ExtResource("10_60qsr")
+local_coords = true
+gravity = Vector2(0, 0)
+angle_max = 360.0
+scale_amount_min = 0.55
+scale_amount_max = 0.55
+color = Color(1, 1, 1, 0.38431373)
+color_ramp = SubResource("Gradient_pitpm")
+
+[node name="CD" type="TextureProgressBar" parent="Visuals" unique_id=522581436]
+modulate = Color(0.07, 0.07, 0.07, 0.5372549)
+offset_left = -64.0
+offset_top = -65.0
+offset_right = 192.0
+offset_bottom = 191.0
+scale = Vector2(0.5, 0.5)
+value = 50.0
+fill_mode = 5
+texture_progress = ExtResource("10_6fgv7")
+tint_under = Color(0.35006392, 0.35006395, 0.35006392, 1)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Visuals"]
