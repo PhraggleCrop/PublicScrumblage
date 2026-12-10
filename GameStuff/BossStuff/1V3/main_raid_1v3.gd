@@ -399,12 +399,12 @@ func setup_stats():
 		await get_tree().create_timer(0.2).timeout
 		temp_stats.box.get_node("BattleBar/Icon").texture = stats.box.get_node("BattleBar/Icon").texture
 	else:
-		boss = get_tree().get_first_node_in_group("BossStat").box.get_node("DescriptionBox")
 		#print("BossDisplay found")
 	for i in bstats:
 		i.box.get_node("DescriptionBox").visible = false
 		
 	boss_stats=p2.get("BALL").get_node("StatsUI/BossDisplay")
+	boss = boss_stats.box.get_node("DescriptionBox")
 	
 	if boss_stats:
 		if boss_stats.custom_music_override:
