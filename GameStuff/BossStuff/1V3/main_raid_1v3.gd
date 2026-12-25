@@ -187,7 +187,7 @@ func setup_boss():
 			$VS/Boss.visible = true
 
 func camera_shake(shake_amount : float):
-	$Camera2D.add_quake(shake_amount)
+	Global.quake_trigger.emit(shake_amount)
 
 func setup_splash_arts(arts):
 	if arts.size() < 2:
@@ -398,13 +398,13 @@ func setup_stats():
 		temp_stats.box.get_node("BattleBar/Name").text = stats.box.get_node("DescriptionBox/Name").text
 		await get_tree().create_timer(0.2).timeout
 		temp_stats.box.get_node("BattleBar/Icon").texture = stats.box.get_node("BattleBar/Icon").texture
-	else:
-		boss = get_tree().get_first_node_in_group("BossStat").box.get_node("DescriptionBox")
+	#else:
 		#print("BossDisplay found")
 	for i in bstats:
 		i.box.get_node("DescriptionBox").visible = false
 		
 	boss_stats=p2.get("BALL").get_node("StatsUI/BossDisplay")
+	boss = boss_stats.box.get_node("DescriptionBox")
 	
 	if boss_stats:
 		if boss_stats.custom_music_override:
@@ -415,9 +415,9 @@ func setup_stats():
 	
 	var bstatlist = get_tree().get_nodes_in_group("BStats")
 	
-	%BStatMarker.set_target(bstatlist[0].box)
-	%BStatMarker2.set_target(bstatlist[1].box)
-	%BStatMarker3.set_target(bstatlist[2].box)
+	%BStatMarker.set_target(bstatlist[player1_num].box)
+	%BStatMarker2.set_target(bstatlist[player2_num].box)
+	%BStatMarker3.set_target(bstatlist[player3_num].box)
 
 	bstatlist[boss_num].box.visible=false
 	boss_stats.position = Vector2(-55, -115)

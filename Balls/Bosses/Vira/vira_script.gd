@@ -60,7 +60,7 @@ const VIRA_BULLET = preload("res://Balls/Bosses/Vira/vira_bullet.tscn")
 
 func _ready():
 	super()
-	if !hasIntro || Global.game_mode != 1: # to skip intro
+	if !hasIntro || Global.game_mode != 3: # to skip intro
 		myself.visible = true
 	$ChargeLooper.trigger.connect(attack_sequence)
 	ball.bounce_wall.connect(wall_bounce)

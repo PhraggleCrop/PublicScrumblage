@@ -915,6 +915,9 @@ Origin for it's creation is unknown.
 
 Note: Keep a watchful eye on subjects for any tampering."
 
+[node name="Credit" parent="StatsUI/BallStatDisplay/Box/DescriptionBox/Description" index="0" unique_id=522021847]
+text = ""
+
 [node name="HealthLabel" parent="StatsUI/BallStatDisplay/Box/BattleBar/Healthbar/Healthbar" parent_id_path=PackedInt32Array(444730092, 1875357996) index="0" unique_id=1229604741]
 offset_left = 6.0
 offset_right = 128.0

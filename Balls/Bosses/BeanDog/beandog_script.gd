@@ -20,7 +20,7 @@ signal shake_camera(amount : float) # shakes the camera
 func _ready():
 	super()
 	EventManager.won.connect(upd8)
-	if !hasIntro || Global.game_mode != 1: # to skip intro
+	if !hasIntro || Global.game_mode != 3: # to skip intro
 		ball.visible = true
 
 	$Looper.trigger.connect(poop)
