@@ -483,9 +483,10 @@ func winner_display():
 		SoundQueue.play("res://Sounds/children-yay-sfx.wav", 1, 0.5)
 		await get_tree().create_timer(1.5).timeout
 		winner_audio(2)
-
-	await get_tree().create_timer(2.7).timeout
-	Global.art_showcase.emit()
+	
+	if RoundSystem.win_con_met():
+		await get_tree().create_timer(2.7).timeout
+		Global.art_showcase.emit()
 
 
 func is_p1_winner(winner):

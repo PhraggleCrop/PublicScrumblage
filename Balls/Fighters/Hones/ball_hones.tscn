@@ -419,6 +419,8 @@ texture = ExtResource("8_xa4s0")
 expand_mode = 1
 script = ExtResource("32_yr6jh")
 dict_skin = Dictionary[String, Texture]({
+"Filler": ExtResource("13_li4hg"),
+"Halloween": ExtResource("39_0ct8j"),
 "Summer": ExtResource("33_ue4bw")
 })
 

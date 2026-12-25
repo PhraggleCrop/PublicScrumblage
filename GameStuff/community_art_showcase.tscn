@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://df152gwirwy4o"]
 
 [ext_resource type="Script" uid="uid://dnf2s7wt6ommw" path="res://GameStuff/community_art_showcase.gd" id="1_al4g0"]
-[ext_resource type="Texture2D" uid="uid://cqqgriwqfqeli" path="res://Assets/ArtShowcase.png" id="2_oesil"]
+[ext_resource type="Texture2D" uid="uid://chth4ljhdr33s" path="res://Assets/finals.png" id="2_oesil"]
 [ext_resource type="Texture2D" uid="uid://daw58hicgmrhf" path="res://Assets/Fetti.png" id="3_oesil"]
 
 [sub_resource type="SystemFont" id="SystemFont_ukoup"]
@@ -46,9 +46,10 @@ gravity = Vector3(0, 200, 0)
 scale_curve = SubResource("CurveTexture_yhgym")
 color_initial_ramp = SubResource("GradientTexture1D_24w15")
 
-[node name="Control" type="CanvasLayer" unique_id=853382217]
+[node name="Showcase" type="CanvasLayer" unique_id=853382217]
 layer = 5
 script = ExtResource("1_al4g0")
+active = false
 
 [node name="Control" type="Control" parent="." unique_id=1629927865]
 layout_mode = 3
@@ -82,12 +83,11 @@ offset_top = 16.0
 offset_right = 1338.0
 offset_bottom = 116.0
 scale = Vector2(1, 1.4)
-text = "Match Results:"
+text = "ART SHOWCASE !!!"
 label_settings = SubResource("LabelSettings_10ktq")
 horizontal_alignment = 1
 
 [node name="ColorRect2" type="ColorRect" parent="Control" unique_id=1173713481]
-visible = false
 modulate = Color(1, 1, 1, 0.80784315)
 light_mask = 32768
 z_index = -1
@@ -118,9 +118,9 @@ horizontal_alignment = 1
 [node name="CommunityArt" type="TextureRect" parent="Control" unique_id=1879221597]
 light_mask = 32768
 layout_mode = 0
-offset_left = 122.5
+offset_left = 54.0
 offset_top = 22.0
-offset_right = 1177.5
+offset_right = 1248.0
 offset_bottom = 956.0
 texture = ExtResource("2_oesil")
 expand_mode = 2

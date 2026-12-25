@@ -339,6 +339,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_lxanp")
+groups = Array[String](["Main", "Super"])
 velocity = 150.0
 bounce_speed_boost = 260.0
 

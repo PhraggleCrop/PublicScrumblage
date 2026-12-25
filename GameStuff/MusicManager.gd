@@ -112,9 +112,8 @@ func add_adaptive(layers: Array[AudioStream], start_layer: int = -1, loop: bool 
 		layers[i].loop = loop
 		player_c.set_sync_stream(i, layers[i])
 		var audible := start_layer == -1 or i == start_layer
-		player_c.set_sync_stream_volume(i, 0.0 if audible else -80.0)
+		player_c.set_sync_stream_volume(i, 0.0 if audible else -20.0)
 
-	adaptive_layer = start_layer
 	return player_c
 
 func set_adaptive_layer(index: int, fade_time: float = 1.0):
@@ -131,11 +130,11 @@ func set_adaptive_layer(index: int, fade_time: float = 1.0):
 	layer_tween = create_tween().set_parallel(true)
 
 	for i in player_c.stream_count:
-		var target_db := 0.0 if i == index else -80.0
+		var target_db := 0.0 if i == index else -20.0
 		var from_db := player_c.get_sync_stream_volume(i)
 		layer_tween.tween_method(
 			func(db: float): player_c.set_sync_stream_volume(i, db),
-			from_db, target_db, fade_time
+			from_db, target_db, fade_time/2 if i == index else fade_time 
 		)
 
 func play_all_layers(fade_time:float):
@@ -149,6 +148,11 @@ func play_all_layers(fade_time:float):
 
 	for i in player_c.stream_count:
 		var from_db := player_c.get_sync_stream_volume(i)
-		layer_tween.tween_method(
-			func(db: float): player_c.set_sync_stream_volume(i, db), from_db, 0.0, fade_time
-		)
+		if from_db != 0.0:
+			layer_tween.tween_method(
+				func(db: float): player_c.set_sync_stream_volume(i, db), from_db, 0.0, fade_time/2
+			)
+		else:
+			layer_tween.tween_method(
+				func(db: float): player_c.set_sync_stream_volume(i, db), from_db, -20.0, fade_time
+			)

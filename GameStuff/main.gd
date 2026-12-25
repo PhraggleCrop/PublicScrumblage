@@ -249,10 +249,9 @@ func winner_display():
 		await get_tree().create_timer(1.5).timeout
 		winner_audio(p2)
 	
-	
-	
-	await get_tree().create_timer(2.4).timeout
-	Global.art_showcase.emit()
+	if RoundSystem.win_con_met():
+		await get_tree().create_timer(2.4).timeout
+		Global.art_showcase.emit()
 
 
 func get_winner(nodes):

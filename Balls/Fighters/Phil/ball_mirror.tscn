@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://bj10woy1yqsh3" path="res://Balls/Fighters/Phil/PhilMirror.png" id="9_y2qjc"]
 [ext_resource type="Texture2D" uid="uid://cjt2xtuve5djv" path="res://Balls/Fighters/Phil/Halloween/halloweenvoidbarrier.png" id="10_3xm3t"]
 [ext_resource type="Script" uid="uid://cyoea1so1sgna" path="res://Balls/health_manager.gd" id="11_6bqbs"]
-[ext_resource type="Texture2D" uid="uid://dcnflxv6agcxb" path="res://Balls/Fighters/Phil/Sketch/Mirror.png" id="11_g4477"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -74,7 +73,6 @@ hurt_switch = false
 texture = ExtResource("9_y2qjc")
 dict_skin = Dictionary[String, Texture]({
 "Halloween": ExtResource("10_3xm3t"),
-"Sketch": ExtResource("11_g4477"),
 "Summer": ExtResource("9_3xm3t")
 })
 

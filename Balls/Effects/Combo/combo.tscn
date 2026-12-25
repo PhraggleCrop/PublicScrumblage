@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://cx3yeifbxxyqj"]
 
 [ext_resource type="Script" uid="uid://dqktedtnfocny" path="res://Balls/Effects/Combo/status_combo.gd" id="1_rt2nc"]
-[ext_resource type="Texture2D" uid="uid://etfhb5wd4ltn" path="res://Balls/Effects/Combo/grey_gogeta_meter_1_1.png" id="3_rt2nc"]
-[ext_resource type="Texture2D" uid="uid://xk830hlfuvcm" path="res://Balls/Effects/Combo/gogeta_meter_1_1.png" id="4_jxud5"]
-[ext_resource type="Texture2D" uid="uid://dagtg0o8ifqik" path="res://Balls/Effects/Combo/grey_gogeta_meter_1_2.png" id="5_4akj8"]
-[ext_resource type="Texture2D" uid="uid://cva0u8x088qcr" path="res://Balls/Effects/Combo/gogeta_meter_1_2.png" id="6_ai0yq"]
-[ext_resource type="Texture2D" uid="uid://c684jkyt0qdg5" path="res://Balls/Effects/Combo/grey_gogeta_meter_1_3.png" id="7_ilrkn"]
-[ext_resource type="Texture2D" uid="uid://dhbgbc1kse1et" path="res://Balls/Effects/Combo/gogeta_meter_1_3.png" id="8_xae0d"]
-[ext_resource type="Texture2D" uid="uid://dp8ol5gki6p1u" path="res://Balls/Effects/Combo/grey_gogeta_meter_1_4.png" id="9_1705n"]
-[ext_resource type="Texture2D" uid="uid://loycri4dsspl" path="res://Balls/Effects/Combo/gogeta_meter_1_4.png" id="10_ah8ym"]
-[ext_resource type="Texture2D" uid="uid://3viotb23i278" path="res://Balls/Effects/Combo/grey_gogeta_meter_1_5.png" id="11_ue3v8"]
-[ext_resource type="Texture2D" uid="uid://dk12hi1lvpfyp" path="res://Balls/Effects/Combo/gogeta_meter_1_5.png" id="12_754gj"]
+[ext_resource type="Texture2D" uid="uid://dyos11rd5n2ht" path="res://Balls/Effects/Combo/NEWcombo/supah_Sgrey.png" id="2_13qit"]
+[ext_resource type="Texture2D" uid="uid://drfifx3as2wm0" path="res://Balls/Effects/Combo/NEWcombo/supah_S.png" id="3_4akj8"]
+[ext_resource type="Texture2D" uid="uid://cpssebwpgjw2y" path="res://Balls/Effects/Combo/NEWcombo/supah_Agrey.png" id="4_ai0yq"]
+[ext_resource type="Texture2D" uid="uid://b116m4t0w5c6s" path="res://Balls/Effects/Combo/NEWcombo/supah_A.png" id="5_ilrkn"]
+[ext_resource type="Texture2D" uid="uid://bq7a1fvys5k13" path="res://Balls/Effects/Combo/NEWcombo/supah_Bgrey.png" id="6_xae0d"]
+[ext_resource type="Texture2D" uid="uid://dcqa0sg1u0ql8" path="res://Balls/Effects/Combo/NEWcombo/supah_B.png" id="7_1705n"]
+[ext_resource type="Texture2D" uid="uid://d3an7m54iucgn" path="res://Balls/Effects/Combo/NEWcombo/supah_Cgrey.png" id="8_ah8ym"]
+[ext_resource type="Texture2D" uid="uid://bvtiv0j6weslm" path="res://Balls/Effects/Combo/NEWcombo/supah_C.png" id="9_ue3v8"]
+[ext_resource type="Texture2D" uid="uid://bs7bw3sbrmnqv" path="res://Balls/Effects/Combo/NEWcombo/supah_Dgrey.png" id="10_754gj"]
+[ext_resource type="Texture2D" uid="uid://cobsawlkia1ao" path="res://Balls/Effects/Combo/NEWcombo/supah_D.png" id="11_p2pu4"]
 
 [node name="Combo" type="Node" unique_id=71723277 node_paths=PackedStringArray("rank_root")]
 script = ExtResource("1_rt2nc")
@@ -30,8 +30,8 @@ offset_right = 1154.0
 offset_bottom = 1158.0
 scale = Vector2(0.09, 0.09)
 fill_mode = 3
-texture_under = ExtResource("3_rt2nc")
-texture_progress = ExtResource("4_jxud5")
+texture_under = ExtResource("2_13qit")
+texture_progress = ExtResource("3_4akj8")
 
 [node name="RankA" type="TextureProgressBar" parent="RankRoot/Holder" unique_id=1652099373]
 visible = false
@@ -41,8 +41,8 @@ offset_right = 1154.0
 offset_bottom = 1158.0
 scale = Vector2(0.09, 0.09)
 fill_mode = 3
-texture_under = ExtResource("5_4akj8")
-texture_progress = ExtResource("6_ai0yq")
+texture_under = ExtResource("4_ai0yq")
+texture_progress = ExtResource("5_ilrkn")
 
 [node name="RankB" type="TextureProgressBar" parent="RankRoot/Holder" unique_id=230946655]
 visible = false
@@ -52,8 +52,8 @@ offset_right = 1154.0
 offset_bottom = 1158.0
 scale = Vector2(0.09, 0.09)
 fill_mode = 3
-texture_under = ExtResource("7_ilrkn")
-texture_progress = ExtResource("8_xae0d")
+texture_under = ExtResource("6_xae0d")
+texture_progress = ExtResource("7_1705n")
 
 [node name="RankC" type="TextureProgressBar" parent="RankRoot/Holder" unique_id=1870008966]
 visible = false
@@ -63,8 +63,8 @@ offset_right = 1154.0
 offset_bottom = 1158.0
 scale = Vector2(0.09, 0.09)
 fill_mode = 3
-texture_under = ExtResource("9_1705n")
-texture_progress = ExtResource("10_ah8ym")
+texture_under = ExtResource("8_ah8ym")
+texture_progress = ExtResource("9_ue3v8")
 
 [node name="RankD" type="TextureProgressBar" parent="RankRoot/Holder" unique_id=1486524216]
 visible = false
@@ -74,5 +74,5 @@ offset_right = 1154.0
 offset_bottom = 1158.0
 scale = Vector2(0.09, 0.09)
 fill_mode = 3
-texture_under = ExtResource("11_ue3v8")
-texture_progress = ExtResource("12_754gj")
+texture_under = ExtResource("10_754gj")
+texture_progress = ExtResource("11_p2pu4")

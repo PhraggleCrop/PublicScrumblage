@@ -227,7 +227,7 @@ _data = {
 &"SpawnFist": SubResource("Animation_ook4n")
 }
 
-[node name="VeeBall" type="RigidBody2D" unique_id=1403036725]
+[node name="SuperVeeBall" type="RigidBody2D" unique_id=1403036725]
 collision_layer = 112
 collision_mask = 17
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")

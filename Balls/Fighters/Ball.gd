@@ -414,7 +414,7 @@ func revive_function():
 	stat_controller.remove_modifier("STUNNED")
 	StatusEffectManager.clear_effects_from(self)
 	var amt=stat_controller.get_stat("HealthManager.max_health")
-	if Global.GAME_MODES.DUO:
+	if Global.game_mode != 3:
 		amt*=0.25
 	stat_controller.set_base_stat("HealthManager.health",amt)
 	reviving=false

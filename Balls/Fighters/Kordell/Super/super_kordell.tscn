@@ -176,7 +176,7 @@ stacked_outline_count = 1
 stacked_outline_0/size = 11
 stacked_outline_0/color = Color(0.827451, 0.9098039, 0.9098039, 1)
 
-[node name="KordellBall" type="RigidBody2D" unique_id=319659747]
+[node name="SuperKordellBall" type="RigidBody2D" unique_id=319659747]
 collision_layer = 112
 collision_mask = 17
 physics_material_override = SubResource("PhysicsMaterial_ig7tw")
@@ -189,6 +189,7 @@ max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_iifqs")
+groups = Array[String](["Main", "Super"])
 velocity = 900.0
 normalizer_speed_up = 40.0
 default_dodge_effect = false

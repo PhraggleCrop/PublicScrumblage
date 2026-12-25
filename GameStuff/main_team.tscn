@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://rayatu0km0xm"]
 
 [ext_resource type="Script" uid="uid://djka6gf40esh8" path="res://GameStuff/main_team.gd" id="1_ohrpx"]
-[ext_resource type="PackedScene" uid="uid://xr27binwvnvy" path="res://Balls/Fighters/Pootis/ball_pootis.tscn" id="2_8al8y"]
-[ext_resource type="PackedScene" uid="uid://483esp0tdsa2" path="res://Balls/Fighters/Xeb/ball_xeb.tscn" id="2_vrmpd"]
+[ext_resource type="PackedScene" uid="uid://dr2ifuygynu0a" path="res://Balls/Fighters/Hong/Super/super_hong.tscn" id="2_vrmpd"]
+[ext_resource type="PackedScene" uid="uid://c14gr1kww0tl3" path="res://Balls/Fighters/Annie/ball_annie.tscn" id="3_8al8y"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="3_lrhy7"]
 [ext_resource type="PackedScene" uid="uid://npp6cmnmok3k" path="res://GameStuff/Confetti.tscn" id="4_23ga0"]
-[ext_resource type="PackedScene" uid="uid://2dtcw8lokrkp" path="res://Balls/Fighters/Raylah/ball_raylah.tscn" id="4_b71ns"]
+[ext_resource type="PackedScene" uid="uid://bxx3mk6sbs75x" path="res://Balls/Fighters/Hanate/ball_hanate.tscn" id="4_b71ns"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="4_hn4vq"]
 [ext_resource type="Texture2D" uid="uid://dk578adhassu0" path="res://Assets/Grid.png" id="4_ohrpx"]
 [ext_resource type="Script" uid="uid://cx7fioi0acc6y" path="res://GameStuff/map_center.gd" id="5_23ga0"]
@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://daqxclh567frd" path="res://GameStuff/Tourney/stage.png" id="16_vrmpd"]
 [ext_resource type="Script" uid="uid://c80vue5u641fv" path="res://GameStuff/main_team_dictionary.gd" id="22_knh28"]
 [ext_resource type="PackedScene" uid="uid://be65muxp33jf7" path="res://GameStuff/Halloween_Assets/special.tscn" id="25_a642d"]
+[ext_resource type="PackedScene" uid="uid://df152gwirwy4o" path="res://GameStuff/community_art_showcase.tscn" id="29_8al8y"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_kh6mq"]
 font_size = 84
@@ -219,11 +220,10 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="Main2v2" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_ohrpx")
-ball1a_res = ExtResource("2_8al8y")
-ball1b_res = ExtResource("2_vrmpd")
-ball2a_res = ExtResource("4_b71ns")
+ball1a_res = ExtResource("2_vrmpd")
+ball2a_res = ExtResource("3_8al8y")
 ball2b_res = ExtResource("4_b71ns")
-best_of = 5
+best_of = 3
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=1102797375]
 script = ExtResource("6_knh28")
@@ -553,6 +553,8 @@ position = Vector2(508, -768)
 script = ExtResource("22_knh28")
 
 [node name="Special" parent="." unique_id=1280914568 instance=ExtResource("25_a642d")]
+
+[node name="Showcase" parent="." unique_id=853382217 instance=ExtResource("29_8al8y")]
 
 [connection signal="area_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_area_entered"]
 [connection signal="body_entered" from="Arena/Deleter" to="Arena/Deleter" method="_on_body_entered"]

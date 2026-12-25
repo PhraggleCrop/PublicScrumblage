@@ -37,6 +37,10 @@ var res_mirror = load("res://Balls/Fighters/Phil/ball_mirror.tscn")
 
 var AND = load("res://Sounds/AND.wav")
 
+@onready var box: Sprite2D = $"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Box"
+@onready var description: Label = $"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Description"
+@onready var description_2: Label = $"../StatsUI/BallStatDisplay/WinSpeech/WinBubble/Description2"
+
 func _ready():
 	super()
 	update_numbers()
@@ -48,6 +52,12 @@ func _ready():
 		bleach.texture = load("res://Balls/Fighters/Phil/summerdetergent.png")
 		shield.texture = load("res://Balls/Fighters/Phil/summershield.png")
 		traffic.texture = load("res://Balls/Fighters/Phil/summerroadcone.png")
+	elif ball.skin == "Halloween":
+		box.scale.y += 1
+		box.position.y += 80 
+		description_2.position.y += 40
+		
+		
 
 func kiss_check(data):
 	if data.get("ID","")=="KISSED":

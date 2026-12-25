@@ -30,4 +30,6 @@ func check_winner(winners):
 		get_tree().paused = true
 		HitstopManager.clear_hitstop()
 		HitstopManager.hitstopped=true
+		EventManager.extra_lives.clear()
+		EventManager.downed.clear()
 		get_tree().call_deferred("reload_current_scene")

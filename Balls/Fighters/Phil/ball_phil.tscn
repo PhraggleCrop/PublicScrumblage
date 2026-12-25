@@ -18,7 +18,6 @@
 [ext_resource type="Script" uid="uid://bpiss2q1461pk" path="res://GameStuff/visuals_skin_swapper.gd" id="11_trsip"]
 [ext_resource type="Texture2D" uid="uid://btmsrrfvlng30" path="res://Balls/Fighters/Phil/Halloween/halloweenIdle.png" id="11_wls71"]
 [ext_resource type="Script" uid="uid://jcr5dt82bx8s" path="res://Balls/Moods/mood_silly.gd" id="12_orr1p"]
-[ext_resource type="Texture2D" uid="uid://fe1k63nnbyup" path="res://Balls/Fighters/Phil/Sketch/Phil.png" id="12_yifq8"]
 [ext_resource type="Texture2D" uid="uid://d3embqrkiq4qd" path="res://Balls/Fighters/Phil/summerthink.png" id="13_f2aqs"]
 [ext_resource type="Texture2D" uid="uid://cqw467od6pyjl" path="res://Balls/Fighters/Phil/bowling.png" id="15_rem26"]
 [ext_resource type="Texture2D" uid="uid://cdh1rvqc03uhu" path="res://Balls/Fighters/Phil/Halloween/halloweenthink.png" id="15_yifq8"]
@@ -34,9 +33,10 @@
 [ext_resource type="Texture2D" uid="uid://sgele23beyhp" path="res://Balls/Fighters/Phil/VSARTsummer.png" id="18_w0fch"]
 [ext_resource type="Script" uid="uid://ccgs4h8pbyba6" path="res://Balls/meter_manager.gd" id="18_yndsc"]
 [ext_resource type="PackedScene" uid="uid://cy2eniqmvljtd" path="res://Balls/ball_stat_display.tscn" id="19_ykrum"]
+[ext_resource type="Script" uid="uid://d1k4qwsia8nrh" path="res://Balls/Components/win_quote_swapper.gd" id="31_7iugo"]
 [ext_resource type="Texture2D" uid="uid://o6pfo0j3txv3" path="res://Balls/Fighters/Phil/Halloween/VSARThalloween.png" id="32_chjdp"]
 [ext_resource type="Texture2D" uid="uid://dxk4dxhv0j8ly" path="res://Balls/Fighters/Phil/phil_eye.png" id="32_lch7w"]
-[ext_resource type="Script" uid="uid://d2a8odkfsqsy0" path="res://GameStuff/MainModified1v1/eye_glow.gd" id="33_muyxd"]
+[ext_resource type="Script" uid="uid://d2a8odkfsqsy0" path="res://GameStuff/SpecialIntro/eye_glow.gd" id="33_muyxd"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
 friction = 0.0
@@ -109,7 +109,6 @@ ball = NodePath("..")
 texture = ExtResource("6_orr1p")
 dict_skin = Dictionary[String, Texture]({
 "Halloween": ExtResource("11_wls71"),
-"Sketch": ExtResource("12_yifq8"),
 "Summer": ExtResource("10_gop1c")
 })
 
@@ -121,7 +120,6 @@ texture = ExtResource("11_meupe")
 script = ExtResource("11_trsip")
 dict_skin = Dictionary[String, Texture]({
 "Halloween": ExtResource("15_yifq8"),
-"Sketch": ExtResource("12_yifq8"),
 "Summer": ExtResource("13_f2aqs")
 })
 
@@ -132,15 +130,14 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("11_d1dow")
 script = ExtResource("11_trsip")
 dict_skin = Dictionary[String, Texture]({
-"Halloween": ExtResource("17_x8fqv"),
-"Sketch": ExtResource("12_yifq8")
+"Halloween": null,
+"Summer": null
 })
 
 [node name="Hurt" parent="Visuals/Hurt" parent_id_path=PackedInt32Array(487229136, 81481545) index="0" unique_id=1323781346]
 texture = ExtResource("10_jnfyr")
 dict_skin = Dictionary[String, Texture]({
 "Halloween": ExtResource("17_x8fqv"),
-"Sketch": ExtResource("12_yifq8"),
 "Summer": ExtResource("16_f2aqs")
 })
 
@@ -332,23 +329,39 @@ offset_right = 182.0
 offset_bottom = -59.0
 grid_value = Vector2(0.97931033, -0.6827586)
 
-[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069]
+[node name="Description" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="1" unique_id=316822069 node_paths=PackedStringArray("ball")]
 modulate = Color(0.91764706, 0.7529412, 0.972549, 1)
 offset_top = -70.0
 offset_bottom = 7.0
-text = "\"YUO DONT LIKE BALL LAB... YET YOU EXIST!\""
+text = "\"See Shirt, I told you it would work!\""
+script = ExtResource("31_7iugo")
+ball = NodePath("../../../../..")
+dict_skin = Dictionary[String, String]({
+"Halloween": "\"YUO DONT LIKE BALL LAB... YET YOU EXIST!\""
+})
+skin_override = Dictionary[String, bool]({
+"Halloween": false
+})
 
-[node name="Description2" type="Label" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="2" unique_id=253387577]
+[node name="Description2" type="Label" parent="StatsUI/BallStatDisplay/WinSpeech/WinBubble" parent_id_path=PackedInt32Array(2045748137, 347726285) index="2" unique_id=253387577 node_paths=PackedStringArray("ball")]
 modulate = Color(0.51553327, 0.22200002, 0.74, 1)
 offset_left = -192.0
 offset_top = 4.0
 offset_right = 214.0
-offset_bottom = 81.0
-text = "\"HC-8 PHISH TANK BOTTOM TEXXT 100 BILLION COINNS DOWN\""
+offset_bottom = 104.0
+text = "\"It shouldn't have!\""
 label_settings = ExtResource("17_d1dow")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+script = ExtResource("31_7iugo")
+ball = NodePath("../../../../..")
+dict_skin = Dictionary[String, String]({
+"Halloween": "\"HC-8 PHISH TANK BOTTOM TEXXT 100 BILLION COINNS DOWN\""
+})
+skin_override = Dictionary[String, bool]({
+"Halloween": false
+})
 
 [node name="Silly" type="Node2D" parent="." unique_id=288242969 node_paths=PackedStringArray("ball")]
 script = ExtResource("12_orr1p")

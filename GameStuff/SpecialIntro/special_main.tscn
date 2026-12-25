@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bddc2oufndodf"]
 
 [ext_resource type="Script" uid="uid://dn0s4mlbhe13i" path="res://GameStuff/SpecialIntro/special_main.gd" id="1_k61f2"]
-[ext_resource type="PackedScene" uid="uid://bxx3mk6sbs75x" path="res://Balls/Fighters/Hanate/ball_hanate.tscn" id="2_83eqx"]
-[ext_resource type="PackedScene" uid="uid://c14gr1kww0tl3" path="res://Balls/Fighters/Annie/ball_annie.tscn" id="3_ywet2"]
+[ext_resource type="PackedScene" uid="uid://ddrsg2v1kyf40" path="res://Balls/Fighters/T7/Super/super_t7.tscn" id="2_k61f2"]
+[ext_resource type="PackedScene" uid="uid://dl8e8ysyow6m" path="res://Balls/Fighters/Somnia/sup_form/super_somnia.tscn" id="3_83eqx"]
 [ext_resource type="Script" uid="uid://ff260b1xf73s" path="res://GameStuff/damage_recorder.gd" id="4_muleh"]
 [ext_resource type="Script" uid="uid://b8q822wn0j3s8" path="res://GameStuff/match_looper.gd" id="5_5jr0t"]
 [ext_resource type="Script" uid="uid://b4yamxnewh71l" path="res://GameStuff/confetti_cannon.gd" id="6_4s8i2"]
@@ -930,9 +930,9 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="Main1v1" type="Node2D" unique_id=2110299460 groups=["Arena"]]
 script = ExtResource("1_k61f2")
-best_of = 1
-ball1_res = ExtResource("2_83eqx")
-ball2_res = ExtResource("3_ywet2")
+best_of = 3
+ball1_res = ExtResource("2_k61f2")
+ball2_res = ExtResource("3_83eqx")
 
 [node name="DamageRecorder" type="Node" parent="." unique_id=174541411]
 script = ExtResource("4_muleh")

@@ -139,13 +139,18 @@ func process_death(ball:BallBodyBase):
 		
 signal deleting_node
 var adaptive_music: Array[AudioStream] = [
-	load("res://GameStuff/Tourney/Longing_Ultimate(TournamentEdition)(NoDrums).mp3"),
+	load("res://GameStuff/Tourney/Longing_Ultimate(TournamentEdition).mp3"),
 	load("res://GameStuff/Tourney/Longing_Ultimate(TournamentEdition)(Drums+SynthOnly).mp3")
+]
+var adaptive_super: Array[AudioStream] = [
+	load("res://Music/superballsbattle.mp3"),
+	load("res://Music/superballsbattle_d.mp3")
 ]
 func start_music():
 	if super_battle:
-		await get_tree().create_timer(1.65).timeout
-		MusicManager.play_music(load("res://Music/superballsbattle.mp3"), 0.0, true)
+		#await get_tree().create_timer(1.65).timeout
+		var stream = MusicManager.add_adaptive(adaptive_super,0)
+		MusicManager.play_music(stream, 1.0, true)
 		return
 	match Global.skin_mode:
 		"Summer":
@@ -154,11 +159,9 @@ func start_music():
 			MusicManager.play_music(load("res://GameStuff/Halloween_Assets/hit it spooky.mp3"), 1.0, true)
 		_:
 			MusicManager.play_music(load("res://Music/hit it.mp3"), 1.0, true)
-			if RoundSystem.best_of > 1:
-				MusicManager.play_music(load("res://GameStuff/Tourney/Longing_Ultimate(TournamentEdition).mp3"), 1.0, true)
-				return
-				var stream = MusicManager.add_adaptive(adaptive_music)
-				MusicManager.play_music(stream, 1.0, true)
+			#MusicManager.play_music(load("res://GameStuff/Tourney/Longing_Ultimate(TournamentEdition).mp3"), 1.0, true)
+			#var stream = MusicManager.add_adaptive(adaptive_music,0)
+			#MusicManager.play_music(stream, 1.0, true)
 		
 func win_stinger():
 	if !RoundSystem.win_con_met() && (Global.game_mode == Global.GAME_MODES.ONEVONE || Global.game_mode == Global.GAME_MODES.DUO):
@@ -173,9 +176,7 @@ func win_stinger():
 		"Halloween":
 			SoundQueue.play(("res://GameStuff/Halloween_Assets/hit it spooky win.mp3"), 1.0, true,"Music")
 		_:
-			if RoundSystem.best_of > 1:
-				SoundQueue.play("res://GameStuff/Tourney/Longing_An_Ultimate_(Tournament)_WIN.mp3",1,0.7,"Music")
-			else:
+				#SoundQueue.play("res://GameStuff/Tourney/Longing_An_Ultimate_(Tournament)_WIN.mp3",1,0.7,"Music")
 				SoundQueue.play("res://Music/hit it win.mp3",1,0.7,"Music")
 		
 
