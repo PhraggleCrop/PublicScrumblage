@@ -20,11 +20,14 @@ signal shake_camera(amount : float) # shakes the camera
 func _ready():
 	super()
 	EventManager.won.connect(upd8)
-	if !hasIntro || Global.game_mode != 3: # to skip intro
-		ball.visible = true
+	ball.team_setted.connect(raid_check, 4)
 
 	$Looper.trigger.connect(poop)
 	contact_damager.local_hit.connect(edit_damage)
+
+func raid_check(t_id):
+	if Global.game_mode != 3 or (Global.game_mode == 3 and (!hasIntro or t_id == 1)): # to skip intro
+		ball.visible = true
 
 func edit_damage(data):
 	var victim = data["VICTIM"]

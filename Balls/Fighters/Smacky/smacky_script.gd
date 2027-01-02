@@ -18,7 +18,7 @@ var biggified:bool=false
 ## we check if we are full to trigger ability
 func _ready():
 	super()
-	gain_hit.gained.connect(super_check)
+	meter_manager.meter_change.connect(super_check)
 
 ## If meter is full trigger
 func super_check(meter_value):

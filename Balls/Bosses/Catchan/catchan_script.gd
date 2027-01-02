@@ -46,12 +46,13 @@ func _ready():
 	$AttackLooper.trigger.connect(attack_loop)
 	health_manager.zero_health.connect(on_death)
 	ball.bounce_wall.connect(wall_bounce)
-	if !hasIntro || Global.game_mode != 3: # to skip intro
-		$"../Visuals".visible = true
-	else:
-		$"../Visuals".visible = false
+	ball.team_setted.connect(raid_check, 4)
 	# if anything is set to be invisible for your spawn animation MAKE SURE to set them to visible if the hasIntro is set to false
 	# or if the gamemode is different. atm since raidmode just reuses teammode, you'll need to turn off hasIntro for 2v2
+
+func raid_check(t_id):
+	if Global.game_mode == 3 and (hasIntro and t_id == 2): # to skip intro
+		$"../Visuals".visible = false
 
 func start_intro(): # plays the animation
 	print('intro playing')

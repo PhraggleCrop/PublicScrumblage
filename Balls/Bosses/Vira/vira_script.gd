@@ -60,13 +60,15 @@ const VIRA_BULLET = preload("res://Balls/Bosses/Vira/vira_bullet.tscn")
 
 func _ready():
 	super()
-	if !hasIntro || Global.game_mode != 3: # to skip intro
-		myself.visible = true
+	ball.team_setted.connect(raid_check, 4)
 	$ChargeLooper.trigger.connect(attack_sequence)
 	ball.bounce_wall.connect(wall_bounce)
-	EventManager.died.connect(possess_check)	
+	EventManager.died.connect(possess_check)
 @onready var vira_spawn_animation = $"../VIRASpawnAnim/VIRASpawnAnim"
 
+func raid_check(t_id):
+	if Global.game_mode != 3 or (Global.game_mode == 3 and (!hasIntro or t_id == 1)): # to skip intro
+		myself.visible = true
 
 func start_intro(): # plays the animation
 	print('intro playing')

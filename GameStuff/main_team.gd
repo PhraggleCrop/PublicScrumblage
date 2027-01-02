@@ -256,8 +256,8 @@ func setup_quotes():
 		var team_quote = _build_team_quote(team1_data)
 		team1_audio = team1_data.get("team_audio", "")
 		team1_name  = team1_data.get("team_name", team1_name)
-		$WinQuoteRight.add_child(team_quote)
 		team_quote.position-=team_quote.size/2.0
+		$WinQuoteRight.add_child(team_quote)
 		quotes[0]=team_quote
 	else:
 		quotes[0]=null
@@ -276,8 +276,8 @@ func setup_quotes():
 		var team_quote = _build_team_quote(team2_data)
 		team2_audio = team2_data.get("team_audio", "")
 		team2_name  = team2_data.get("team_name", team2_name)
-		$WinQuoteLeft.add_child(team_quote)
 		team_quote.position-=team_quote.size/2.0
+		$WinQuoteLeft.add_child(team_quote)
 		quotes[1]=team_quote
 	else:
 		quotes[1]=null

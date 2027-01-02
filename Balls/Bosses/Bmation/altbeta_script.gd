@@ -39,7 +39,15 @@ func _ready():
 	ball.bounce.connect(shake)
 	update_scale()
 	looper.trigger.connect(spawn_betaling)
-	
+	ball.team_setted.connect(raid_check, 4)
+
+func raid_check(t_id):
+	if Global.game_mode != 3 or (Global.game_mode == 3 and (!hasIntro or t_id == 1)): # to skip intro
+		$"../Rotater".visible = true
+		$"../Visuals".visible = true
+		$"../Silouhette".visible = false
+		$"../Scaler/GPUParticles2D".emitting=true
+
 func shake():
 	if active==false:
 		return

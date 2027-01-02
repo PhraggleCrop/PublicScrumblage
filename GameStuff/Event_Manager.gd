@@ -61,10 +61,15 @@ func set_extra_lives(ball:BallBodyBase,count:int):
 func _ready() -> void:
 	await get_tree().process_frame
 	round_set.emit()
-	if get_tree().get_nodes_in_group("Super").size()>0:
-		super_battle = true
-		await get_tree().create_timer(1.58).timeout
-		SoundQueue.play("res://Sounds/Transforms.wav",1.0, 1.2)
+	for main in get_tree().root.get_children():
+		if main is VSBase:
+			await main.loop_pause()
+			if get_tree().get_nodes_in_group("Super").size()>0:
+				super_battle = true
+				#await get_tree().create_timer(1.58).timeout
+				#SoundQueue.play("res://Sounds/Transforms.wav",1.0, 1.2)
+		else:
+			continue
 
 func log_revived(ball:BallBodyBase):
 	downed.erase(ball)
@@ -150,7 +155,8 @@ func start_music():
 	if super_battle:
 		#await get_tree().create_timer(1.65).timeout
 		var stream = MusicManager.add_adaptive(adaptive_super,0)
-		MusicManager.play_music(stream, 1.0, true)
+		await STimer.delay(0)
+		MusicManager.play_music(stream, 0.0, true)
 		return
 	match Global.skin_mode:
 		"Summer":
